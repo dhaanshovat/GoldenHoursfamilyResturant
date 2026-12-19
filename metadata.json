@@ -1,0 +1,6 @@
+{
+  "name": "Golden Hour's Café & Coffee House",
+  "description": "Pure Veg café menu and ordering page for Golden Hour's Café & Coffee House in Varanasi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
