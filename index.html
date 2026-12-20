@@ -28,7 +28,12 @@ input,select{background:#121212;border:1px solid #333;border-radius:8px;padding:
 input:focus{outline:none;border-color:#E09F3E}
 :focus-visible{outline:2px solid #E09F3E;outline-offset:2px}
 #drawer{transition:transform .3s}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#fabs{right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom))}
+.fab{width:46px;height:46px;border-radius:9999px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:transform .2s,filter .2s}
+.fab:hover{transform:translateY(-2px) scale(1.06);filter:brightness(1.08)}
+@keyframes tickPop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
+.tick-pop{animation:tickPop .45s cubic-bezier(.22,1,.36,1) both}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -105,10 +110,26 @@ input:focus{outline:none;border-color:#E09F3E}
   <div class="max-w-6xl mx-auto grid gap-8 md:grid-cols-3 text-sm text-mute">
     <div><img data-logo alt="" class="w-20 h-20 rounded-full mb-3 ring-1 ring-gold/50"><div class="font-serif text-gold text-2xl italic">Golden Hours Café</div><p class="mt-3">Cafe · Pure Veg · Varanasi<br>Freshly made · Bonfire · Good vibes</p></div>
     <div><h3 class="text-cream font-semibold mb-2">Visit us</h3><p id="fAddr"></p><p class="mt-2" id="fHours"></p></div>
-    <div><h3 class="text-cream font-semibold mb-2">Contact</h3><p id="fPhone"></p></div>
+    <div><h3 class="text-cream font-semibold mb-2">Contact</h3><p id="fPhone"></p><div id="fSocial" class="flex flex-wrap gap-4 mt-3 text-xs"></div></div>
   </div>
   <p class="text-center text-xs text-mute/70 mt-10">&copy; <span id="yr"></span> Golden Hours Café. All rights reserved.</p>
 </footer>
+
+<!-- FLOATING QUICK-CONNECT BUTTONS -->
+<div id="fabs" class="fixed z-30 flex flex-col gap-2.5" aria-label="Quick connect">
+  <a id="fabCall" href="tel:+917084618411" aria-label="Call Golden Hours Café" title="Call Us" class="fab bg-[#1E1E1E] text-gold border border-gold/40">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+  </a>
+  <a id="fabWa" href="https://wa.me/message/NYKLWCD72I3QE1" target="_blank" rel="noopener" aria-label="Chat on WhatsApp Business" title="WhatsApp Business" class="fab bg-[#25D366] text-white">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.36.1 11.95c0 2.1.55 4.16 1.6 5.97L0 24l6.24-1.64a11.9 11.9 0 0 0 5.81 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.49-8.41zM12.06 21.8h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.21-3.7.97.99-3.6-.24-.37a9.86 9.86 0 0 1-1.52-5.26C2.17 6.49 6.61 2.05 12.06 2.05c2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.85-9.9 9.85zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.49 0 1.47 1.07 2.89 1.22 3.09.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.13-.27-.2-.57-.35z"/></svg>
+  </a>
+  <a id="fabIg" href="https://www.instagram.com/goldenhoursfamilyreasturant/" target="_blank" rel="noopener" aria-label="Follow us on Instagram" title="Instagram" class="fab text-white" style="background:linear-gradient(135deg,#f58529,#dd2a7b,#8134af)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+  </a>
+  <a id="fabFb" href="https://www.facebook.com/profile.php?id=61597836776817" target="_blank" rel="noopener" aria-label="Follow us on Facebook" title="Facebook" class="fab bg-[#1877F2] text-white">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+  </a>
+</div>
 
 <!-- CART DRAWER -->
 <div id="ov" class="fixed inset-0 bg-black/60 z-40 hidden"></div>
@@ -146,6 +167,10 @@ input:focus{outline:none;border-color:#E09F3E}
         <p class="text-xs text-mute mb-2">Scan with PhonePe or any UPI app to pay</p>
         <img src="./phonepe-qr.png" alt="PhonePe UPI QR Code" data-no-logo="1" onerror="window.imgErr?imgErr(this):this.dataset.err=1" class="w-44 h-44 mx-auto rounded-lg object-contain bg-white p-1.5">
         <p class="text-gold font-semibold text-sm mt-2" id="qrAmt"></p>
+        <div class="mt-3 text-left">
+          <label class="text-xs text-mute" for="fUtr">UPI Transaction ID / UTR (optional)</label>
+          <input id="fUtr" type="text" placeholder="Enter 12-digit UTR if paid" class="mt-1 text-xs !py-2">
+        </div>
       </div>
       <div class="flex gap-3 pt-2">
         <button type="button" id="coCancel" class="btn-o flex-1 py-3">Back</button>
@@ -157,16 +182,25 @@ input:focus{outline:none;border-color:#E09F3E}
 
 <!-- CONFIRMATION -->
 <div id="done" class="fixed inset-0 z-[60] bg-black/70 hidden items-center justify-center p-4 overflow-y-auto">
-  <div class="bg-coal hair rounded-xl w-full max-w-md p-6 my-auto text-sm">
-    <h2 class="font-serif text-2xl text-gold">Order placed</h2>
-    <p class="text-mute mt-1">Order ID <b class="text-cream" id="oid"></b></p>
-    <div id="osum" class="mt-4 space-y-1 text-mute"></div>
-    <div id="doneQr" class="hidden mt-4 hair rounded-lg p-3 bg-ink text-center">
-      <p class="text-xs text-mute mb-2">Scan PhonePe QR to complete UPI payment</p>
-      <img src="./phonepe-qr.png" alt="PhonePe UPI QR Code" data-no-logo="1" onerror="window.imgErr?imgErr(this):this.dataset.err=1" class="w-36 h-36 mx-auto rounded-lg object-contain bg-white p-1">
+  <div class="bg-coal hair rounded-xl w-full max-w-md overflow-hidden my-auto text-sm shadow-2xl">
+    <div class="bg-[#0f8a3c]/15 border-b border-[#0f8a3c]/40 px-6 py-4 flex items-center gap-3.5">
+      <div class="w-11 h-11 rounded-full bg-[#0f8a3c] text-white flex items-center justify-center shrink-0 shadow-lg shadow-[#0f8a3c]/30 tick-pop">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <div class="min-w-0">
+        <h2 class="font-serif font-bold text-xl text-cream leading-tight">Order Placed!</h2>
+        <p class="text-xs text-emerald-300/90 mt-0.5">Order ID: <b class="text-white tracking-wide" id="oid"></b></p>
+      </div>
     </div>
-    <a id="wa" target="_blank" rel="noopener" class="btn block text-center w-full py-3 mt-5">Send Order on WhatsApp</a>
-    <button id="newOrder" class="btn-o w-full py-3 mt-3">Done</button>
+    <div class="p-6">
+      <div id="osum" class="space-y-2 text-mute"></div>
+      <div id="doneQr" class="hidden mt-4 hair rounded-lg p-3 bg-ink text-center">
+        <p class="text-xs text-mute mb-2">Scan PhonePe QR to complete UPI payment</p>
+        <img src="./phonepe-qr.png" alt="PhonePe UPI QR Code" data-no-logo="1" onerror="window.imgErr?imgErr(this):this.dataset.err=1" class="w-36 h-36 mx-auto rounded-lg object-contain bg-white p-1">
+      </div>
+      <a id="wa" target="_blank" rel="noopener" class="btn block text-center w-full py-3 mt-5">Send Order on WhatsApp</a>
+      <button id="newOrder" class="btn-o w-full py-3 mt-3">Done</button>
+    </div>
   </div>
 </div>
 
@@ -178,6 +212,12 @@ const CONFIG = {
   restaurant: "Golden Hours Café",
   whatsappNumber: "917084618411",      // country code + number, no "+" or spaces
   phoneDisplay: "+91 70846 18411",
+  social: {
+    call: "tel:+917084618411",
+    whatsapp: "https://wa.me/message/NYKLWCD72I3QE1",
+    instagram: "https://www.instagram.com/goldenhoursfamilyreasturant/",
+    facebook: "https://www.facebook.com/profile.php?id=61597836776817"
+  },
   address: "Varanasi, Uttar Pradesh (add full address here)",
   hours: "Open daily: 7:00 AM – 12:00 AM",
   gstPercent: 5,                       // GST %. Set 0 if your menu prices already include tax
@@ -422,12 +462,30 @@ $("#form").onsubmit=e=>{
   e.preventDefault();
   const t=totals(), oid="GH"+Date.now().toString().slice(-6);
   const label={delivery:"Delivery",pickup:"Pickup",dinein:"Dine-In"}[type];
+  const isUpi=$("#fPay").value==="UPI";
+  const utr=isUpi?($("#fUtr")?.value||"").trim():"";
+  const payLabel=isUpi?`PhonePe UPI${utr?` (UTR: ${utr})`:""}`:$("#fPay").value;
   const lines=Object.entries(cart).map(([id,q])=>{const d=LINES[id];return `${q} x ${d.name} - ${inr(d.price*q)}`});
   const where=type==="dinein"?`Table: ${$("#fAddrIn").value}`:type==="delivery"?`Address: ${$("#fAddrIn").value}`:"Pickup at restaurant";
-  const msg=`*New Order ${oid}* - ${CONFIG.restaurant}\n\n${lines.join("\n")}\n\nSubtotal: ${inr(t.sub)}\nGST (${CONFIG.gstPercent}%): ${inr(t.gst)}\nPacking & delivery: ${inr(t.fee)}\n*Total: ${inr(t.total)}*\n\nType: ${label}\n${where}\nName: ${$("#fName").value}\nPhone: ${$("#fTel").value}\nPayment: ${$("#fPay").value}`;
+  const feeLine=t.fee>0?`\nPacking & delivery: ${inr(t.fee)}`:"";
+  const gstLine=t.gst>0?`\nGST (${CONFIG.gstPercent}%): ${inr(t.gst)}`:"";
+  const msg=`*New Order ${oid}* - ${CONFIG.restaurant}\n\n${lines.join("\n")}\n\nSubtotal: ${inr(t.sub)}${gstLine}${feeLine}\n*Final Payment Price: ${inr(t.total)}*\n\nType: ${label}\n${where}\nName: ${$("#fName").value}\nPhone: ${$("#fTel").value}\nPayment: ${payLabel}`;
   $("#oid").textContent=oid;
-  $("#osum").innerHTML=`<div class="space-y-2">${orderThumbs()}</div><div class="text-cream font-semibold pt-2 border-t border-gold/20 mt-3">Total ${inr(t.total)} · ${label}</div>`;
-  $("#doneQr").classList.toggle("hidden",$("#fPay").value!=="UPI");
+  const breakdown=`
+    <div class="flex justify-between"><span>Subtotal</span><span class="text-cream">${inr(t.sub)}</span></div>
+    ${t.gst>0?`<div class="flex justify-between"><span>GST (${CONFIG.gstPercent}%)</span><span class="text-cream">${inr(t.gst)}</span></div>`:""}
+    ${t.fee>0?`<div class="flex justify-between"><span>Packing &amp; delivery</span><span class="text-cream">${inr(t.fee)}</span></div>`:""}
+    <div class="flex justify-between items-center pt-2.5 mt-2 border-t border-gold/25">
+      <span class="text-cream font-semibold">Final Payment Price</span>
+      <span class="text-gold font-bold text-lg">${inr(t.total)}</span>
+    </div>`;
+  const meta=`
+    <div class="mt-3 pt-3 border-t border-gold/15 space-y-1 text-xs">
+      <div class="flex justify-between gap-3"><span class="text-mute">Order Type</span><span class="text-cream font-medium">${esc(label)}</span></div>
+      <div class="flex justify-between gap-3"><span class="text-mute">Payment Method</span><span class="text-cream font-medium text-right">${esc(payLabel)}</span></div>
+    </div>`;
+  $("#osum").innerHTML=`<div class="max-h-48 overflow-y-auto pr-1 space-y-2 pb-3 border-b border-gold/20">${orderThumbs()}</div><div class="pt-2 space-y-1.5 text-sm">${breakdown}</div>${meta}`;
+  $("#doneQr").classList.toggle("hidden",!isUpi);
   $("#wa").href=`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   show($("#co"),false); openCart(false); show($("#done"),true);
 };
@@ -435,6 +493,13 @@ $("#newOrder").onclick=()=>{cart={};$("#form").reset();show($("#done"),false);re
 
 $("#fAddr").textContent=CONFIG.address; $("#fHours").textContent=CONFIG.hours;
 $("#fPhone").textContent=CONFIG.phoneDisplay+" (call / WhatsApp)"; $("#yr").textContent=new Date().getFullYear();
+if(CONFIG.social){
+  $("#fabCall").href=CONFIG.social.call;
+  $("#fabWa").href=CONFIG.social.whatsapp;
+  $("#fabIg").href=CONFIG.social.instagram;
+  $("#fabFb").href=CONFIG.social.facebook;
+  $("#fSocial").innerHTML=`<a href="${esc(CONFIG.social.call)}" class="hover:text-gold">Call</a><a href="${esc(CONFIG.social.whatsapp)}" target="_blank" rel="noopener" class="hover:text-gold">WhatsApp</a><a href="${esc(CONFIG.social.instagram)}" target="_blank" rel="noopener" class="hover:text-gold">Instagram</a><a href="${esc(CONFIG.social.facebook)}" target="_blank" rel="noopener" class="hover:text-gold">Facebook</a>`;
+}
 renderTabs(); renderMenu(); renderCart();
 </script>
 </body>
