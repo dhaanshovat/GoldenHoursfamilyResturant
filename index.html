@@ -5,11 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Golden Hour's Café &amp; Coffee House — Varanasi</title>
 <meta name="description" content="Golden Hour's Café &amp; Coffee House — a pure veg café in Varanasi. Steaming momos, wok-tossed chowmein, kulhad chai, burgers, sandwiches and coffee.">
+<link rel="canonical" href="https://goldenhoursvaranashi.qd.je/">
+<meta property="og:title" content="Golden Hour's Café &amp; Coffee House — Varanasi">
+<meta property="og:description" content="Golden Hour's Café &amp; Coffee House — a pure veg café in Varanasi. Steaming momos, wok-tossed chowmein, kulhad chai, burgers, sandwiches and coffee.">
+<meta property="og:url" content="https://goldenhoursvaranashi.qd.je/">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Golden Hour's">
 <meta name="gmp-api-key" content="%VITE_GOOGLE_MAPS_API_KEY%">
+<meta name="mapbox-token" content="%VITE_MAPBOX_ACCESS_TOKEN%">
 <link rel="icon" type="image/jpeg" href="./assets/aistudio/logo.jpg_194772fa.jpeg">
 <link rel="shortcut icon" type="image/jpeg" href="./assets/aistudio/logo.jpg_194772fa.jpeg">
 <link rel="apple-touch-icon" href="./assets/aistudio/logo.jpg_194772fa.jpeg">
@@ -18,7 +23,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="video" href="./momos-build.mp4">
 <style>
 :root{
   --u:min(calc(100vw / 1440),calc(100vh / 810));
@@ -214,7 +218,7 @@ body.stage-released .tabs-bar{opacity:0;pointer-events:none;transform:translate(
   transform:translate3d(0,12px,-24px) rotateX(3deg) scale(1.02);
 }
 .sec.is-active .media-3d{
-  transform:translate3d(var(--tilt-x,0px),var(--float-y,0px),20px) rotateX(var(--rot-x,0deg)) rotateY(var(--rot-y,0deg)) scale(1);
+  transform:translate3d(var(--tilt-x,0px),var(--float-y,0px),20px) rotateX(var(--rot-x,0deg)) rotateY(var(--rot-y,0deg)) scale(1.06);
 }
 .media-layer{
   position:absolute;inset:0;width:100%;height:100%;
@@ -456,9 +460,11 @@ aside.drawer.open{transform:translate3d(0,0,0)}
 .drawer-foot{padding:18px 22px max(20px,env(safe-area-inset-bottom,20px));border-top:1px solid var(--soft-bd);display:flex;flex-direction:column;gap:12px;font-size:13.5px}
 .drawer-foot.hidden{display:none}
 .otypes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.otype-btn{padding:10px 6px;border-radius:16px;border:1px solid var(--soft-bd);color:var(--muted);background:rgba(var(--stage-rgb),.32);font-family:var(--f-ui);font-size:11px;font-weight:500;letter-spacing:.06em;transition:all .45s var(--ease)}
-.otype-btn:hover{color:var(--cream);border-color:var(--accent)}
+.otype-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.2;padding:9px 6px;border-radius:16px;border:1px solid var(--soft-bd);color:var(--muted);background:rgba(var(--stage-rgb),.32);font-family:var(--f-ui);font-size:10.5px;font-weight:500;letter-spacing:.04em;transition:all .45s var(--ease)}
+.otype-btn:hover:not(.is-soon){color:var(--cream);border-color:var(--accent)}
 .otype-btn.on{background:var(--accent);border-color:var(--accent);color:var(--btn-ink);font-weight:600;box-shadow:0 8px 24px rgba(212,175,55,.24)}
+.otype-btn.is-soon{opacity:.56;cursor:not-allowed;border-style:dashed}
+.otype-sub{display:block;font-size:8.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-top:2px}
 .breakdown{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-variant-numeric:tabular-nums}
 .bd-row{display:flex;justify-content:space-between;align-items:center}
 .bd-total{display:flex;justify-content:space-between;align-items:center;padding-top:9px;margin-top:3px;border-top:1px solid var(--soft-bd);color:var(--cream);font-size:17px;font-weight:600}
@@ -569,9 +575,9 @@ html.light .btn-danger{color:#b3261e}
   box-shadow:var(--glass-sheen),0 10px 28px rgba(0,0,0,.22);
   display:flex;flex-direction:column;transform-origin:center center;
   will-change:transform;touch-action:manipulation;
-  animation:cardReveal .55s var(--ease) both;
   transition:transform .44s var(--ease),box-shadow .44s var(--ease),border-color .44s var(--ease);
 }
+.fm-grid.is-entering .fm-card{animation:cardReveal .5s var(--ease) backwards}
 @media(hover:hover) and (pointer:fine){
   .fm-card{background:var(--card-glass-bg);backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%)}
 }
@@ -877,6 +883,44 @@ html.light .loc-status.err{color:#b3261e}
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:440px){.two-col{grid-template-columns:1fr;gap:0}}
 
+.loc-prompt{
+  position:fixed;left:max(14px,env(safe-area-inset-left,14px));
+  bottom:max(62px,calc(env(safe-area-inset-bottom,14px) + 48px));
+  z-index:48;width:min(340px,calc(100vw - 84px));
+  padding:13px 15px;border-radius:18px;
+  background:var(--glass);color:var(--cream);
+  border:1px solid var(--soft-bd);
+  backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);
+  box-shadow:var(--glass-sheen),var(--shadow);
+  display:flex;flex-direction:column;gap:9px;
+  font-size:12px;line-height:1.45;
+  animation:modalZoomPop .36s var(--ease) both;
+}
+.loc-prompt-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.loc-prompt-title{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--cream);font-size:12.5px}
+.loc-prompt-title svg{color:var(--accent);flex:none}
+.loc-prompt-msg{color:var(--muted);margin:0;font-size:11.5px}
+.loc-prompt-actions{display:flex;align-items:center;gap:8px}
+.loc-prompt-allow{
+  flex:1;padding:8px 12px;border-radius:14px;
+  background:var(--accent);color:var(--btn-ink);
+  font-family:var(--f-ui);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  text-shadow:none;transition:background .3s var(--ease),transform .3s var(--ease);
+}
+.loc-prompt-allow:hover{background:var(--accent-hi);transform:translateY(-1px)}
+.loc-prompt-allow:disabled{opacity:.65;cursor:wait;transform:none}
+.loc-prompt-skip{
+  padding:8px 12px;border-radius:14px;border:1px solid var(--soft-bd);
+  color:var(--muted);font-family:var(--f-ui);font-size:10.5px;font-weight:500;letter-spacing:.06em;
+  transition:border-color .3s var(--ease),color .3s var(--ease);
+}
+.loc-prompt-skip:hover{border-color:var(--accent);color:var(--cream)}
+.loc-prompt-close{width:24px;height:24px;border-radius:9999px;color:var(--muted);font-size:18px;line-height:1;display:flex;align-items:center;justify-content:center;flex:none}
+.loc-prompt-close:hover{color:var(--accent)}
+@media(max-width:820px){
+  .loc-prompt{left:12px;right:60px;width:auto;bottom:max(66px,calc(env(safe-area-inset-bottom,12px) + 54px));padding:11px 13px}
+}
+
 /* ========= REDUCED MOTION ========= */
 @media(prefers-reduced-motion:reduce){
   .sec.is-active .media-3d,.media-3d,.sec.is-active .layer-start,.sec.is-active .layer-done{transform:none!important;animation:none!important}
@@ -952,7 +996,6 @@ html.light .loc-status.err{color:#b3261e}
     <div class="media">
       <div class="media-3d">
         <img class="media-layer layer-start" src="./src/assets/images/momos_stage_start_1798196504896.jpg" alt="Steaming Paneer Momos with chilli-garlic dip" referrerpolicy="no-referrer" onerror="imgErr(this,'paneer-momos')">
-        <video class="media-layer layer-vid" muted playsinline preload="auto" src="./momos-build.mp4" aria-hidden="true"></video>
         <img class="media-layer layer-done" src="./assets/aistudio/paneer-momos.jpeg_c24516a6.jpeg" alt="Finished Paneer Momos plate" onerror="imgErr(this,'paneer-momos')">
         <div class="media-scrim" aria-hidden="true"></div>
         <div class="media-scrim-top" aria-hidden="true"></div>
@@ -986,7 +1029,6 @@ html.light .loc-status.err{color:#b3261e}
     <div class="media">
       <div class="media-3d">
         <img class="media-layer layer-start" src="./src/assets/images/chowmein_stage_start_1798196506348.jpg" alt="Wok-tossed Paneer Chowmein with steam" referrerpolicy="no-referrer" onerror="imgErr(this,'paneer-chowmein')">
-        <video class="media-layer layer-vid" muted playsinline preload="auto" src="./chowmein-build.mp4" aria-hidden="true"></video>
         <img class="media-layer layer-done" src="./assets/aistudio/paneer-chowmein.jpeg_a9437c59.jpeg" alt="Finished Paneer Chowmein plate" onerror="imgErr(this,'paneer-chowmein')">
         <div class="media-scrim" aria-hidden="true"></div>
         <div class="media-scrim-top" aria-hidden="true"></div>
@@ -1015,7 +1057,6 @@ html.light .loc-status.err{color:#b3261e}
     <div class="media">
       <div class="media-3d">
         <img class="media-layer layer-start" src="./src/assets/images/chai_stage_start_1798196506224.jpg" alt="Steaming terracotta kulhad chai with cardamom and ginger" referrerpolicy="no-referrer" onerror="imgErr(this,'tea')">
-        <video class="media-layer layer-vid" muted playsinline preload="auto" src="./chai-build.mp4" aria-hidden="true"></video>
         <img class="media-layer layer-done" src="./assets/aistudio/hot-milk-tea.jpeg_36dd93ea.jpeg" alt="Finished hot milk chai cup" onerror="imgErr(this,'tea')">
         <div class="media-scrim" aria-hidden="true"></div>
         <div class="media-scrim-top" aria-hidden="true"></div>
@@ -1130,6 +1171,21 @@ html.light .loc-status.err{color:#b3261e}
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="loc-prompt hidden" id="locPrompt" role="dialog" aria-label="Location permission">
+  <div class="loc-prompt-head">
+    <div class="loc-prompt-title">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+      <span>Enable Location Access</span>
+    </div>
+    <button type="button" class="loc-prompt-close" id="locPromptClose" aria-label="Dismiss location prompt">&times;</button>
+  </div>
+  <p class="loc-prompt-msg" id="locPromptMsg">Allow location access on your device to auto-fill your delivery address faster.</p>
+  <div class="loc-prompt-actions">
+    <button type="button" class="loc-prompt-allow" id="locPromptAllow" data-fetch-loc="prompt">Allow Location</button>
+    <button type="button" class="loc-prompt-skip" id="locPromptSkip">Not now</button>
+  </div>
+</div>
 
 <!-- CART DRAWER -->
 <div class="overlay" id="ov"></div>
@@ -1486,6 +1542,7 @@ function showToast(msg){
   const t=$("#toast"); t.textContent=msg; t.classList.add("show");
   clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove("show"),1800);
 }
+window.toast=showToast;
 
 /* ========= THEME TOGGLE ========= */
 const THEME_KEY="gh_theme";
@@ -1629,12 +1686,12 @@ function renderCart(){
   $("#sGst").textContent=inr(t.gst);
   $("#sFee").textContent=t.fee?inr(t.fee):"—";
   $("#sTot").textContent=inr(t.total);
-  $("#otypes").innerHTML=[["delivery","Delivery"],["pickup","Pickup"],["dinein","Dine-In"]]
-    .map(([k,l])=>`<button type="button" class="otype-btn ${k===orderType?'on':''}" data-otype="${k}">${l}</button>`).join("");
+  if(orderType==="dinein") orderType="delivery";
+  $("#otypes").innerHTML=renderOtypeButtons("data-otype");
   if(typeof renderCartDeliverySummary==="function") renderCartDeliverySummary();
   refreshCancelBoxes();
-  renderInlineMenu();
-  if($("#fullMenuModal").classList.contains("open")) renderFullMenu();
+  renderInlineMenu(false);
+  if($("#fullMenuModal").classList.contains("open")) renderFullMenu(false);
 }
 
 /* ========= SAVED DELIVERY DETAILS & AUTO-FETCH LOCATION ========= */
@@ -1663,6 +1720,29 @@ let gmpLoaderPromise=null;
 function getMapsApiKey(){
   const raw=document.querySelector('meta[name="gmp-api-key"]')?.getAttribute("content")||"";
   return raw && !raw.includes("VITE_GOOGLE_MAPS_API_KEY") ? raw.trim() : "";
+}
+function getMapboxToken(){
+  const raw=document.querySelector('meta[name="mapbox-token"]')?.getAttribute("content")||"";
+  const token=raw && !raw.includes("VITE_MAPBOX_ACCESS_TOKEN") ? raw.trim() : "";
+  // Reject secret Mapbox tokens (sk.*) in browser code
+  return /^sk\./i.test(token) ? "" : token;
+}
+async function reverseGeocodeMapbox(lat,lng){
+  const token=getMapboxToken();
+  if(!token || !Number.isFinite(lat) || !Number.isFinite(lng) || Math.abs(lat)>90 || Math.abs(lng)>180) return "";
+  const url=new URL("https://api.mapbox.com/search/geocode/v6/reverse");
+  url.searchParams.set("longitude",String(lng));
+  url.searchParams.set("latitude",String(lat));
+  url.searchParams.set("country","IN");
+  url.searchParams.set("language","en");
+  url.searchParams.set("limit","1");
+  url.searchParams.set("access_token",token);
+  const res=await fetch(url.toString(),{cache:"no-store"});
+  if(!res.ok) return "";
+  const data=await res.json();
+  const props=data?.features?.[0]?.properties||{};
+  const formatted=String(props.full_address || [props.name,props.place_formatted].filter(Boolean).join(", ") || "").trim();
+  return formatted;
 }
 function loadGoogleMapsGeocoder(){
   const key=getMapsApiKey();
@@ -1744,33 +1824,46 @@ function renderCartDeliverySummary(){
   if(!d.name && !d.tel && !d.addr){
     slot.innerHTML=`<div class="delivery-summary"><div class="ds-txt"><strong>Delivery &amp; contact details</strong><div class="ds-line">Add phone, address or auto-fetch location</div></div><button type="button" class="ds-edit" id="editDeliveryBtn">Add</button></div>`;
   } else {
-    const place=orderType==="pickup"?"Pickup at café":(d.addr||(orderType==="dinein"?"Add table no.":"Add delivery address"));
+    const place=orderType==="pickup"?(d.addr||"Cash on Delivery"):(d.addr||"Add delivery address");
     const line1=[d.name||"Add name",d.tel||"Add contact no."].join(" · ");
     slot.innerHTML=`<div class="delivery-summary"><div class="ds-txt"><strong>${esc(line1)}</strong><div class="ds-line">${esc(place)}${d.landmark?` (${esc(d.landmark)})`:""}</div></div><button type="button" class="ds-edit" id="editDeliveryBtn">Edit</button></div>`;
   }
   $("#editDeliveryBtn")?.addEventListener("click",()=>openDeliveryModal(true));
 }
+function renderOtypeButtons(attr){
+  return [
+    ["delivery","Delivery",""],
+    ["pickup","Cash on Delivery",""],
+    ["dinein","Dine-In","Coming Soon"]
+  ].map(([k,l,sub])=>{
+    const soon=k==="dinein";
+    const on=!soon&&k===orderType;
+    return `<button type="button" class="otype-btn${on?' on':''}${soon?' is-soon':''}" ${attr}="${k}"${soon?' aria-disabled="true"':''}><span>${l}</span>${sub?`<span class="otype-sub">${sub}</span>`:''}</button>`;
+  }).join("");
+}
 function syncDeliveryModeUI(){
-  const dine=orderType==="dinein", pick=orderType==="pickup";
-  $("#ddOtypes").innerHTML=[["delivery","Delivery"],["pickup","Pickup"],["dinein","Dine-In"]]
-    .map(([k,l])=>`<button type="button" class="otype-btn ${k===orderType?'on':''}" data-dd-otype="${k}">${l}</button>`).join("");
+  if(orderType==="dinein") orderType="delivery";
+  const pick=orderType==="pickup";
+  $("#ddOtypes").innerHTML=renderOtypeButtons("data-dd-otype");
   $("#ddAddrWrap").style.display=pick?"none":"";
-  $("#ddLandmarkWrap").style.display=pick||dine?"none":"";
+  $("#ddLandmarkWrap").style.display=pick?"none":"";
   $("#ddAddr").required=!pick;
-  $("#ddAddrL").textContent=dine?"Table number *":"Delivery address *";
-  $("#ddAddr").placeholder=dine?"e.g. Table 4":"House no., street, area, Varanasi";
-  $$("[data-fetch-loc='dd']").forEach(b=>b.style.display=dine?"none":"");
+  $("#ddAddrL").textContent="Delivery address *";
+  $("#ddAddr").placeholder="House no., street, area, Varanasi";
+  $$("[data-fetch-loc='dd']").forEach(b=>b.style.display="");
 }
 function syncCheckoutModeUI(){
-  const dine=orderType==="dinein", del=orderType==="delivery", pick=orderType==="pickup";
+  if(orderType==="dinein") orderType="delivery";
+  const pick=orderType==="pickup";
   $("#addrWrap").style.display=pick?"none":"";
-  $("#coLandmarkWrap").style.display=pick||dine?"none":"";
+  $("#coLandmarkWrap").style.display=pick?"none":"";
   $("#fAddrIn").required=!pick;
-  $("#addrL").textContent=dine?"Table number *":"Delivery address *";
-  $("#fAddrIn").placeholder=dine?"e.g. Table 4":"House no., street, area, Varanasi";
-  $("#coLocBtn").style.display=dine?"none":"";
-  $("#cashOpt").textContent=del?"Cash on Delivery":"Pay at Counter";
-  $("#cashOpt").value=$("#cashOpt").textContent;
+  $("#addrL").textContent="Delivery address *";
+  $("#fAddrIn").placeholder="House no., street, area, Varanasi";
+  $("#coLocBtn").style.display="";
+  $("#cashOpt").textContent="Cash on Delivery";
+  $("#cashOpt").value="Cash on Delivery";
+  if(pick) $("#fPay").value="Cash on Delivery";
 }
 function fillDeliveryInputs(){
   const d=loadDelivery();
@@ -1787,12 +1880,12 @@ function fillDeliveryInputs(){
 function fillCheckoutInputs(){
   const d=loadDelivery();
   const signedName=(window.__ghAuthUser?.displayName||"").trim();
-  if(!$("#fName").value) $("#fName").value=d.name||signedName;
-  if(!$("#fTel").value) $("#fTel").value=d.tel;
-  if(!$("#fAltTel").value) $("#fAltTel").value=d.altTel;
-  if(!$("#fAddrIn").value) $("#fAddrIn").value=d.addr;
-  if(!$("#fLandmark").value) $("#fLandmark").value=d.landmark;
-  if(!$("#fNote").value) $("#fNote").value=d.note;
+  $("#fName").value=d.name||signedName;
+  $("#fTel").value=d.tel;
+  $("#fAltTel").value=d.altTel;
+  $("#fAddrIn").value=d.addr;
+  $("#fLandmark").value=d.landmark;
+  $("#fNote").value=d.note;
   if(d.mapsUrl) setLocStatus("co","Location pinned", "ok", d.mapsUrl);
   else setLocStatus("co","");
 }
@@ -1805,66 +1898,200 @@ function openDeliveryModal(reopenCart=false){
   $("#deliveryModal").classList.add("open");
 }
 
+const LOC_DISMISS_KEY="gh_loc_prompt_dismissed_v1";
+function detectDevicePlatform(){
+  const ua=navigator.userAgent||"";
+  const plat=navigator.platform||"";
+  const touch=navigator.maxTouchPoints||0;
+  if(/iPhone|iPod/i.test(ua)) return "iphone";
+  if(/iPad/i.test(ua) || (/Macintosh/i.test(ua) && touch>1) || (plat==="MacIntel" && touch>1)) return "ipad";
+  if(/Android/i.test(ua)) return "android";
+  if(/Win/i.test(plat) || /Windows/i.test(ua)) return "windows";
+  if(/Mac/i.test(plat) || /Macintosh|Mac OS X/i.test(ua)) return "mac";
+  return "other";
+}
+function isEdgeBrowser(){
+  return /Edg\/|EdgA\/|EdgiOS\//i.test(navigator.userAgent||"");
+}
+function locationDeniedHelp(err){
+  const rawMsg=String(err?.message||"");
+  if(/permissions policy|disabled in this document/i.test(rawMsg)){
+    return "Location is blocked by the embedded preview frame. Open this website directly in a new Microsoft Edge/browser tab to allow location access.";
+  }
+  const p=detectDevicePlatform();
+  const edge=isEdgeBrowser();
+  if(edge){
+    if(p==="windows") return "Location blocked in Microsoft Edge (Windows). Click the lock/tune icon in the address bar → Permissions for this site → Location → Allow (or open edge://settings/content/location). Also turn on Windows Settings → Privacy & security → Location → Let desktop apps access your location.";
+    if(p==="mac") return "Location blocked in Microsoft Edge (Mac). Click the lock/tune icon in the address bar → Permissions → Location → Allow (edge://settings/content/location), and enable System Settings → Privacy & Security → Location Services → Microsoft Edge.";
+    if(p==="android") return "Location blocked in Microsoft Edge (Android). Tap the lock icon next to the address bar → Permissions → Location → Allow, and enable device Location.";
+    if(p==="iphone"||p==="ipad") return `Location blocked in Microsoft Edge (${p==="ipad"?"iPad":"iPhone"}). Open Settings → Privacy & Security → Location Services → Edge → While Using the App, then tap Try Again.`;
+  }
+  if(p==="iphone") return "Location blocked on iPhone. Go to Settings → Privacy & Security → Location Services → your browser → While Using the App, then tap again.";
+  if(p==="ipad") return "Location blocked on iPad. Go to Settings → Privacy & Security → Location Services → your browser → While Using the App, then tap again.";
+  if(p==="android") return "Location blocked on Android. Tap the lock/site icon next to the address bar → Permissions → Location → Allow (and turn on device GPS).";
+  if(p==="mac") return "Location blocked on Mac. Open System Settings → Privacy & Security → Location Services to allow your browser, and allow location in the address bar.";
+  if(p==="windows") return "Location blocked on Windows. Open Settings → Privacy & security → Location to turn it on, and allow location via the address-bar icon.";
+  return "Location permission denied. Allow location access in your browser and device settings, or enter your address manually.";
+}
+function hideLocPrompt(remember=false){
+  $("#locPrompt")?.classList.add("hidden");
+  if(remember){ try{ localStorage.setItem(LOC_DISMISS_KEY,"1"); }catch(_){} }
+}
+async function maybeShowLocPrompt(){
+  const box=$("#locPrompt");
+  if(!box || !navigator.geolocation) return;
+  try{ if(localStorage.getItem(LOC_DISMISS_KEY)==="1") return; }catch(_){}
+  const d=loadDelivery();
+  if(d.lat!==null && d.lng!==null) return;
+  if(navigator.permissions && typeof navigator.permissions.query==="function"){
+    try{
+      const st=await navigator.permissions.query({name:"geolocation"});
+      if(st.state==="granted") return;
+      if(st.state==="denied"){
+        const msg=$("#locPromptMsg");
+        if(msg) msg.textContent=locationDeniedHelp();
+        const allow=$("#locPromptAllow");
+        if(allow) allow.textContent="Try Again";
+      }
+      st.onchange=()=>{ if(st.state==="granted") hideLocPrompt(true); };
+    }catch(_){}
+  }
+  const p=detectDevicePlatform();
+  const label={iphone:"iPhone",ipad:"iPad",android:"Android",mac:"Mac",windows:"Windows"}[p];
+  if(label && $("#locPromptMsg") && !$("#locPromptMsg").textContent.includes("blocked")){
+    const dev=isEdgeBrowser()?`Microsoft Edge (${label})`:label;
+    $("#locPromptMsg").textContent=`Allow location access on ${dev} to auto-fill your delivery address faster.`;
+  }
+  box.classList.remove("hidden");
+}
+$("#locPromptClose")?.addEventListener("click",()=>hideLocPrompt(true));
+$("#locPromptSkip")?.addEventListener("click",()=>hideLocPrompt(true));
+
 function autoFetchLocation(target){
   if(pendingLocBusy) return;
+  const isPrompt=target==="prompt";
+  if(window.isSecureContext===false){
+    const msg="Location requires a secure (HTTPS) connection. Please type your address.";
+    if(isPrompt){ const pm=$("#locPromptMsg"); if(pm) pm.textContent=msg; showToast("HTTPS required for location"); }
+    else setLocStatus(target,msg,"err");
+    return;
+  }
   if(!navigator.geolocation){
-    setLocStatus(target,"Location is not supported by this browser. Please type your address.","err");
+    const msg="Location is not supported by this browser. Please type your address.";
+    if(isPrompt){ const pm=$("#locPromptMsg"); if(pm) pm.textContent=msg; }
+    else setLocStatus(target,msg,"err");
     return;
   }
   const btns=$$(`[data-fetch-loc="${target}"]`);
   pendingLocBusy=true;
-  btns.forEach(b=>{ b.disabled=true; const s=b.querySelector("span"); if(s) s.textContent="Fetching..."; });
-  setLocStatus(target,"Detecting your current GPS location...");
+  btns.forEach(b=>{
+    b.disabled=true;
+    const s=b.querySelector("span");
+    if(s) s.textContent="Fetching...";
+    else b.textContent="Requesting...";
+  });
+  if(!isPrompt) setLocStatus(target,"Detecting your current GPS location...");
 
-  navigator.geolocation.getCurrentPosition(
-    async pos=>{
-      const lat=Number(pos.coords.latitude.toFixed(6));
-      const lng=Number(pos.coords.longitude.toFixed(6));
-      const mapsUrl=`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
-      const addrInput=target==="co"?$("#fAddrIn"):$("#ddAddr");
-      try{
+  const handleSuccess=async pos=>{
+    const lat=Number(pos.coords.latitude.toFixed(6));
+    const lng=Number(pos.coords.longitude.toFixed(6));
+    const mapsUrl=`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+    const addrInput=target==="co"?$("#fAddrIn"):target==="dd"?$("#ddAddr"):null;
+    try{
+      let formatted="";
+      if(getMapboxToken()){
+        try{ formatted=await reverseGeocodeMapbox(lat,lng); }catch(_){}
+      }
+      if(formatted){
+        if(addrInput) addrInput.value=formatted;
+        saveDelivery({addr:formatted,lat,lng,mapsUrl});
+        if($("#ddAddr") && !$("#ddAddr").value.trim()) $("#ddAddr").value=formatted;
+        if($("#fAddrIn") && !$("#fAddrIn").value.trim()) $("#fAddrIn").value=formatted;
+        if(isPrompt) hideLocPrompt(true);
+        else setLocStatus(target,"Location detected & address filled","ok",mapsUrl);
+        showToast("Location detected!");
+      } else {
         const geocoder=await loadGoogleMapsGeocoder();
         if(geocoder){
           const {results}=await geocoder.geocode({location:{lat,lng}});
-          const formatted=results?.[0]?.formatted_address||"";
+          formatted=results?.[0]?.formatted_address||"";
           if(formatted){
             if(addrInput) addrInput.value=formatted;
             saveDelivery({addr:formatted,lat,lng,mapsUrl});
-            setLocStatus(target,"Location detected & address filled","ok",mapsUrl);
+            if($("#ddAddr") && !$("#ddAddr").value.trim()) $("#ddAddr").value=formatted;
+            if($("#fAddrIn") && !$("#fAddrIn").value.trim()) $("#fAddrIn").value=formatted;
+            if(isPrompt) hideLocPrompt(true);
+            else setLocStatus(target,"Location detected & address filled","ok",mapsUrl);
             showToast("Location detected!");
           } else {
             saveDelivery({lat,lng,mapsUrl});
-            setLocStatus(target,`GPS pinned (${lat}, ${lng}). Please add flat/street name.`,"ok",mapsUrl);
+            if(isPrompt) hideLocPrompt(true);
+            else setLocStatus(target,`GPS pinned (${lat}, ${lng}). Please add flat/street name.`,"ok",mapsUrl);
+            showToast("Location enabled!");
           }
         } else {
           saveDelivery({lat,lng,mapsUrl});
           if(addrInput && !addrInput.value.trim()) addrInput.value=`GPS: ${lat}, ${lng}`;
-          setLocStatus(target,`GPS pinned (${lat}, ${lng}). Add street/landmark if needed.`,"ok",mapsUrl);
+          if(isPrompt) hideLocPrompt(true);
+          else setLocStatus(target,`GPS pinned (${lat}, ${lng}). Add street/landmark if needed.`,"ok",mapsUrl);
           showToast("GPS location pinned!");
         }
-      }catch(err){
-        const msg=String(err?.code||err?.message||err||"");
-        if(msg.includes("OVER_QUERY_LIMIT")||msg.includes("RESOURCE_EXHAUSTED")||msg.includes("429")){
-          window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
-        }
-        saveDelivery({lat,lng,mapsUrl});
-        if(addrInput && !addrInput.value.trim()) addrInput.value=`GPS: ${lat}, ${lng}`;
-        setLocStatus(target,`GPS pinned (${lat}, ${lng}). Please confirm your street address.`,"ok",mapsUrl);
-      }finally{
-        pendingLocBusy=false;
-        btns.forEach(b=>{ b.disabled=false; const s=b.querySelector("span"); if(s) s.textContent="Auto-Fetch Location"; });
       }
-    },
-    err=>{
+    }catch(err){
+      const msg=String(err?.code||err?.status||err?.message||err||"");
+      if(msg.includes("OVER_QUERY_LIMIT")||msg.includes("RESOURCE_EXHAUSTED")||msg.includes("429")){
+        window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
+      }
+      saveDelivery({lat,lng,mapsUrl});
+      if(addrInput && !addrInput.value.trim()) addrInput.value=`GPS: ${lat}, ${lng}`;
+      if(isPrompt) hideLocPrompt(true);
+      else setLocStatus(target,`GPS pinned (${lat}, ${lng}). Please confirm your street address.`,"ok",mapsUrl);
+      showToast("Location enabled!");
+    }finally{
       pendingLocBusy=false;
-      btns.forEach(b=>{ b.disabled=false; const s=b.querySelector("span"); if(s) s.textContent="Auto-Fetch Location"; });
-      const msg=err?.code===1
-        ? "Location permission denied. Allow location access or enter address manually."
-        : err?.code===3
-          ? "Location request timed out. Please try again or type your address."
-          : "Could not detect location. Please type your address manually.";
+      btns.forEach(b=>{
+        b.disabled=false;
+        const s=b.querySelector("span");
+        if(s) s.textContent="Auto-Fetch Location";
+        else b.textContent="Allow Location";
+      });
+    }
+  };
+  const handleError=(err,usedFallback)=>{
+    // Microsoft Edge on Windows/Mac often fails high-accuracy lookup without GPS hardware;
+    // retry once with standard Wi-Fi/IP accuracy before showing an error.
+    if(!usedFallback && (err?.code===2 || err?.code===3)){
+      if(!isPrompt) setLocStatus(target,"Retrying with standard location accuracy...");
+      navigator.geolocation.getCurrentPosition(
+        handleSuccess,
+        err2=>handleError(err2,true),
+        {enableHighAccuracy:false,timeout:10000,maximumAge:300000}
+      );
+      return;
+    }
+    pendingLocBusy=false;
+    btns.forEach(b=>{
+      b.disabled=false;
+      const s=b.querySelector("span");
+      if(s) s.textContent="Auto-Fetch Location";
+      else b.textContent="Try Again";
+    });
+    const msg=err?.code===1
+      ? locationDeniedHelp(err)
+      : err?.code===3
+        ? "Location request timed out. Please try again or type your address."
+        : "Could not detect location. Please check device Location Services or type your address.";
+    if(isPrompt){
+      const pm=$("#locPromptMsg");
+      if(pm) pm.textContent=msg;
+      showToast(err?.code===1?"Location permission denied":"Could not detect location");
+    } else {
       setLocStatus(target,msg,"err");
-    },
+    }
+  };
+  navigator.geolocation.getCurrentPosition(
+    handleSuccess,
+    err=>handleError(err,false),
     {enableHighAccuracy:true,timeout:12000,maximumAge:60000}
   );
 }
@@ -1927,7 +2154,7 @@ function buildMenuCardsHtml(list, queryText){
     </article>`;
   }).join(""):`<p style="color:var(--muted);grid-column:1/-1;text-align:center;padding:24px 0">No dishes match "${esc(queryText)}".</p>`;
 }
-function renderMenuInto(tabsEl, gridEl, cat, query){
+function renderMenuInto(tabsEl, gridEl, cat, query, animate=true){
   if(!tabsEl || !gridEl) return;
   tabsEl.innerHTML=["All",...CONFIG.categories].map(c=>`<button type="button" class="fm-tab ${c===cat?'on':''}" data-fmcat="${esc(c)}">${esc(c)}</button>`).join("");
   const term=query.trim().toLowerCase();
@@ -1935,10 +2162,12 @@ function renderMenuInto(tabsEl, gridEl, cat, query){
     if(term) return (d.name+" "+d.desc+" "+(d.cat||"")).toLowerCase().includes(term);
     return cat==="All"||d.cat===cat;
   });
+  gridEl.classList.toggle("is-entering",animate);
   gridEl.innerHTML=buildMenuCardsHtml(list, query);
+  if(animate) setTimeout(()=>gridEl.classList.remove("is-entering"),560);
 }
-function renderFullMenu(){ renderMenuInto($("#fmTabs"),$("#fmGrid"),fmCat,fmQuery); }
-function renderInlineMenu(){ renderMenuInto($("#inTabs"),$("#inGrid"),fmCat,""); }
+function renderFullMenu(animate=true){ renderMenuInto($("#fmTabs"),$("#fmGrid"),fmCat,fmQuery,animate); }
+function renderInlineMenu(animate=true){ renderMenuInto($("#inTabs"),$("#inGrid"),fmCat,"",animate); }
 
 $("#fmSearch").oninput=e=>{
   fmQuery=e.target.value;
@@ -1963,8 +2192,14 @@ document.addEventListener("click",e=>{
   if(d.add){ addItem(d.add,1); }
   else if(d.dec){ cart[d.dec]--; if(cart[d.dec]<=0) delete cart[d.dec]; renderCart(); }
   else if(d.del){ delete cart[d.del]; renderCart(); }
-  else if(d.otype){ orderType=d.otype; renderCart(); }
-  else if(d.ddOtype){ orderType=d.ddOtype; syncDeliveryModeUI(); renderCart(); }
+  else if(d.otype){
+    if(d.otype==="dinein"){ showToast("Dine-In is coming soon!"); return; }
+    orderType=d.otype; renderCart();
+  }
+  else if(d.ddOtype){
+    if(d.ddOtype==="dinein"){ showToast("Dine-In is coming soon!"); return; }
+    orderType=d.ddOtype; syncDeliveryModeUI(); renderCart();
+  }
   else if(d.fetchLoc){ autoFetchLocation(d.fetchLoc); }
   else if(d.fmcat){ fmCat=d.fmcat; fmQuery=""; $("#fmSearch").value=""; renderInlineMenu(); if($("#fullMenuModal").classList.contains("open")) renderFullMenu(); }
   else if(d.openModal){ openModal(d.openModal); }
@@ -2030,12 +2265,12 @@ $("#coForm").onsubmit=e=>{
     note:$("#fNote").value.trim()
   });
   const t=totals(), oid="GH"+Date.now().toString().slice(-6);
-  const label={delivery:"Delivery",pickup:"Pickup",dinein:"Dine-In"}[orderType];
+  const label={delivery:"Delivery",pickup:"Cash on Delivery",dinein:"Dine-In"}[orderType];
   const isUpi=$("#fPay").value==="UPI";
   const utr=isUpi?($("#fUtr").value||"").trim():"";
   const payLabel=isUpi?`PhonePe UPI${utr?` (UTR: ${utr})`:""}`:$("#fPay").value;
   const lines=Object.entries(cart).filter(([id])=>LINES[id]).map(([id,q])=>`${q} x ${LINES[id].name} - ${inr(LINES[id].price*q)}`);
-  const where=orderType==="dinein"?`Table: ${saved.addr}`:orderType==="delivery"?`Address: ${saved.addr}${saved.landmark?`\nLandmark: ${saved.landmark}`:""}${saved.mapsUrl?`\nLocation Pin: ${saved.mapsUrl}`:""}`:"Pickup at café";
+  const where=orderType==="delivery"?`Address: ${saved.addr}${saved.landmark?`\nLandmark: ${saved.landmark}`:""}${saved.mapsUrl?`\nLocation Pin: ${saved.mapsUrl}`:""}`:(saved.addr?`Address: ${saved.addr}${saved.landmark?`\nLandmark: ${saved.landmark}`:""}${saved.mapsUrl?`\nLocation Pin: ${saved.mapsUrl}`:""}`:"Cash on Delivery");
   const altLine=saved.altTel?`\nAlt Phone: ${saved.altTel}`:"";
   const noteLine=saved.note?`\nNote: ${saved.note}`:"";
   const gstLine=t.gst>0?`\nGST (${CONFIG.gstPercent}%): ${inr(t.gst)}`:"";
@@ -2168,31 +2403,33 @@ function build(i){
   sec.dataset.built="1";
   const vid=sec.querySelector("video.layer-vid");
   const revealMs=Math.max(400,parseFloat(sec.dataset.reveal||"2.0")*1000);
-  let finished=false;
+  let finished=false, fellBack=false;
   const finish=()=>{
     if(finished) return; finished=true;
     sec.classList.remove("playing");
     sec.classList.add("shown","done");
     syncCue();
   };
-  const showTimer=setTimeout(()=>sec.classList.add("shown"),revealMs);
-  const failTimer=setTimeout(finish,9000);
+  const showTimer=setTimeout(()=>sec.classList.add("shown"),vid?revealMs:160);
+  const failTimer=setTimeout(finish,vid?9000:revealMs);
 
   if(vid){
     const handleFallback=()=>{
+      if(fellBack) return; fellBack=true;
       clearTimeout(showTimer);
-      setTimeout(()=>sec.classList.add("shown"),Math.min(revealMs,550));
+      setTimeout(()=>sec.classList.add("shown"),160);
       setTimeout(finish,revealMs);
     };
     vid.addEventListener("ended",()=>{ clearTimeout(failTimer); finish(); },{once:true});
     vid.addEventListener("error",()=>{ clearTimeout(failTimer); handleFallback(); },{once:true});
     const p=vid.play();
     if(p && typeof p.then==="function"){
-      p.then(()=>{ sec.classList.add("playing"); }).catch(()=>{ clearTimeout(failTimer); handleFallback(); });
-    } else {
+      p.then(()=>{ if(!fellBack) sec.classList.add("playing"); }).catch(()=>{ clearTimeout(failTimer); handleFallback(); });
+    } else if(!fellBack) {
       sec.classList.add("playing");
     }
   } else {
+    requestAnimationFrame(()=>setTimeout(()=>sec.classList.add("shown"),120));
     setTimeout(finish,revealMs);
   }
 }
@@ -2373,6 +2610,7 @@ moveLine();
 build(0);
 syncCue();
 if(loadLastOrder()) startCancelTimer();
+setTimeout(maybeShowLocPrompt,900);
 </script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
