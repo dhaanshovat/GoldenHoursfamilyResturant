@@ -579,25 +579,57 @@ html.light .modal-card{background:linear-gradient(155deg,rgba(194,149,32,.07) 0%
 .co-item .nm-desc{display:block;font-size:10.5px;color:var(--muted);line-height:1.3;margin-top:2px}
 .co-item .pr{color:var(--accent);font-variant-numeric:tabular-nums}
 .qr-box{border:1px solid var(--hair-strong);border-radius:18px;padding:16px;background:linear-gradient(155deg,rgba(216,178,76,.08) 0%,rgba(var(--stage-rgb),.54) 100%);text-align:center;margin-bottom:12px;box-shadow:var(--glass-sheen)}
-.qr-box img{width:176px;height:176px;object-fit:contain;background:#fff;padding:6px;border-radius:14px;margin:8px auto 6px;display:block;border:1px solid rgba(250,230,158,.45);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.upi-plat-hint{
+  display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  padding:6px 10px;border-radius:10px;margin:0 0 10px;
+  background:rgba(216,178,76,.10);border:1px solid var(--hair);
+  font-family:var(--f-ui);font-size:10.5px;color:var(--accent-hi);line-height:1.35;
+}
+.upi-pay-layout{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.upi-qr-col{display:flex;flex-direction:column;align-items:center}
+.upi-apps-col{display:flex;flex-direction:column;width:100%}
+/* App-first on Android & iPhone */
+.qr-box[data-pay-platform="android"] .upi-apps-col,
+.qr-box[data-pay-platform="iphone"] .upi-apps-col{order:1}
+.qr-box[data-pay-platform="android"] .upi-qr-col,
+.qr-box[data-pay-platform="iphone"] .upi-qr-col{order:2;margin-top:8px;padding-top:10px;border-top:1px dashed var(--soft-bd)}
+.qr-box[data-pay-platform="android"] img#qrImg,
+.qr-box[data-pay-platform="iphone"] img#qrImg{width:146px;height:146px}
+/* QR-first on Mac & Windows desktop */
+.qr-box[data-pay-platform="mac"] img#qrImg,
+.qr-box[data-pay-platform="windows"] img#qrImg,
+.qr-box[data-pay-platform="other"] img#qrImg{width:212px;height:212px}
+/* Side-by-side hybrid layout on iPad */
+.qr-box[data-pay-platform="ipad"] .upi-pay-layout{display:grid;grid-template-columns:168px 1fr;gap:14px;align-items:center;text-align:left}
+.qr-box[data-pay-platform="ipad"] img#qrImg{width:154px;height:154px;margin:2px auto 4px}
+@media (max-width:560px){
+  .qr-box[data-pay-platform="ipad"] .upi-pay-layout{grid-template-columns:1fr;text-align:center}
+}
+.qr-box img{width:176px;height:176px;object-fit:contain;background:#fff;padding:6px;border-radius:14px;margin:6px auto 4px;display:block;border:1px solid rgba(250,230,158,.45);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.upi-qr-tools{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px 0 2px}
 .upi-primary-pay{
-  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
-  padding:11px 16px;border-radius:14px;margin:8px 0 8px;
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:46px;
+  padding:11px 16px;border-radius:14px;margin:8px 0 6px;touch-action:manipulation;
   background:var(--gold-foil-btn);border:1px solid rgba(255,244,198,.44);color:var(--btn-ink);
-  font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
   text-shadow:0 1px 0 rgba(255,250,224,.3);box-shadow:var(--gold-bevel),0 8px 24px rgba(216,178,76,.32);
   transition:transform .3s var(--ease),box-shadow .3s var(--ease);
 }
 .upi-primary-pay:hover{background:var(--gold-foil-hover);transform:translateY(-1px) scale(1.02);box-shadow:var(--gold-bevel),var(--gold-glow-rich)}
-.upi-apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px}
+.upi-apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:4px}
+@media (max-width:360px){.upi-apps-grid{grid-template-columns:repeat(2,1fr)}}
 .upi-app-btn{
-  display:flex;align-items:center;justify-content:center;padding:8px 6px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;min-height:42px;padding:8px 6px;border-radius:12px;touch-action:manipulation;
   border:1px solid var(--soft-bd);background:rgba(var(--stage-rgb),.45);color:var(--cream);
-  font-family:var(--f-ui);font-size:10.5px;font-weight:600;letter-spacing:.03em;white-space:nowrap;
+  font-family:var(--f-ui);font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap;
   transition:border-color .28s var(--ease),color .28s var(--ease),background .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease);
 }
 .upi-app-btn:hover{border-color:var(--hair-strong);color:var(--accent-hi);background:rgba(216,178,76,.14);transform:translateY(-1px)}
 .upi-app-btn.on{background:var(--gold-foil-btn);border-color:rgba(255,244,198,.5);color:var(--btn-ink);font-weight:700;box-shadow:var(--gold-bevel),0 6px 18px rgba(216,178,76,.28)}
+/* Prevent iOS/iPadOS auto-zoom on UTR inputs & add safe-area bottom padding */
+#fUtr,#paycUtrInput{font-size:16px}
+.payc-card{padding-bottom:env(safe-area-inset-bottom,0px)}
+#co .modal-card{padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
 .upi-id-row{
   display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
   font-size:11.5px;color:var(--muted);margin:6px 0 8px;
@@ -1489,24 +1521,34 @@ html.light .loc-status.err{color:#b3261e}
           <option id="cashOpt" value="Cash on Delivery">Cash on Delivery</option>
         </select>
       </div>
-      <div class="qr-box" id="qrBox">
-        <p style="font-size:12px;color:var(--muted);margin:0">Select your UPI app — exact bill amount auto-fills</p>
-        <img id="qrImg" src="./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg" alt="UPI Payment QR Code" data-no-logo="1" onerror="this.onerror=null;this.src='./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg'">
-        <p style="color:var(--accent-hi);font-weight:700;margin:4px 0 4px;font-variant-numeric:tabular-nums" id="qrAmt"></p>
-        <div class="upi-apps-grid" id="upiAppsGrid">
-          <a id="upiPhonePe" data-upi-app="phonepe" data-upi-name="PhonePe" href="#" class="upi-app-btn on">PhonePe</a>
-          <a id="upiGPay" data-upi-app="gpay" data-upi-name="GPay" href="#" class="upi-app-btn">GPay</a>
-          <a id="upiPaytm" data-upi-app="paytm" data-upi-name="Paytm" href="#" class="upi-app-btn">Paytm</a>
-          <a id="upiBhim" data-upi-app="bhim" data-upi-name="BHIM" href="#" class="upi-app-btn">BHIM</a>
-          <a id="upiCred" data-upi-app="cred" data-upi-name="CRED" href="#" class="upi-app-btn">CRED</a>
-          <a id="upiAmazon" data-upi-app="amazon" data-upi-name="Amazon Pay" href="#" class="upi-app-btn">Amazon Pay</a>
+      <div class="qr-box" id="qrBox" data-pay-platform="other">
+        <div class="upi-plat-hint" id="upiPlatHint">Select your UPI app — exact bill amount auto-fills</div>
+        <div class="upi-pay-layout">
+          <div class="upi-qr-col">
+            <img id="qrImg" src="./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg" alt="UPI Payment QR Code" data-no-logo="1" onerror="this.onerror=null;this.src='./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg'">
+            <p style="color:var(--accent-hi);font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums" id="qrAmt"></p>
+            <div class="upi-qr-tools">
+              <button type="button" class="upi-mini-btn" id="copyAmtBtn">Copy Amount</button>
+              <a class="upi-mini-btn" id="dlQrBtn" download="golden-hours-upi-qr.png" href="./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg">Save QR</a>
+            </div>
+          </div>
+          <div class="upi-apps-col">
+            <div class="upi-apps-grid" id="upiAppsGrid">
+              <a id="upiPhonePe" data-upi-app="phonepe" data-upi-name="PhonePe" href="#" class="upi-app-btn on">PhonePe</a>
+              <a id="upiGPay" data-upi-app="gpay" data-upi-name="GPay" href="#" class="upi-app-btn">GPay</a>
+              <a id="upiPaytm" data-upi-app="paytm" data-upi-name="Paytm" href="#" class="upi-app-btn">Paytm</a>
+              <a id="upiBhim" data-upi-app="bhim" data-upi-name="BHIM" href="#" class="upi-app-btn">BHIM</a>
+              <a id="upiCred" data-upi-app="cred" data-upi-name="CRED" href="#" class="upi-app-btn">CRED</a>
+              <a id="upiAmazon" data-upi-app="amazon" data-upi-name="Amazon Pay" href="#" class="upi-app-btn">Amazon Pay</a>
+            </div>
+            <a id="upiPayBtn" href="#" class="upi-primary-pay">Go to App for Payment</a>
+            <a id="upiAnyBtn" data-upi-app="upi" data-upi-name="UPI App" href="#" style="display:inline-block;font-size:11px;color:var(--muted);text-decoration:underline;margin:2px 0 4px">Or open any other UPI app</a>
+          </div>
         </div>
-        <a id="upiPayBtn" href="#" class="upi-primary-pay">Go to App for Payment</a>
-        <a id="upiAnyBtn" data-upi-app="upi" data-upi-name="UPI App" href="#" style="display:inline-block;font-size:11px;color:var(--muted);text-decoration:underline;margin:2px 0 6px">Or open any other UPI app</a>
         <div class="upi-id-row">
           <span>UPI ID:</span>
           <code id="upiIdTxt">7084618411@ybl</code>
-          <button type="button" class="upi-mini-btn" id="copyUpiBtn">Copy</button>
+          <button type="button" class="upi-mini-btn" id="copyUpiBtn">Copy UPI ID</button>
         </div>
         <div class="upi-wait-bar hidden" id="upiWaitBar">
           <div id="upiWaitMsg">Waiting for payment in your UPI app. Return here once paid and paste your 12-digit UTR.</div>
@@ -1631,9 +1673,9 @@ html.light .loc-status.err{color:#b3261e}
           <button type="button" class="upi-mini-btn" id="paycNotDoneBtn" style="padding:9px 8px;border-radius:12px;border-color:rgba(235,87,87,.45);color:#ff9e96">Payment Failed?</button>
         </div>
         <button type="button" class="btn-outline" id="paycBackToCoBtn" style="padding:10px 14px">Change Payment Method</button>
-        <button type="button" class="btn-danger" id="paycCancelDisabledBtn" disabled aria-disabled="true" style="padding:9px 14px">Cancel Disabled (UPI Payment)</button>
+        <button type="button" class="btn-danger" id="paycCancelBtn" style="padding:10px 14px">Cancel UPI Transaction</button>
       </div>
-      <p class="payc-lock-note" id="paycLockNote">Secure UPI verification &bull; Do not press Back while payment is processing.</p>
+      <p class="payc-lock-note" id="paycLockNote">You can cancel this UPI transaction anytime before payment is confirmed.</p>
     </div>
   </div>
 </div>
@@ -1917,13 +1959,6 @@ function renderCancelUI(target, o, compact){
     target.innerHTML=`<div style="font-weight:600;color:#f28b82;margin-bottom:4px">Order ${esc(o.oid)} cancelled</div><div style="color:var(--muted);font-size:12px;margin-bottom:8px">If you already sent the WhatsApp message, notify us below.</div><a href="${waCancel}" target="_blank" rel="noopener" class="social-chip" style="display:inline-block">Send Cancellation on WhatsApp</a>`;
     return;
   }
-  if(isUpiOrder){
-    target.className=compact?"recent-order-box":"cancel-box";
-    target.innerHTML=`<div class="ro-head"><span>Recent order <strong>${esc(o.oid)}</strong> (${inr(o.total)})</span><span style="color:#5bd183;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase">UPI Paid</span></div>
-      <div class="cancel-disabled-note">Order cancellation is disabled for UPI payment orders. Please call us for urgent assistance.</div>
-      <button type="button" class="btn-danger" disabled aria-disabled="true">Cancel Order (Disabled for UPI)</button>`;
-    return;
-  }
   if(left<=0){
     if(compact){ target.innerHTML=""; return; }
     target.className="cancel-box";
@@ -1932,7 +1967,7 @@ function renderCancelUI(target, o, compact){
   }
   target.className=compact?"recent-order-box":"cancel-box";
   target.innerHTML=`<div class="ro-head"><span>Recent order <strong>${esc(o.oid)}</strong> (${inr(o.total)})</span><span class="ro-timer" data-ro-timer>${fmtLeft(left)}</span></div>
-    <div style="color:var(--muted);font-size:11.5px;margin-bottom:8px">You can cancel within 10 minutes of placing your order.</div>
+    <div style="color:var(--muted);font-size:11.5px;margin-bottom:8px">${isUpiOrder?"You can cancel within 10 minutes of placing your order. If paid via UPI, notify us on WhatsApp for refund confirmation.":"You can cancel within 10 minutes of placing your order."}</div>
     <button type="button" class="btn-danger" data-cancel-init="1">Cancel Order</button>
     <div class="hidden" data-cancel-confirm style="margin-top:8px">
       <div style="font-size:12px;color:var(--cream);margin-bottom:6px">Confirm cancellation of ${esc(o.oid)}?</div>
@@ -2746,12 +2781,14 @@ document.addEventListener("click",e=>{
 $$(".modal").forEach(m=>m.addEventListener("click",e=>{
   if(e.target!==m) return;
   if(m.id==="payConfirmModal"){
-    showToast("Cancel is disabled during UPI payment verification.");
+    cancelUpiTransaction();
     return;
   }
-  if(m.id==="co" && $("#fPay")?.value==="UPI"){
-    showToast("Cancel is permanently disabled for online (UPI) payment.");
-    return;
+  if(m.id==="co" && $("#fPay")?.value==="UPI" && upiState?.awaiting){
+    stopPaycTimers();
+    upiState.awaiting=false;
+    upiState.failed=false;
+    upiState.failReason="";
   }
   m.classList.remove("open");
 }));
@@ -2782,7 +2819,21 @@ function hasValidUtr(val){
   return String(raw).replace(/\D/g,"").length>=12;
 }
 function isUpiCancelLocked(){
-  return $("#fPay")?.value==="UPI" || ($("#payConfirmModal")?.classList.contains("open") && !upiState.verified);
+  return false;
+}
+function cancelUpiTransaction(){
+  stopPaycTimers();
+  upiState.awaiting=false;
+  upiState.failed=false;
+  upiState.verified=false;
+  upiState.autoPlacing=false;
+  upiState.failReason="";
+  upiState.txRef=newUpiTxRef();
+  if($("#fUtr")) $("#fUtr").value="";
+  if($("#paycUtrInput")) $("#paycUtrInput").value="";
+  $("#payConfirmModal")?.classList.remove("open");
+  syncQr();
+  showToast("UPI transaction cancelled.");
 }
 function stopPaycTimers(){
   if(paycTimerId){ clearInterval(paycTimerId); paycTimerId=null; }
@@ -2792,6 +2843,18 @@ function fmtMmSs(ms){
   const s=Math.max(0,Math.ceil(ms/1000));
   return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
 }
+function isDesktopPayPlatform(plat){
+  return plat==="mac" || plat==="windows" || plat==="other";
+}
+function getPayPlatformInfo(){
+  const p = typeof detectDevicePlatform==="function" ? detectDevicePlatform() : "other";
+  if(p==="iphone") return {key:"iphone",isDesktop:false,isIOS:true,hint:"iPhone: Tap your UPI app below — amount auto-fills cleanly.",pasteKey:"Tap & hold to paste 12-digit UTR"};
+  if(p==="ipad") return {key:"ipad",isDesktop:false,isIOS:true,hint:"iPad: Scan the QR with your phone OR tap a UPI app on the right.",pasteKey:"Tap & hold to paste 12-digit UTR"};
+  if(p==="android") return {key:"android",isDesktop:false,isIOS:false,hint:"Android: Tap your UPI app below — exact amount auto-fills.",pasteKey:"Long-press to paste 12-digit UTR"};
+  if(p==="mac") return {key:"mac",isDesktop:true,isIOS:false,hint:"Mac: Scan the QR with your iPhone or Android UPI app — exact amount auto-fills.",pasteKey:"Press ⌘V to paste 12-digit UTR"};
+  if(p==="windows") return {key:"windows",isDesktop:true,isIOS:false,hint:"Windows: Scan the QR with PhonePe, GPay, Paytm or any UPI app on your phone.",pasteKey:"Press Ctrl+V to paste 12-digit UTR"};
+  return {key:"other",isDesktop:true,isIOS:false,hint:"Scan the QR code with any UPI app on your phone — exact amount auto-fills.",pasteKey:"Paste 12-digit UTR"};
+}
 function buildUpiLinks(amount,note,txRef){
   const amt=Number(amount||0).toFixed(2);
   const pa=encodeURIComponent(CONFIG.upiId||"");
@@ -2800,15 +2863,18 @@ function buildUpiLinks(amount,note,txRef){
   const tr=encodeURIComponent(String(txRef||upiState.txRef||newUpiTxRef()).slice(0,30));
   const query=`pa=${pa}&pn=${pn}&tr=${tr}&am=${amt}&cu=INR&tn=${tn}`;
   const upi=`upi://pay?${query}`;
+  const pInfo=getPayPlatformInfo();
+  // iPhone & iPad use gpay:// for Google Pay; Android uses tez://
+  const gpayScheme=pInfo.isIOS?`gpay://upi/pay?${query}`:`tez://upi/pay?${query}`;
   return {
     upi,
     phonepe:`phonepe://pay?${query}`,
-    gpay:`tez://upi/pay?${query}`,
+    gpay:gpayScheme,
     paytm:`paytmmp://pay?${query}`,
     bhim:`bhim://upi/pay?${query}`,
     cred:`credpay://upi/pay?${query}`,
     amazon:upi,
-    qr:`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(upi)}`
+    qr:`https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data=${encodeURIComponent(upi)}`
   };
 }
 function setPaycStep(id,state,txt){
@@ -2833,12 +2899,13 @@ function updatePaycModalUI(mode, customMsg){
   if($("#paycAmt")) $("#paycAmt").textContent=inr(amt);
   if($("#paycMerchant")) $("#paycMerchant").textContent=`To ${CONFIG.upiName||CONFIG.restaurant} • ${CONFIG.upiId}`;
   if($("#paycRef")) $("#paycRef").textContent=upiState.txRef;
+  const pInfo=getPayPlatformInfo();
   if($("#paycReopenLink")){
-    $("#paycReopenLink").href=href;
-    $("#paycReopenLink").textContent=`Open ${upiState.appName} Again (${inr(amt)})`;
+    $("#paycReopenLink").href=pInfo.isDesktop?"#":href;
+    $("#paycReopenLink").textContent=pInfo.isDesktop?"Show QR Code":`Open ${upiState.appName} Again (${inr(amt)})`;
   }
   if($("#paycRetryLink")){
-    $("#paycRetryLink").href=href;
+    $("#paycRetryLink").href=pInfo.isDesktop?"#":href;
     $("#paycRetryLink").textContent=`Retry Payment (${inr(amt)})`;
   }
   const orb=$("#paycOrb"), icon=$("#paycOrbIcon");
@@ -2866,7 +2933,7 @@ function updatePaycModalUI(mode, customMsg){
     subActions.classList.remove("hidden");
     timerWrap.classList.remove("hidden");
     backToCo.classList.add("hidden");
-    lockNote.textContent="Cancel is disabled while UPI payment is in progress.";
+    lockNote.textContent="You can cancel this UPI transaction anytime before confirmation.";
   } else if(mode==="verify"){
     orb.classList.add("waiting");
     icon.innerHTML='<circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/>';
@@ -2992,11 +3059,10 @@ function syncPlaceOrderGate(){
   const btn=$("#coSubmitBtn"), note=$("#coGateNote"), cancelBtn=$("#coCancel");
   const isUpi=$("#fPay").value==="UPI";
   if(cancelBtn){
-    const lockCancel=isUpiCancelLocked();
-    cancelBtn.disabled=lockCancel;
-    cancelBtn.setAttribute("aria-disabled",lockCancel?"true":"false");
-    cancelBtn.textContent=lockCancel?"Cancel Disabled":"Back";
-    cancelBtn.title=lockCancel?"Cancel is permanently disabled for online (UPI) payment.":"";
+    cancelBtn.disabled=false;
+    cancelBtn.setAttribute("aria-disabled","false");
+    cancelBtn.textContent=isUpi?"Cancel":"Back";
+    cancelBtn.title=isUpi?"Cancel UPI payment and return to cart.":"";
   }
   if(!btn) return;
   if(!isUpi){
@@ -3049,7 +3115,7 @@ function renderUpiWaitBar(){
       : `Payment received (UTR ${utr})! Tap "Place order" to confirm.`;
   } else {
     bar.classList.remove("confirmed");
-    msg.textContent=`Redirected to ${upiState.appName} for ${inr(upiState.amount||totals().total)}. Cancel is disabled during UPI payment — return once paid to confirm payment received.`;
+    msg.textContent=`Redirected to ${upiState.appName} for ${inr(upiState.amount||totals().total)}. Return once paid to confirm payment received, or tap Cancel to abort.`;
   }
   syncPlaceOrderGate();
 }
@@ -3200,7 +3266,12 @@ async function pasteUtrFromClipboard(){
 const syncQr=()=>{
   const t=totals();
   const isUpi=$("#fPay").value==="UPI";
-  $("#qrBox").classList.toggle("hidden",!isUpi);
+  const pInfo=getPayPlatformInfo();
+  const box=$("#qrBox");
+  box.classList.toggle("hidden",!isUpi);
+  box.dataset.payPlatform=pInfo.key;
+  if($("#payConfirmModal")) $("#payConfirmModal").dataset.payPlatform=pInfo.key;
+  if($("#upiPlatHint")) $("#upiPlatHint").textContent=pInfo.hint;
   $("#qrAmt").textContent="Amount to pay: "+inr(t.total);
   if(CONFIG.upiId){
     const links=buildUpiLinks(t.total,`${CONFIG.restaurant} Order`,upiState.txRef);
@@ -3211,16 +3282,27 @@ const syncQr=()=>{
     if($("#upiBhim")) $("#upiBhim").href=links.bhim;
     if($("#upiCred")) $("#upiCred").href=links.cred;
     if($("#upiAmazon")) $("#upiAmazon").href=links.amazon;
-    if($("#upiAnyBtn")) $("#upiAnyBtn").href=links.upi;
+    if($("#upiAnyBtn")){
+      $("#upiAnyBtn").href=links.upi;
+      $("#upiAnyBtn").textContent=pInfo.isDesktop?"Try opening desktop UPI app":"Or open any other UPI app";
+    }
+    if($("#dlQrBtn") && t.total>0) $("#dlQrBtn").href=links.qr;
     const chosenHref=links[upiState.app]||links.upi;
     if($("#upiPayBtn")){
-      $("#upiPayBtn").href=chosenHref;
-      $("#upiPayBtn").textContent=`Go to ${upiState.appName} for Payment (${inr(t.total)})`;
+      if(pInfo.isDesktop){
+        $("#upiPayBtn").href="#";
+        $("#upiPayBtn").textContent=`I'm Scanning QR — Confirm (${inr(t.total)})`;
+      } else {
+        $("#upiPayBtn").href=chosenHref;
+        $("#upiPayBtn").textContent=`Go to ${upiState.appName} for Payment (${inr(t.total)})`;
+      }
     }
     if($("#upiRetryBtn")){
-      $("#upiRetryBtn").href=chosenHref;
+      $("#upiRetryBtn").href=pInfo.isDesktop?"#":chosenHref;
       $("#upiRetryBtn").textContent=`Retry Payment (${inr(t.total)})`;
     }
+    if($("#fUtr")) $("#fUtr").placeholder=pInfo.pasteKey;
+    if($("#paycUtrInput")) $("#paycUtrInput").placeholder=pInfo.pasteKey;
     $$("#upiAppsGrid .upi-app-btn").forEach(b=>b.classList.toggle("on",b.dataset.upiApp===upiState.app));
     if($("#qrImg") && t.total>0) $("#qrImg").src=links.qr;
   }
@@ -3235,28 +3317,82 @@ $("#fPay").onchange=()=>{
   syncQr();
 };
 $$("[data-upi-app]").forEach(el=>{
-  el.addEventListener("click",()=>{
+  el.addEventListener("click",e=>{
+    const pInfo=getPayPlatformInfo();
+    if(pInfo.isDesktop && el.id!=="upiAnyBtn"){
+      // On Mac/Windows avoid firing dead mobile deep-links; select app & focus QR confirmation
+      e.preventDefault();
+      upiState.app=el.dataset.upiApp;
+      upiState.appName=el.dataset.upiName;
+      syncQr();
+      showToast(`Scan the QR code using ${el.dataset.upiName} on your phone.`);
+      return;
+    }
     markUpiLaunched(el.dataset.upiApp,el.dataset.upiName,false);
   });
 });
-$("#upiPayBtn")?.addEventListener("click",()=>{
+$("#upiPayBtn")?.addEventListener("click",e=>{
+  const pInfo=getPayPlatformInfo();
+  if(pInfo.isDesktop){
+    e.preventDefault();
+    upiState.awaiting=false;
+    upiState.failed=false;
+    upiState.verified=false;
+    upiState.amount=totals().total;
+    openPayConfirmModal("verify");
+    return;
+  }
   markUpiLaunched(upiState.app,upiState.appName,false);
 });
-$("#upiRetryBtn")?.addEventListener("click",()=>{
+$("#upiRetryBtn")?.addEventListener("click",e=>{
+  const pInfo=getPayPlatformInfo();
+  if(pInfo.isDesktop){
+    e.preventDefault();
+    upiState.txRef=newUpiTxRef();
+    upiState.failed=false;
+    syncQr();
+    openPayConfirmModal("verify");
+    return;
+  }
   markUpiLaunched(upiState.app,upiState.appName,true);
   showToast(`Retrying payment in ${upiState.appName}...`);
+});
+$("#copyAmtBtn")?.addEventListener("click",async ()=>{
+  const amt=Number(totals().total||0).toFixed(2);
+  try{
+    if(navigator.clipboard?.writeText) await navigator.clipboard.writeText(amt);
+    showToast(`Amount copied: ₹${amt}`);
+  }catch(_){ showToast(`Amount: ₹${amt}`); }
 });
 $("#upiMarkFailedBtn")?.addEventListener("click",()=>{
   showUpiFailedBanner(`Payment via ${upiState.appName} was cancelled or failed. Tap Retry Payment to try again.`);
 });
 $("#upiCheckAgainBtn")?.addEventListener("click",pasteUtrFromClipboard);
-$("#paycReopenLink")?.addEventListener("click",()=>{
+$("#paycReopenLink")?.addEventListener("click",e=>{
+  const pInfo=getPayPlatformInfo();
+  if(pInfo.isDesktop){
+    e.preventDefault();
+    closePayConfirmModal();
+    $("#qrImg")?.scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
   upiState.awaiting=true;
   upiState.failed=false;
   upiState.launchedAt=Date.now();
   updatePaycModalUI("waiting");
 });
-$("#paycRetryLink")?.addEventListener("click",()=>{
+$("#paycRetryLink")?.addEventListener("click",e=>{
+  const pInfo=getPayPlatformInfo();
+  if(pInfo.isDesktop){
+    e.preventDefault();
+    upiState.txRef=newUpiTxRef();
+    upiState.failed=false;
+    upiState.failReason="";
+    syncQr();
+    updatePaycModalUI("verify");
+    startPaycCountdown();
+    return;
+  }
   upiState.txRef=newUpiTxRef();
   upiState.awaiting=true;
   upiState.failed=false;
@@ -3280,6 +3416,7 @@ $("#paycBackToCoBtn")?.addEventListener("click",()=>{
   upiState.awaiting=false;
   syncQr();
 });
+$("#paycCancelBtn")?.addEventListener("click",cancelUpiTransaction);
 $("#paycPasteBtn")?.addEventListener("click",async ()=>{
   try{
     if(!navigator.clipboard?.readText){ $("#paycUtrInput")?.focus(); showToast("Long-press UTR box to paste"); return; }
@@ -3297,6 +3434,9 @@ $("#paycUtrInput")?.addEventListener("input",()=>{
   const v=($("#paycUtrInput").value||"").replace(/\s+/g,"");
   if(v!==$("#paycUtrInput").value) $("#paycUtrInput").value=v;
   if($("#fUtr")) $("#fUtr").value=v;
+});
+$("#paycUtrInput")?.addEventListener("keydown",e=>{
+  if(e.key==="Enter"){ e.preventDefault(); $("#paycConfirmBtn")?.click(); }
 });
 $("#paycConfirmBtn")?.addEventListener("click",()=>{
   const v=($("#paycUtrInput")?.value||"").trim();
@@ -3340,9 +3480,12 @@ $("#checkoutBtn").onclick=()=>{
   checkUpiCallbackParams();
 };
 $("#coCancel").onclick=()=>{
-  if(isUpiCancelLocked()){
-    showToast("Cancel is permanently disabled for online (UPI) payment.");
-    return;
+  if($("#fPay")?.value==="UPI" && (upiState.awaiting || $("#payConfirmModal")?.classList.contains("open"))){
+    cancelUpiTransaction();
+  } else {
+    stopPaycTimers();
+    upiState.awaiting=false;
+    upiState.failed=false;
   }
   $("#co").classList.remove("open");
   openCart(true);
@@ -3401,7 +3544,7 @@ function submitCheckoutOrder(){
   $("#co").classList.remove("open");
   $("#done").classList.add("open");
   renderCancelUI($("#doneCancelBox"),orderObj,false);
-  if(!isUpi) startCancelTimer();
+  startCancelTimer();
   return true;
 }
 
