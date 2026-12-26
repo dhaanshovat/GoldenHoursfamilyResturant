@@ -495,6 +495,7 @@ aside.drawer.open{transform:translate3d(0,0,0)}
 .cart-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .cart-info{flex:1;min-width:0}
 .cart-name{font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-desc{font-size:11px;color:var(--muted);line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .cart-price{color:var(--accent);font-size:13.5px;margin-top:2px;font-variant-numeric:tabular-nums}
 .cart-qty{display:inline-flex;align-items:center;gap:10px;margin-top:6px}
 .cart-qty button{width:28px;height:28px;border-radius:12px;border:1px solid var(--soft-bd);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:15px;transition:border-color .45s var(--ease),background .45s var(--ease)}
@@ -574,7 +575,8 @@ html.light .modal-card{background:linear-gradient(155deg,rgba(194,149,32,.07) 0%
 .co-items{max-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--soft-bd)}
 .co-item{display:flex;align-items:center;gap:10px;font-size:13px}
 .co-item img{width:38px;height:38px;border-radius:12px;object-fit:cover;flex:none;background:var(--surface-2)}
-.co-item .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.co-item .nm{flex:1;min-width:0;line-height:1.3}
+.co-item .nm-desc{display:block;font-size:10.5px;color:var(--muted);line-height:1.3;margin-top:2px}
 .co-item .pr{color:var(--accent);font-variant-numeric:tabular-nums}
 .qr-box{border:1px solid var(--hair-strong);border-radius:18px;padding:16px;background:linear-gradient(155deg,rgba(216,178,76,.08) 0%,rgba(var(--stage-rgb),.54) 100%);text-align:center;margin-bottom:12px;box-shadow:var(--glass-sheen)}
 .qr-box img{width:176px;height:176px;object-fit:contain;background:#fff;padding:6px;border-radius:14px;margin:8px auto 6px;display:block;border:1px solid rgba(250,230,158,.45);box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -615,15 +617,103 @@ html.light .modal-card{background:linear-gradient(155deg,rgba(194,149,32,.07) 0%
 }
 .upi-wait-bar.confirmed{border-color:rgba(91,209,131,.55);background:rgba(15,138,60,.16)}
 .upi-wait-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.upi-fail-banner{
+  text-align:left;padding:12px 13px;border-radius:14px;margin:8px 0 10px;
+  border:1px solid rgba(235,87,87,.52);background:rgba(179,38,30,.16);
+  color:var(--cream);font-size:11.5px;line-height:1.45;
+  box-shadow:0 8px 22px rgba(179,38,30,.18);
+}
+html.light .upi-fail-banner{background:rgba(179,38,30,.10);border-color:rgba(179,38,30,.42)}
+.upi-fail-head{display:flex;align-items:flex-start;gap:10px}
+.upi-fail-icon{
+  width:24px;height:24px;border-radius:9999px;flex:none;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  background:#b3261e;color:#fff;font-family:var(--f-ui);font-size:13px;font-weight:800;
+}
+.upi-fail-title{font-family:var(--f-ui);font-size:12px;font-weight:700;color:#ff9e96;letter-spacing:.02em;margin-bottom:2px}
+html.light .upi-fail-title{color:#a12018}
+.upi-fail-msg{font-size:11.5px;color:var(--cream);opacity:.92}
+.upi-fail-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.upi-retry-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  padding:8px 14px;border-radius:12px;
+  background:var(--gold-foil-btn);border:1px solid rgba(255,244,198,.48);
+  color:var(--btn-ink);font-family:var(--f-ui);font-size:10.5px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+  box-shadow:var(--gold-bevel),0 6px 18px rgba(216,178,76,.26);
+  transition:background .25s var(--ease),transform .25s var(--ease);
+}
+.upi-retry-btn:hover{background:var(--gold-foil-hover);transform:translateY(-1px)}
 .upi-utr-row{display:flex;gap:7px;align-items:center}
 .upi-utr-row input{flex:1;min-width:0}
 .upi-utr-row .upi-mini-btn{padding:10px 12px;border-radius:12px;flex:none}
 .co-gate-note{font-size:11.5px;color:var(--muted);text-align:center;margin:8px 0 2px;line-height:1.4}
 .co-gate-note.ready{color:#5bd183;font-weight:600}
+.co-gate-note.failed{color:#ff9e96;font-weight:600}
 html.light .co-gate-note.ready{color:#0f7a34}
-.btn-primary:disabled{opacity:.48;cursor:not-allowed;transform:none!important;box-shadow:none;filter:grayscale(.25)}
+html.light .co-gate-note.failed{color:#a12018}
+.btn-primary:disabled,.btn-outline:disabled,.btn-danger:disabled{opacity:.48;cursor:not-allowed;transform:none!important;box-shadow:none;filter:grayscale(.25)}
 .btn-primary:disabled::after{display:none!important}
+.cancel-disabled-note{color:var(--muted);font-size:11.5px;margin-bottom:8px;line-height:1.4}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+
+/* Amazon-style UPI Payment Confirmation modal */
+.payc-card{padding:0;overflow:hidden;max-width:440px}
+.payc-top{
+  padding:18px 22px 16px;text-align:center;position:relative;
+  background:linear-gradient(180deg,rgba(216,178,76,.14),rgba(var(--stage-rgb),.18));
+  border-bottom:1px solid var(--hair);
+}
+.payc-top::after{content:"";position:absolute;left:18px;right:18px;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-hairline),transparent)}
+.payc-amt{font-family:var(--f-serif);font-size:32px;font-weight:700;color:var(--accent-hi);line-height:1.05;margin:4px 0 3px;font-variant-numeric:tabular-nums}
+.payc-sub{font-size:11.5px;color:var(--muted);margin:0}
+.payc-ref{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:3px 10px;border-radius:9999px;border:1px solid var(--soft-bd);background:rgba(var(--stage-rgb),.42);font-family:var(--f-ui);font-size:10px;color:var(--muted);letter-spacing:.04em}
+.payc-timer-wrap{padding:10px 22px 0}
+.payc-timer-row{display:flex;align-items:center;justify-content:space-between;font-family:var(--f-ui);font-size:11px;color:var(--muted);margin-bottom:6px}
+.payc-timer-val{color:var(--accent-hi);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.payc-timer-val.urgent{color:#ff9e96}
+.payc-bar{height:5px;border-radius:9999px;background:rgba(var(--stage-rgb),.65);overflow:hidden;border:1px solid var(--soft-bd)}
+.payc-bar-fill{height:100%;width:100%;background:var(--gold-foil-btn);transition:width .95s linear,background .3s ease}
+.payc-bar-fill.urgent{background:linear-gradient(90deg,#d93025,#ff8a80)}
+.payc-body{padding:18px 22px 22px}
+.payc-hero{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:16px}
+@keyframes paycSpin{to{transform:rotate(360deg)}}
+.payc-orb{
+  width:62px;height:62px;border-radius:9999px;margin-bottom:12px;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(216,178,76,.12);border:2px solid var(--hair-strong);
+  box-shadow:0 0 28px rgba(216,178,76,.18);
+}
+.payc-orb.waiting::before{
+  content:"";position:absolute;inset:-4px;border-radius:9999px;
+  border:3px solid transparent;border-top-color:var(--accent-hi);border-right-color:rgba(216,178,76,.4);
+  animation:paycSpin 1.05s linear infinite;
+}
+.payc-orb.ok{background:#0f8a3c;border-color:#5bd183;color:#fff;box-shadow:0 0 32px rgba(15,138,60,.45);animation:tickPop .48s var(--ease) both}
+.payc-orb.fail{background:#b3261e;border-color:#ff8a80;color:#fff;box-shadow:0 0 28px rgba(179,38,30,.42);animation:tickPop .38s var(--ease) both}
+.payc-title{font-family:var(--f-serif);font-size:21px;font-weight:700;margin:0 0 4px;line-height:1.2;color:var(--cream)}
+.payc-desc{font-size:12.5px;color:var(--muted);margin:0;line-height:1.45;max-width:340px}
+.payc-steps{display:grid;gap:8px;margin:0 0 16px;padding:12px 14px;border-radius:14px;background:rgba(var(--stage-rgb),.42);border:1px solid var(--soft-bd)}
+.payc-step{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);transition:color .25s ease}
+.payc-dot{
+  width:20px;height:20px;border-radius:9999px;flex:none;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-ui);font-size:10px;font-weight:700;
+  border:1.5px solid var(--soft-bd);background:rgba(var(--stage-rgb),.65);color:var(--muted);
+}
+.payc-step.done{color:var(--cream)}
+.payc-step.done .payc-dot{background:#0f8a3c;border-color:#5bd183;color:#fff}
+.payc-step.active{color:var(--accent-hi);font-weight:600}
+.payc-step.active .payc-dot{border-color:var(--accent-hi);color:var(--accent-hi);box-shadow:0 0 0 3px rgba(216,178,76,.18)}
+.payc-step.fail{color:#ff9e96;font-weight:600}
+.payc-step.fail .payc-dot{background:#b3261e;border-color:#ff8a80;color:#fff}
+.payc-panel{padding:12px 13px;border-radius:14px;border:1px solid var(--hair);background:rgba(216,178,76,.07);margin-bottom:12px}
+.payc-panel.fail{border-color:rgba(235,87,87,.5);background:rgba(179,38,30,.14)}
+.payc-panel label{display:block;font-family:var(--f-ui);font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--accent-hi);margin-bottom:6px;text-transform:uppercase}
+.payc-actions{display:grid;gap:8px}
+.payc-row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.payc-lock-note{text-align:center;font-size:10.5px;color:var(--muted);margin:10px 0 0;opacity:.85}
+@media (prefers-reduced-motion:reduce){.payc-orb.waiting::before{animation:none}}
 
 /* Green-tick Order Placed banner */
 @keyframes tickPop{0%{transform:scale(.5);opacity:0}70%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
@@ -1123,10 +1213,10 @@ html.light .loc-status.err{color:#b3261e}
       <div class="copy-inner">
         <p class="eyebrow">Signature Drop · Pure Veg · Varanasi</p>
         <h1 class="dish-title">Paneer<br>Momos</h1>
-        <p class="dish-desc">Steamed &amp; seared. Chilli-garlic dip. Hot served.</p>
+        <p class="dish-desc">Creamy paneer filling, soft casing, served with chutney.</p>
         <div class="dish-meta">
-          <span class="dish-price">₹80</span>
-          <span class="dish-unit">Freshly steamed plate</span>
+          <span class="dish-price">₹150</span>
+          <span class="dish-unit">8 pc · Freshly steamed</span>
         </div>
         <div class="cta-row">
           <div class="stepper" aria-label="Quantity">
@@ -1156,9 +1246,9 @@ html.light .loc-status.err{color:#b3261e}
       <div class="copy-inner">
         <p class="eyebrow">Wok Classic · Pure Veg</p>
         <h2 class="dish-title">Paneer<br>Chowmein</h2>
-        <p class="dish-desc">Wok-tossed noodles. Crisp veggies. Street spice.</p>
+        <p class="dish-desc">Paneer and vegetables in a savoury wok sauce.</p>
         <div class="dish-meta">
-          <span class="dish-price">₹110</span>
+          <span class="dish-price">₹199</span>
           <span class="dish-unit">House plate</span>
         </div>
         <div class="cta-row">
@@ -1184,9 +1274,9 @@ html.light .loc-status.err{color:#b3261e}
       <div class="copy-inner">
         <p class="eyebrow">Evening Brew · Served Hot</p>
         <h2 class="dish-title">Kulhad<br>Chai</h2>
-        <p class="dish-desc">Slow-brewed milk tea. Ginger &amp; cardamom. Café finish.</p>
+        <p class="dish-desc">Slow-brewed, spiced, comforting chai.</p>
         <div class="dish-meta">
-          <span class="dish-price">₹30</span>
+          <span class="dish-price">₹79</span>
           <span class="dish-unit">1 cup</span>
         </div>
         <div class="segments" role="radiogroup" aria-label="Chai flavour">
@@ -1216,7 +1306,7 @@ html.light .loc-status.err{color:#b3261e}
         </div>
         <button type="button" class="theme-pill" id="backToShowcaseBtn">↑ Back to showcase</button>
       </div>
-      <p class="section-lead">Freshly prepared to order in Varanasi — from steaming momos and wok-tossed chowmein to homestyle parathas, curries, burgers, sandwiches, and slow-brewed kulhad chai.</p>
+      <p class="section-lead">From steaming momos at dawn to slow curries at night — every plate is made fresh, served warm, and finished with a touch of gold. Pure vegetarian; prices include all items as listed.</p>
       <div class="fm-tabs" id="inTabs"></div>
       <div class="fm-grid" id="inGrid"></div>
     </section>
@@ -1245,7 +1335,7 @@ html.light .loc-status.err{color:#b3261e}
           <img data-logo alt="Golden Hour's Café &amp; Coffee House logo">
           <span>GOLDEN HOUR'S</span>
         </div>
-        <p style="color:var(--muted);font-size:13.5px;line-height:1.65;max-width:34ch;margin:0">A pure veg café &amp; coffee house in Varanasi serving steaming momos, wok-tossed Chinese, kulhad chai, burgers, and homestyle comfort food.</p>
+        <p style="color:var(--muted);font-size:13.5px;line-height:1.65;max-width:34ch;margin:0">Taste the Golden Hour — from the first chai of the morning to the last plate at night, every dish leaves our pure veg kitchen fresh, warm, and beautifully presented.</p>
       </div>
       <div class="foot-col">
         <h3>Visit Us</h3>
@@ -1422,6 +1512,20 @@ html.light .loc-status.err{color:#b3261e}
           <div id="upiWaitMsg">Waiting for payment in your UPI app. Return here once paid and paste your 12-digit UTR.</div>
           <div class="upi-wait-actions">
             <button type="button" class="upi-mini-btn" id="upiPasteUtrBtn">Paste UTR</button>
+            <button type="button" class="upi-mini-btn" id="upiMarkFailedBtn">Payment Failed?</button>
+          </div>
+        </div>
+        <div class="upi-fail-banner hidden" id="upiFailBanner" role="alert">
+          <div class="upi-fail-head">
+            <span class="upi-fail-icon" aria-hidden="true">!</span>
+            <div>
+              <div class="upi-fail-title" id="upiFailTitle">Payment Failed / Not Completed</div>
+              <div class="upi-fail-msg" id="upiFailMsg">We could not confirm your UPI payment. Please retry payment to place your order.</div>
+            </div>
+          </div>
+          <div class="upi-fail-actions">
+            <a href="#" class="upi-retry-btn" id="upiRetryBtn">Retry Payment</a>
+            <button type="button" class="upi-mini-btn" id="upiCheckAgainBtn">I Already Paid (Paste UTR)</button>
           </div>
         </div>
         <div class="field" style="text-align:left;margin-bottom:0">
@@ -1473,6 +1577,67 @@ html.light .loc-status.err{color:#b3261e}
   </div>
 </div>
 
+<!-- AMAZON-STYLE UPI PAYMENT CONFIRMATION MODAL -->
+<div class="modal" id="payConfirmModal" role="dialog" aria-modal="true" aria-label="Confirming UPI Payment">
+  <div class="modal-card payc-card">
+    <div class="payc-top">
+      <div style="font-family:var(--f-ui);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Golden Hour's UPI Checkout</div>
+      <div class="payc-amt" id="paycAmt">₹0</div>
+      <p class="payc-sub" id="paycMerchant">To DHRUV PANDEY &bull; 7084618411@ybl</p>
+      <div class="payc-ref">Ref: <strong id="paycRef" style="color:var(--cream)">GH000000</strong></div>
+    </div>
+    <div class="payc-timer-wrap" id="paycTimerWrap">
+      <div class="payc-timer-row">
+        <span id="paycTimerLabel">Complete payment in</span>
+        <span class="payc-timer-val" id="paycTimerVal">05:00</span>
+      </div>
+      <div class="payc-bar"><div class="payc-bar-fill" id="paycBarFill"></div></div>
+    </div>
+    <div class="payc-body">
+      <div class="payc-hero">
+        <div class="payc-orb waiting" id="paycOrb">
+          <svg id="paycOrbIcon" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+        </div>
+        <h3 class="payc-title" id="paycTitle">Awaiting Payment in App</h3>
+        <p class="payc-desc" id="paycDesc">Approve the request in your UPI app. Return here once paid to confirm payment received.</p>
+      </div>
+      <div class="payc-steps" id="paycSteps">
+        <div class="payc-step done" id="paycStep1"><span class="payc-dot">✓</span><span id="paycStep1Txt">Redirected to UPI app</span></div>
+        <div class="payc-step active" id="paycStep2"><span class="payc-dot">2</span><span id="paycStep2Txt">Confirming payment received</span></div>
+        <div class="payc-step" id="paycStep3"><span class="payc-dot">3</span><span id="paycStep3Txt">Order confirmed &amp; placed</span></div>
+      </div>
+
+      <!-- Verification / UTR confirmation panel -->
+      <div class="payc-panel hidden" id="paycUtrPanel">
+        <label for="paycUtrInput">Verify 12-digit UTR / Ref No. from UPI receipt</label>
+        <div class="upi-utr-row">
+          <input id="paycUtrInput" type="text" inputmode="numeric" maxlength="22" placeholder="Paste 12-digit UTR to confirm">
+          <button type="button" class="upi-mini-btn" id="paycPasteBtn">Paste</button>
+        </div>
+        <button type="button" class="btn-primary" id="paycConfirmBtn" style="margin-top:10px">Confirm Payment Received</button>
+      </div>
+
+      <!-- Failed / Timed Out panel -->
+      <div class="payc-panel fail hidden" id="paycFailPanel" role="alert">
+        <div style="font-family:var(--f-ui);font-size:12px;font-weight:700;color:#ff9e96;margin-bottom:4px" id="paycFailTitle">Payment Not Confirmed</div>
+        <div style="font-size:12px;color:var(--cream);line-height:1.45" id="paycFailMsg">We could not confirm your payment was received. Retry payment or paste your 12-digit UTR if money was deducted.</div>
+      </div>
+
+      <div class="payc-actions">
+        <a href="#" class="upi-primary-pay hidden" id="paycRetryLink" style="margin:0">Retry Payment</a>
+        <a href="#" class="upi-retry-btn" id="paycReopenLink" style="justify-content:center;padding:11px 14px">Open App Again</a>
+        <div class="payc-row-2" id="paycSubActions">
+          <button type="button" class="upi-mini-btn" id="paycHavePaidBtn" style="padding:9px 8px;border-radius:12px">I Paid — Verify UTR</button>
+          <button type="button" class="upi-mini-btn" id="paycNotDoneBtn" style="padding:9px 8px;border-radius:12px;border-color:rgba(235,87,87,.45);color:#ff9e96">Payment Failed?</button>
+        </div>
+        <button type="button" class="btn-outline" id="paycBackToCoBtn" style="padding:10px 14px">Change Payment Method</button>
+        <button type="button" class="btn-danger" id="paycCancelDisabledBtn" disabled aria-disabled="true" style="padding:9px 14px">Cancel Disabled (UPI Payment)</button>
+      </div>
+      <p class="payc-lock-note" id="paycLockNote">Secure UPI verification &bull; Do not press Back while payment is processing.</p>
+    </div>
+  </div>
+</div>
+
 <!-- FULL MENU MODAL -->
 <div class="modal" id="fullMenuModal" role="dialog" aria-modal="true" aria-label="Full Menu">
   <div class="modal-card wide">
@@ -1509,6 +1674,7 @@ const CONFIG = {
   phoneDisplay: "+91 70846 18411",
   upiId: "7084618411@ybl",             // public receive-only UPI VPA from restaurant QR
   upiName: "DHRUV PANDEY",
+  paymentVerifyUrl: "",                // optional real gateway status endpoint (e.g. Razorpay/Cashfree/PhonePe backend)
   social: {
     call: "tel:+917084618411",
     whatsapp: "https://wa.me/message/NYKLWCD72I3QE1",
@@ -1522,54 +1688,54 @@ const CONFIG = {
   packingFee: 20,                      // ₹ (Delivery & Pickup)
   categories: ["Momos","Chinese","Burgers","Sandwiches","Cold Beverages","Hot Beverages","Morning Snacks","Breads & Parathas","Main Course & Rice"],
   menu: [
-    {id:1, cat:"Momos", name:"Paneer Momos", desc:"Soft, creamy, gently spiced.", price:80, img:"./paneer-momos.jpeg"},
-    {id:2, cat:"Momos", name:"Veg Momos", desc:"Crisp veggies, steamed softly.", price:60, img:"./veg-momos.jpeg"},
-    {id:3, cat:"Momos", name:"Soyabean Momos", desc:"Hearty, protein-packed steamed bites.", price:70, img:"./soyabean-momos.jpeg"},
-    {id:4, cat:"Chinese", name:"Paneer Chowmein", desc:"Smoky noodles, soft paneer.", half:100, full:180, img:"./paneer-chowmein.jpeg"},
-    {id:5, cat:"Chinese", name:"Veg Chowmein", desc:"Wok-tossed, crunchy garden vegetables.", half:80, full:150, img:"./veg-chowmein.jpeg"},
-    {id:6, cat:"Chinese", name:"Chilli Paneer", desc:"Fiery, tangy Indo-Chinese favourite.", half:180, full:280, img:"chilli-paneer"},
-    {id:7, cat:"Chinese", name:"Manchurian", desc:"Crisp dumplings, garlicky gravy.", half:110, full:200, img:"manchurian"},
-    {id:8, cat:"Chinese", name:"Fried Rice", desc:"Fragrant, wok-fired comfort rice.", half:90, full:170, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.51%20PM%20(2).jpeg"},
-    {id:9, cat:"Chinese", name:"Paneer Fried Rice", desc:"Golden rice, tender paneer.", half:130, full:230, img:"paneer-fried-rice"},
-    {id:10, cat:"Burgers", name:"Veg Burger", desc:"Crunchy patty, fresh slaw.", price:50, img:"./veg-burger.jpeg"},
-    {id:11, cat:"Burgers", name:"Cheese Burger", desc:"Melty cheese, crisp patty.", price:70, img:"./cheese-burger.jpeg"},
-    {id:12, cat:"Burgers", name:"Aloo Tikki Burger", desc:"Crispy tikki, tangy chutney.", price:60, img:"./aloo-tikki-burger.jpeg"},
-    {id:13, cat:"Burgers", name:"Paneer Cheese Burger", desc:"Grilled paneer, molten cheese.", price:110, img:"./pannerchees.jpeg"},
-    {id:14, cat:"Sandwiches", name:"Plain Sandwich", desc:"Buttery, soft, simply toasted.", price:40, img:"plain-sandwich"},
-    {id:15, cat:"Sandwiches", name:"Corn Sandwich", desc:"Creamy corn, gentle crunch.", price:60, img:"./corn-sandwich.jpeg"},
-    {id:16, cat:"Sandwiches", name:"Cheese Sandwich", desc:"Golden toast, molten cheese.", price:70, img:"./cheese-sandwich.jpeg"},
-    {id:17, cat:"Cold Beverages", name:"Cold Drink", desc:"Chilled, fizzy, perfectly refreshing.", price:20, img:"cold-drink"},
+    {id:1, cat:"Momos", name:"Paneer Momos (8 pc)", desc:"Creamy paneer filling, soft casing, served with chutney.", price:150, img:"./paneer-momos.jpeg"},
+    {id:2, cat:"Momos", name:"Veg Momos (8 pc)", desc:"Delicately steamed vegetable momos with fiery chutney.", price:120, img:"./veg-momos.jpeg"},
+    {id:3, cat:"Momos", name:"Soyabean Momos (8 pc)", desc:"Protein-rich soyabean filling with gentle spice.", price:140, img:"./soyabean-momos.jpeg"},
+    {id:4, cat:"Chinese", name:"Paneer Chowmein", desc:"Paneer and vegetables in a savoury wok sauce.", price:199, img:"./paneer-chowmein.jpeg"},
+    {id:5, cat:"Chinese", name:"Veg Chowmein", desc:"Springy noodles tossed with crisp vegetables.", price:159, img:"./veg-chowmein.jpeg"},
+    {id:6, cat:"Chinese", name:"Chilli Paneer", desc:"Half ₹180 · Full ₹280 — smoky, tangy, wok-fired paneer.", half:180, full:280, img:"chilli-paneer"},
+    {id:7, cat:"Chinese", name:"Manchurian", desc:"Soft vegetable dumplings in a rich, garlicky sauce.", price:179, img:"manchurian"},
+    {id:8, cat:"Chinese", name:"Veg Fried Rice", desc:"Fragrant rice, crunchy vegetables, light seasoning.", price:169, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.51%20PM%20(2).jpeg"},
+    {id:9, cat:"Chinese", name:"Paneer Fried Rice", desc:"Paneer cubes folded through seasoned fried rice.", price:209, img:"paneer-fried-rice"},
+    {id:10, cat:"Burgers", name:"Veg Burger", desc:"Crunchy patty, fresh vegetables, creamy dressing.", price:79, img:"./veg-burger.jpeg"},
+    {id:11, cat:"Burgers", name:"Cheese Burger", desc:"Melted cheese over a crisp veg patty.", price:99, img:"./cheese-burger.jpeg"},
+    {id:12, cat:"Burgers", name:"Aloo Tikki Burger", desc:"Crisp aloo tikki, soft bun, classic sauces.", price:59, img:"./aloo-tikki-burger.jpeg"},
+    {id:13, cat:"Burgers", name:"Paneer Cheese Burger", desc:"Paneer patty, double cheese, soft toasted bun.", price:129, img:"./pannerchees.jpeg"},
+    {id:14, cat:"Sandwiches", name:"Veg Grilled Sandwich", desc:"Garden vegetables, green chutney, grilled crisp.", price:99, img:"plain-sandwich"},
+    {id:15, cat:"Sandwiches", name:"Corn & Cheese Sandwich", desc:"Sweet corn and cheese, creamy and crisp.", price:129, img:"./corn-sandwich.jpeg"},
+    {id:16, cat:"Sandwiches", name:"Cheese Sandwich", desc:"Molten cheese, toasted bread, light seasoning.", price:119, img:"./cheese-sandwich.jpeg"},
+    {id:17, cat:"Cold Beverages", name:"Cold Drink", desc:"Chilled favourite, served ice-cold (as per MRP).", price:49, img:"cold-drink"},
     {id:18, cat:"Cold Beverages", name:"Coke", desc:"Ice-cold, classic fizzy sip.", price:40, img:"./cocla.jpeg"},
     {id:19, cat:"Cold Beverages", name:"Thumbs Up", desc:"Bold, fizzy, thunderously cold.", price:40, img:"cold-drink"},
     {id:20, cat:"Cold Beverages", name:"Sprite", desc:"Crisp lemon-lime sparkle.", price:40, img:"cold-drink"},
-    {id:21, cat:"Cold Beverages", name:"Mango Juice", desc:"Sweet, sun-ripened mango nectar.", price:60, img:"./ma.jpeg"},
-    {id:22, cat:"Hot Beverages", name:"Tea", desc:"Slow-brewed, soul-warming cup.", price:20, img:"./hot-beverages.jpeg"},
-    {id:23, cat:"Hot Beverages", name:"Adrak Tea", desc:"Warming ginger, monsoon comfort.", price:30, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.54%20PM.jpeg"},
-    {id:24, cat:"Hot Beverages", name:"Elaichi Tea", desc:"Fragrant cardamom, silky milk.", price:30, img:"./hot-milk-tea.jpeg"},
-    {id:25, cat:"Hot Beverages", name:"Laung Tea", desc:"Clove-kissed, cosy evening brew.", price:30, img:"./hot-beverages.jpeg"},
-    {id:26, cat:"Hot Beverages", name:"Coffee", desc:"Rich, freshly brewed comfort.", price:40, img:"coffee"},
-    {id:27, cat:"Hot Beverages", name:"Strong Coffee", desc:"Bold, deep, wake-you-up.", price:50, img:"coffee"},
-    {id:28, cat:"Hot Beverages", name:"Light Coffee", desc:"Mellow, milky, gentle sip.", price:40, img:"coffee"},
-    {id:29, cat:"Hot Beverages", name:"Black Coffee", desc:"Pure, bold, no fuss.", price:40, img:"./hot-black-coffee.jpeg"},
-    {id:30, cat:"Morning Snacks", name:"Kachori Sabzi + Jalebi", desc:"Crisp kachori, syrupy jalebi. Served 9:30 AM to 12 AM.", price:50, img:"./morning-snacks.jpeg"},
-    {id:31, cat:"Breads & Parathas", name:"Aloo Paratha", desc:"Stuffed potato paratha served hot with butter, curd & chutney", price:60, img:"./aloouparatha.jpeg"}, // placeholder price — edit as needed
-    {id:32, cat:"Breads & Parathas", name:"Butter Ghee Roti", desc:"Soft whole-wheat tawa roti brushed with pure butter/ghee", price:15, img:"./Butter-ghee-rooti.jpeg"}, // placeholder price — edit as needed
-    {id:33, cat:"Breads & Parathas", name:"Tawa Roti", desc:"Freshly puffed whole-wheat tawa roti.", price:10, img:"./tawar-roti.jpeg"}, // placeholder price — edit as needed
-    {id:34, cat:"Breads & Parathas", name:"Paneer Paratha", desc:"Generous spiced paneer stuffing with butter & pickle.", price:90, img:"./panner%20paratha.jpeg"}, // placeholder price — edit as needed
-    {id:35, cat:"Breads & Parathas", name:"Sattu Paratha", desc:"Traditional roasted gram-flour stuffed Banarasi paratha.", price:60, img:"./satttu%20paratha.jpeg"}, // placeholder price — edit as needed
-    {id:36, cat:"Breads & Parathas", name:"Pyaz Paratha", desc:"Crisp onion & herb stuffed paratha served with curd.", price:60, img:"./payaz%20paratha.jpeg"}, // placeholder price — edit as needed
-    {id:37, cat:"Main Course & Rice", name:"Plain Rice", desc:"Fluffy steamed long-grain basmati rice.", half:60, full:110, img:"./plain-rice.jpeg"}, // placeholder price — edit as needed
-    {id:38, cat:"Main Course & Rice", name:"Jeera Rice", desc:"Fragrant cumin-tempered basmati rice with fresh coriander.", half:80, full:140, img:"./jeera-rice.jpeg"}, // placeholder price — edit as needed
-    {id:39, cat:"Main Course & Rice", name:"Plain Dal", desc:"Homestyle comforting yellow dal garnished with coriander.", half:70, full:120, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.55%20PM%20(1).jpeg"}, // placeholder price — edit as needed
-    {id:40, cat:"Main Course & Rice", name:"Dal Fry / Tadka", desc:"Yellow dal finished with sizzling red chilli & cumin tadka.", half:90, full:160, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.55%20PM.jpeg"}, // placeholder price — edit as needed
-    {id:41, cat:"Main Course & Rice", name:"Matar Paneer", desc:"Soft paneer & green peas simmered in rich tomato gravy.", half:130, full:220, img:"./matar-paneer.jpeg"}, // placeholder price — edit as needed
-    {id:42, cat:"Main Course & Rice", name:"Shahi Paneer", desc:"Royal creamy cashew-tomato gravy with tender paneer.", half:150, full:250, img:"./shahi-paneer.jpeg"}, // placeholder price — edit as needed
-    {id:43, cat:"Main Course & Rice", name:"Paneer Butter Masala", desc:"Velvety buttery paneer gravy finished with fresh cream.", half:160, full:260, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.52%20PM%20(1).jpeg"} // placeholder price — edit as needed
+    {id:21, cat:"Cold Beverages", name:"Mango Shake", desc:"Ripe mango blended into a silky shake.", price:129, img:"./ma.jpeg"},
+    {id:22, cat:"Hot Beverages", name:"Masala Chai", desc:"Slow-brewed, spiced, comforting chai.", price:79, img:"./hot-beverages.jpeg"},
+    {id:23, cat:"Hot Beverages", name:"Adrak Tea", desc:"Warming ginger, monsoon comfort.", price:79, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.54%20PM.jpeg"},
+    {id:24, cat:"Hot Beverages", name:"Elaichi Tea", desc:"Fragrant cardamom, silky milk.", price:79, img:"./hot-milk-tea.jpeg"},
+    {id:25, cat:"Hot Beverages", name:"Laung Tea", desc:"Clove-kissed, cosy evening brew.", price:79, img:"./hot-beverages.jpeg"},
+    {id:26, cat:"Hot Beverages", name:"Coffee", desc:"Hot, smooth and freshly brewed.", price:99, img:"coffee"},
+    {id:27, cat:"Hot Beverages", name:"Strong Coffee", desc:"Bold, deep, wake-you-up.", price:99, img:"coffee"},
+    {id:28, cat:"Hot Beverages", name:"Light Coffee", desc:"Mellow, milky, gentle sip.", price:99, img:"coffee"},
+    {id:29, cat:"Hot Beverages", name:"Black Coffee", desc:"Pure, bold, no fuss.", price:99, img:"./hot-black-coffee.jpeg"},
+    {id:30, cat:"Morning Snacks", name:"Kachori Sabzi", desc:"Flaky kachori with warm, spiced sabzi.", price:199, img:"./morning-snacks.jpeg"},
+    {id:31, cat:"Breads & Parathas", name:"Aloo Paratha", desc:"Spiced potato filling, served hot.", price:79, img:"./aloouparatha.jpeg"},
+    {id:32, cat:"Breads & Parathas", name:"Butter Roti", desc:"Tawa roti finished with butter.", price:20, img:"./Butter-ghee-rooti.jpeg"},
+    {id:33, cat:"Breads & Parathas", name:"Tawa Roti", desc:"Soft, puffed, made fresh to order.", price:12, img:"./tawar-roti.jpeg"},
+    {id:34, cat:"Breads & Parathas", name:"Paneer Paratha", desc:"Soft paneer filling, crisp golden layers.", price:99, img:"./panner%20paratha.jpeg"},
+    {id:35, cat:"Breads & Parathas", name:"Sattu Paratha", desc:"Traditional roasted gram-flour stuffed Banarasi paratha.", price:60, img:"./satttu%20paratha.jpeg"},
+    {id:36, cat:"Breads & Parathas", name:"Pyaz Paratha", desc:"Crisp onion & herb stuffed paratha served with curd.", price:60, img:"./payaz%20paratha.jpeg"},
+    {id:37, cat:"Main Course & Rice", name:"Plain Rice", desc:"Fluffy steamed long-grain basmati rice.", half:60, full:110, img:"./plain-rice.jpeg"},
+    {id:38, cat:"Main Course & Rice", name:"Jeera Rice", desc:"Cumin-tempered basmati, light and fragrant.", price:60, img:"./jeera-rice.jpeg"},
+    {id:39, cat:"Main Course & Rice", name:"Plain Dal", desc:"Homestyle comforting yellow dal garnished with coriander.", half:70, full:120, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.55%20PM%20(1).jpeg"},
+    {id:40, cat:"Main Course & Rice", name:"Dal Fry", desc:"Comforting tempered dal, served hot.", price:250, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.55%20PM.jpeg"},
+    {id:41, cat:"Main Course & Rice", name:"Matar Paneer", desc:"Soft paneer & green peas simmered in rich tomato gravy.", half:130, full:220, img:"./matar-paneer.jpeg"},
+    {id:42, cat:"Main Course & Rice", name:"Shahi Paneer", desc:"Royal, creamy gravy with gentle spice.", price:260, img:"./shahi-paneer.jpeg"},
+    {id:43, cat:"Main Course & Rice", name:"Paneer Butter Masala", desc:"Silky tomato-cashew gravy, soft paneer.", price:250, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.52%20PM%20(1).jpeg"}
   ],
   specials: [
-    {id:101, name:"Veg Plain Thali", desc:"Plain daal, plain rice, sabji, salad, 2 roti, achar.", price:150, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.55%20PM%20(1).jpeg"},
-    {id:102, name:"Veg Premium Thali", desc:"Daal fry, jeera rice, shahi paneer, 2 butter roti, salad, achar.", price:250, img:"./shahi-paneer.jpeg"},
-    {id:103, name:"Chinese Platter Combo", desc:"Paneer chowmein + paneer chilli + 1 cold or hot drink.", price:249, img:"./paneer-chowmein.jpeg"}
+    {id:101, name:"Mini Veg Thali", desc:"A neat, satisfying taste of the kitchen.", price:199, img:"./WhatsApp%20Image%202026-12-19%20at%202.12.55%20PM%20(1).jpeg"},
+    {id:102, name:"Special Veg Thali", desc:"More curries, more flavour, more celebration.", price:249, img:"./shahi-paneer.jpeg"},
+    {id:103, name:"Chinese Mini Thali", desc:"Rice, noodles and wok favourites in one thali.", price:269, img:"./paneer-chowmein.jpeg"}
   ]
 };
 /* ==================================================== */
@@ -1672,16 +1838,16 @@ document.querySelectorAll("img[data-no-logo]").forEach(i=>{if(i.dataset.err||i.c
 const LINES={};
 [...CONFIG.menu,...CONFIG.specials].forEach(d=>{
   if(d.half){
-    LINES[d.id+"-h"]={name:d.name+" (Half)",price:d.half,img:d.img};
-    LINES[d.id+"-f"]={name:d.name+" (Full)",price:d.full,img:d.img};
+    LINES[d.id+"-h"]={name:d.name+" (Half)",price:d.half,img:d.img,desc:d.desc||""};
+    LINES[d.id+"-f"]={name:d.name+" (Full)",price:d.full,img:d.img,desc:d.desc||""};
   } else {
-    LINES[String(d.id)]={name:d.name,price:d.price,img:d.img};
+    LINES[String(d.id)]={name:d.name,price:d.price,img:d.img,desc:d.desc||""};
   }
 });
-LINES["feat-chowmein"]={name:"Paneer Chowmein",price:110,img:"./paneer-chowmein.jpeg"};
-LINES["chai-masala"]={name:"Kulhad Chai (Masala)",price:30,img:"./hot-milk-tea.jpeg"};
-LINES["chai-adrak"]={name:"Kulhad Chai (Adrak)",price:30,img:"./WhatsApp%20Image%202026-12-19%20at%202.12.54%20PM.jpeg"};
-LINES["chai-elaichi"]={name:"Kulhad Chai (Elaichi)",price:30,img:"./hot-milk-tea.jpeg"};
+LINES["feat-chowmein"]={name:"Paneer Chowmein",price:199,img:"./paneer-chowmein.jpeg",desc:"Paneer and vegetables in a savoury wok sauce."};
+LINES["chai-masala"]={name:"Kulhad Chai (Masala)",price:79,img:"./hot-milk-tea.jpeg",desc:"Slow-brewed, spiced, comforting chai."};
+LINES["chai-adrak"]={name:"Kulhad Chai (Adrak)",price:79,img:"./WhatsApp%20Image%202026-12-19%20at%202.12.54%20PM.jpeg",desc:"Warming ginger, monsoon comfort."};
+LINES["chai-elaichi"]={name:"Kulhad Chai (Elaichi)",price:79,img:"./hot-milk-tea.jpeg",desc:"Fragrant cardamom, silky milk."};
 
 let cart={};
 let orderType="delivery";
@@ -1743,11 +1909,19 @@ function fmtLeft(ms){
 }
 function renderCancelUI(target, o, compact){
   if(!target||!o){ if(target) target.innerHTML=""; return; }
+  const isUpiOrder=Boolean(o.isUpi || /^UPI\b/i.test(String(o.payLabel||"")));
   const left=o.cancelUntil-Date.now();
   if(o.cancelled){
     const waCancel="https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(`Cancel Order ${o.oid} - ${CONFIG.restaurant}\nPlease cancel my order (${inr(o.total)}).`);
     target.className=compact?"recent-order-box":"cancel-box cancelled";
     target.innerHTML=`<div style="font-weight:600;color:#f28b82;margin-bottom:4px">Order ${esc(o.oid)} cancelled</div><div style="color:var(--muted);font-size:12px;margin-bottom:8px">If you already sent the WhatsApp message, notify us below.</div><a href="${waCancel}" target="_blank" rel="noopener" class="social-chip" style="display:inline-block">Send Cancellation on WhatsApp</a>`;
+    return;
+  }
+  if(isUpiOrder){
+    target.className=compact?"recent-order-box":"cancel-box";
+    target.innerHTML=`<div class="ro-head"><span>Recent order <strong>${esc(o.oid)}</strong> (${inr(o.total)})</span><span style="color:#5bd183;font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase">UPI Paid</span></div>
+      <div class="cancel-disabled-note">Order cancellation is disabled for UPI payment orders. Please call us for urgent assistance.</div>
+      <button type="button" class="btn-danger" disabled aria-disabled="true">Cancel Order (Disabled for UPI)</button>`;
     return;
   }
   if(left<=0){
@@ -1820,6 +1994,7 @@ function renderCart(){
           <div class="cart-thumb"><img src="${imgUrl(d.img,160)}" alt="${esc(d.name)}" onerror="imgErr(this,'${fbKey(d.img)}')"></div>
           <div class="cart-info">
             <div class="cart-name">${esc(d.name)}</div>
+            ${d.desc?`<div class="cart-desc">${esc(d.desc)}</div>`:""}
             <div class="cart-price">${inr(d.price*cart[id])}</div>
             <div class="cart-qty">
               <button type="button" data-dec="${esc(id)}" aria-label="Less">−</button>
@@ -2568,7 +2743,18 @@ document.addEventListener("click",e=>{
 });
 
 /* Close modal on backdrop click */
-$$(".modal").forEach(m=>m.addEventListener("click",e=>{ if(e.target===m) m.classList.remove("open"); }));
+$$(".modal").forEach(m=>m.addEventListener("click",e=>{
+  if(e.target!==m) return;
+  if(m.id==="payConfirmModal"){
+    showToast("Cancel is disabled during UPI payment verification.");
+    return;
+  }
+  if(m.id==="co" && $("#fPay")?.value==="UPI"){
+    showToast("Cancel is permanently disabled for online (UPI) payment.");
+    return;
+  }
+  m.classList.remove("open");
+}));
 $("#bagBtn").onclick=()=>openCart(true);
 $("#hdrSearchBtn").onclick=()=>{
   openModal("fullMenuModal");
@@ -2586,17 +2772,33 @@ $("#addMomos").onclick=()=>{ addItem("1",momoQty,"Paneer Momos",true); hasRequir
 $("#addChowmein").onclick=()=>{ addItem("feat-chowmein",1,"Paneer Chowmein",true); hasRequiredDelivery()?openCart(true):openDeliveryModal(true); };
 $("#addChai").onclick=()=>{ addItem("chai-"+chaiVar.toLowerCase(),1,`Kulhad Chai (${chaiVar})`,true); hasRequiredDelivery()?openCart(true):openDeliveryModal(true); };
 
-/* ========= CHECKOUT & AUTO-AMOUNT UPI PAYMENT FLOW ========= */
-let upiState={awaiting:false,launchedAt:0,amount:0,app:"phonepe",appName:"PhonePe"};
-function hasValidUtr(){
-  return /^\d{12,}$/.test(String($("#fUtr")?.value||"").replace(/\D/g,"")) && String($("#fUtr")?.value||"").replace(/\D/g,"").length>=12;
+/* ========= CHECKOUT & AMAZON-STYLE UPI PAYMENT CONFIRMATION ========= */
+const UPI_EXPIRY_MS = 5 * 60 * 1000; // 5-minute Amazon-style payment window
+let paycTimerId = null, paycPollId = null, paycDeadline = 0;
+function newUpiTxRef(){ return "GH"+Date.now().toString().slice(-8)+Math.floor(Math.random()*90+10); }
+let upiState={awaiting:false,launchedAt:0,amount:0,app:"phonepe",appName:"PhonePe",failed:false,verified:false,failReason:"",autoPlacing:false,txRef:newUpiTxRef(),mode:"idle"};
+function hasValidUtr(val){
+  const raw = val !== undefined ? val : ($("#fUtr")?.value || $("#paycUtrInput")?.value || "");
+  return String(raw).replace(/\D/g,"").length>=12;
 }
-function buildUpiLinks(amount,note){
+function isUpiCancelLocked(){
+  return $("#fPay")?.value==="UPI" || ($("#payConfirmModal")?.classList.contains("open") && !upiState.verified);
+}
+function stopPaycTimers(){
+  if(paycTimerId){ clearInterval(paycTimerId); paycTimerId=null; }
+  if(paycPollId){ clearInterval(paycPollId); paycPollId=null; }
+}
+function fmtMmSs(ms){
+  const s=Math.max(0,Math.ceil(ms/1000));
+  return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+}
+function buildUpiLinks(amount,note,txRef){
   const amt=Number(amount||0).toFixed(2);
   const pa=encodeURIComponent(CONFIG.upiId||"");
   const pn=encodeURIComponent(CONFIG.upiName||CONFIG.restaurant||"");
   const tn=encodeURIComponent(String(note||CONFIG.restaurant).slice(0,50));
-  const query=`pa=${pa}&pn=${pn}&am=${amt}&cu=INR&tn=${tn}`;
+  const tr=encodeURIComponent(String(txRef||upiState.txRef||newUpiTxRef()).slice(0,30));
+  const query=`pa=${pa}&pn=${pn}&tr=${tr}&am=${amt}&cu=INR&tn=${tn}`;
   const upi=`upi://pay?${query}`;
   return {
     upi,
@@ -2609,62 +2811,359 @@ function buildUpiLinks(amount,note){
     qr:`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(upi)}`
   };
 }
+function setPaycStep(id,state,txt){
+  const el=$("#"+id), dot=el?.querySelector(".payc-dot"), label=$("#"+id+"Txt");
+  if(!el) return;
+  el.classList.remove("done","active","fail");
+  if(state) el.classList.add(state);
+  if(dot){
+    if(state==="done") dot.textContent="✓";
+    else if(state==="fail") dot.textContent="!";
+    else dot.textContent=id==="paycStep1"?"1":id==="paycStep2"?"2":"3";
+  }
+  if(label && txt) label.textContent=txt;
+}
+function updatePaycModalUI(mode, customMsg){
+  upiState.mode=mode;
+  const modal=$("#payConfirmModal");
+  if(!modal) return;
+  const amt=upiState.amount||totals().total;
+  const links=buildUpiLinks(amt,`${CONFIG.restaurant} Order`,upiState.txRef);
+  const href=links[upiState.app]||links.upi;
+  if($("#paycAmt")) $("#paycAmt").textContent=inr(amt);
+  if($("#paycMerchant")) $("#paycMerchant").textContent=`To ${CONFIG.upiName||CONFIG.restaurant} • ${CONFIG.upiId}`;
+  if($("#paycRef")) $("#paycRef").textContent=upiState.txRef;
+  if($("#paycReopenLink")){
+    $("#paycReopenLink").href=href;
+    $("#paycReopenLink").textContent=`Open ${upiState.appName} Again (${inr(amt)})`;
+  }
+  if($("#paycRetryLink")){
+    $("#paycRetryLink").href=href;
+    $("#paycRetryLink").textContent=`Retry Payment (${inr(amt)})`;
+  }
+  const orb=$("#paycOrb"), icon=$("#paycOrbIcon");
+  const title=$("#paycTitle"), desc=$("#paycDesc");
+  const utrPanel=$("#paycUtrPanel"), failPanel=$("#paycFailPanel");
+  const retryLink=$("#paycRetryLink"), reopenLink=$("#paycReopenLink"), subActions=$("#paycSubActions");
+  const timerWrap=$("#paycTimerWrap"), backToCo=$("#paycBackToCoBtn"), lockNote=$("#paycLockNote");
+  const failTitle=$("#paycFailTitle"), failMsg=$("#paycFailMsg");
+  orb.classList.remove("waiting","ok","fail");
+
+  if(mode==="waiting"){
+    orb.classList.add("waiting");
+    icon.innerHTML='<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>';
+    title.textContent=`Approve in ${upiState.appName}`;
+    desc.textContent=customMsg || (CONFIG.paymentVerifyUrl
+      ? `Waiting for automatic bank confirmation from ${upiState.appName}...`
+      : `Complete ${inr(amt)} payment in ${upiState.appName}. Return here once paid to confirm payment received.`);
+    setPaycStep("paycStep1","done",`Redirected to ${upiState.appName}`);
+    setPaycStep("paycStep2","active",CONFIG.paymentVerifyUrl?"Checking bank confirmation...":"Awaiting payment confirmation");
+    setPaycStep("paycStep3","","Order confirmed & placed");
+    utrPanel.classList.add("hidden");
+    failPanel.classList.add("hidden");
+    retryLink.classList.add("hidden");
+    reopenLink.classList.remove("hidden");
+    subActions.classList.remove("hidden");
+    timerWrap.classList.remove("hidden");
+    backToCo.classList.add("hidden");
+    lockNote.textContent="Cancel is disabled while UPI payment is in progress.";
+  } else if(mode==="verify"){
+    orb.classList.add("waiting");
+    icon.innerHTML='<circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/>';
+    title.textContent="Confirm Payment Received";
+    desc.textContent=customMsg || `Paste the 12-digit UTR / Ref No. from your ${upiState.appName} receipt to verify payment and auto-place your order.`;
+    setPaycStep("paycStep1","done",`Returned from ${upiState.appName}`);
+    setPaycStep("paycStep2","active","Verify UTR to confirm payment");
+    setPaycStep("paycStep3","","Order confirmed & placed");
+    utrPanel.classList.remove("hidden");
+    failPanel.classList.add("hidden");
+    retryLink.classList.add("hidden");
+    reopenLink.classList.remove("hidden");
+    subActions.classList.add("hidden");
+    timerWrap.classList.remove("hidden");
+    backToCo.classList.remove("hidden");
+    lockNote.textContent="Payment is not placed until your payment receipt is confirmed.";
+    setTimeout(()=>$("#paycUtrInput")?.focus(),120);
+  } else if(mode==="failed"){
+    orb.classList.add("fail");
+    icon.innerHTML='<path d="M18 6L6 18M6 6l12 12"/>';
+    title.textContent="Payment Failed / Not Received";
+    desc.textContent=`No confirmed payment was detected for ${inr(amt)}.`;
+    if(failTitle) failTitle.textContent="Payment Not Confirmed";
+    if(failMsg) failMsg.textContent=customMsg || `Payment via ${upiState.appName} was not completed or confirmed. Tap Retry Payment to try again, or paste your 12-digit UTR if money was deducted.`;
+    setPaycStep("paycStep1","done",`Opened ${upiState.appName}`);
+    setPaycStep("paycStep2","fail","Payment failed / not confirmed");
+    setPaycStep("paycStep3","","Order not placed yet");
+    failPanel.classList.remove("hidden");
+    utrPanel.classList.remove("hidden");
+    retryLink.classList.remove("hidden");
+    reopenLink.classList.add("hidden");
+    subActions.classList.add("hidden");
+    timerWrap.classList.add("hidden");
+    backToCo.classList.remove("hidden");
+    lockNote.textContent="No order placed — retry payment or change payment method.";
+  } else if(mode==="confirmed"){
+    orb.classList.add("ok");
+    icon.innerHTML='<path d="M20 6L9 17l-5-5"/>';
+    const utr=($("#fUtr")?.value||$("#paycUtrInput")?.value||"").trim();
+    title.textContent="Payment Received!";
+    desc.textContent=customMsg || `Confirmed ${inr(amt)}${utr?` • UTR ${utr}`:""}. Placing your order now...`;
+    setPaycStep("paycStep1","done",`Paid via ${upiState.appName}`);
+    setPaycStep("paycStep2","done","Payment received & confirmed");
+    setPaycStep("paycStep3","done","Placing your order!");
+    utrPanel.classList.add("hidden");
+    failPanel.classList.add("hidden");
+    retryLink.classList.add("hidden");
+    reopenLink.classList.add("hidden");
+    subActions.classList.add("hidden");
+    timerWrap.classList.add("hidden");
+    backToCo.classList.add("hidden");
+    lockNote.textContent="Order confirmed — please wait...";
+  }
+}
+function startPaycCountdown(){
+  stopPaycTimers();
+  paycDeadline=Date.now()+UPI_EXPIRY_MS;
+  const tick=()=>{
+    const left=paycDeadline-Date.now();
+    const val=$("#paycTimerVal"), fill=$("#paycBarFill");
+    if(val){
+      val.textContent=fmtMmSs(left);
+      val.classList.toggle("urgent",left<60000);
+    }
+    if(fill){
+      fill.style.width=Math.max(0,Math.min(100,(left/UPI_EXPIRY_MS)*100))+"%";
+      fill.classList.toggle("urgent",left<60000);
+    }
+    if(left<=0){
+      stopPaycTimers();
+      if(!upiState.verified && $("#payConfirmModal")?.classList.contains("open")){
+        upiState.awaiting=false;
+        upiState.failed=true;
+        upiState.failReason="Payment session expired (5 min limit). Please tap Retry Payment to generate a fresh request.";
+        updatePaycModalUI("failed",upiState.failReason);
+        syncQr();
+      }
+    }
+  };
+  tick();
+  paycTimerId=setInterval(tick,1000);
+  // Real server-side webhook status polling (active ONLY when CONFIG.paymentVerifyUrl is configured)
+  if(CONFIG.paymentVerifyUrl){
+    paycPollId=setInterval(async ()=>{
+      if(upiState.verified || !$("#payConfirmModal")?.classList.contains("open")){ stopPaycTimers(); return; }
+      try{
+        const url=`${CONFIG.paymentVerifyUrl}${CONFIG.paymentVerifyUrl.includes("?")?"&":"?"}txRef=${encodeURIComponent(upiState.txRef)}&amount=${encodeURIComponent(Number(upiState.amount||totals().total).toFixed(2))}`;
+        const res=await fetch(url,{cache:"no-store"});
+        if(!res.ok) return;
+        const data=await res.json();
+        const st=String(data?.status||"").toUpperCase();
+        if(["SUCCESS","PAID","CAPTURED","COMPLETED"].includes(st)){
+          const ref=String(data?.utr||data?.txnId||upiState.txRef).trim();
+          if($("#fUtr")) $("#fUtr").value=ref;
+          if($("#paycUtrInput")) $("#paycUtrInput").value=ref;
+          stopPaycTimers();
+          tryAutoPlaceUpiOrder(true);
+        } else if(["FAILED","FAILURE","CANCELLED","EXPIRED"].includes(st)){
+          stopPaycTimers();
+          upiState.awaiting=false;
+          upiState.failed=true;
+          upiState.failReason=data?.message || `Payment failed in ${upiState.appName}. Tap Retry Payment to try again.`;
+          updatePaycModalUI("failed",upiState.failReason);
+          syncQr();
+        }
+      }catch(_){}
+    },3000);
+  }
+}
+function openPayConfirmModal(mode){
+  const m=$("#payConfirmModal");
+  if(!m) return;
+  updatePaycModalUI(mode||"waiting");
+  m.classList.add("open");
+  if(mode==="waiting" || mode==="verify") startPaycCountdown();
+}
+function closePayConfirmModal(){
+  stopPaycTimers();
+  $("#payConfirmModal")?.classList.remove("open");
+}
+
 function syncPlaceOrderGate(){
-  const btn=$("#coSubmitBtn"), note=$("#coGateNote");
+  const btn=$("#coSubmitBtn"), note=$("#coGateNote"), cancelBtn=$("#coCancel");
   const isUpi=$("#fPay").value==="UPI";
+  if(cancelBtn){
+    const lockCancel=isUpiCancelLocked();
+    cancelBtn.disabled=lockCancel;
+    cancelBtn.setAttribute("aria-disabled",lockCancel?"true":"false");
+    cancelBtn.textContent=lockCancel?"Cancel Disabled":"Back";
+    cancelBtn.title=lockCancel?"Cancel is permanently disabled for online (UPI) payment.":"";
+  }
   if(!btn) return;
   if(!isUpi){
     btn.disabled=false;
     btn.textContent="Place order";
-    if(note){ note.classList.add("hidden"); note.classList.remove("ready"); }
+    if(note){ note.classList.add("hidden"); note.classList.remove("ready","failed"); }
     return;
   }
   const ok=hasValidUtr();
   btn.disabled=!ok;
-  btn.textContent=ok?"Place order":"Pay first to place order";
+  btn.textContent=ok?"Place order":(upiState.failed?"Retry payment first":"Pay first to place order");
   if(note){
     note.classList.remove("hidden");
     note.classList.toggle("ready",ok);
-    note.textContent=ok
-      ? "Payment UTR received — tap Place order to confirm!"
-      : "Complete payment in your UPI app, then enter the 12-digit UTR above to unlock Place order.";
+    note.classList.toggle("failed",!ok && upiState.failed);
+    if(ok){
+      note.textContent=upiState.autoPlacing
+        ? "Payment received! Placing your order now..."
+        : "Payment UTR confirmed — placing order automatically or tap Place order.";
+    } else if(upiState.failed){
+      note.textContent="Payment failed or not confirmed. Tap Retry Payment above to try again.";
+    } else {
+      note.textContent="Go to your UPI app to pay — once payment is confirmed received, your order places automatically.";
+    }
   }
 }
 function renderUpiWaitBar(){
   const bar=$("#upiWaitBar"), msg=$("#upiWaitMsg");
-  if(!bar||!msg) return;
+  const failBanner=$("#upiFailBanner"), failMsg=$("#upiFailMsg");
+  const isUpi=$("#fPay")?.value==="UPI";
   const utrOk=hasValidUtr();
-  if(!upiState.awaiting && !utrOk){ bar.classList.add("hidden"); syncPlaceOrderGate(); return; }
+  if(failBanner){
+    if(isUpi && upiState.failed && !utrOk){
+      failBanner.classList.remove("hidden");
+      if(failMsg){
+        failMsg.textContent=upiState.failReason || `Payment via ${upiState.appName} for ${inr(upiState.amount||totals().total)} was not completed or confirmed. Please retry payment to place your order.`;
+      }
+    } else {
+      failBanner.classList.add("hidden");
+    }
+  }
+  if(!bar||!msg){ syncPlaceOrderGate(); return; }
+  if(!isUpi || (!upiState.awaiting && !utrOk)){ bar.classList.add("hidden"); syncPlaceOrderGate(); return; }
   bar.classList.remove("hidden");
   if(utrOk){
     bar.classList.add("confirmed");
     const utr=($("#fUtr")?.value||"").trim();
-    msg.textContent=`UTR ${utr} received! Tap "Place order" below to complete your order.`;
+    msg.textContent=upiState.autoPlacing
+      ? `Payment received (UTR ${utr})! Automatically placing your order...`
+      : `Payment received (UTR ${utr})! Tap "Place order" to confirm.`;
   } else {
     bar.classList.remove("confirmed");
-    msg.textContent=`Opened ${upiState.appName} for ${inr(upiState.amount||totals().total)}. After payment is done, return here and paste your 12-digit UTR to place order.`;
+    msg.textContent=`Redirected to ${upiState.appName} for ${inr(upiState.amount||totals().total)}. Cancel is disabled during UPI payment — return once paid to confirm payment received.`;
   }
   syncPlaceOrderGate();
 }
-function markUpiLaunched(appKey,appName){
+function showUpiFailedBanner(reason){
+  if($("#fPay")?.value!=="UPI" || hasValidUtr()) return;
+  upiState.awaiting=false;
+  upiState.verified=false;
+  upiState.failed=true;
+  upiState.failReason=reason||`Payment via ${upiState.appName} for ${inr(upiState.amount||totals().total)} was not completed. Please tap Retry Payment to try again.`;
+  syncQr();
+  if($("#payConfirmModal")?.classList.contains("open")){
+    updatePaycModalUI("failed",upiState.failReason);
+  }
+  showToast("Payment failed or not confirmed — tap Retry Payment.");
+}
+function markUpiLaunched(appKey,appName,isRetry){
   if(appKey) upiState.app=appKey;
   if(appName) upiState.appName=appName;
+  if(isRetry) upiState.txRef=newUpiTxRef();
   upiState.awaiting=true;
+  upiState.failed=false;
+  upiState.verified=false;
+  upiState.failReason="";
   upiState.launchedAt=Date.now();
   upiState.amount=totals().total;
   syncQr();
+  openPayConfirmModal("waiting");
 }
-function handleUpiReturn(){
-  if(!upiState.awaiting || hasValidUtr()) return;
-  if(!$("#co")?.classList.contains("open")) return;
-  if(Date.now()-upiState.launchedAt<1200) return;
+function tryAutoPlaceUpiOrder(fromServer){
+  if($("#fPay")?.value!=="UPI" || (!fromServer && !hasValidUtr()) || upiState.autoPlacing) return;
+  if(!$("#co")?.classList.contains("open") && !$("#payConfirmModal")?.classList.contains("open")) return;
+  if(!Object.keys(cart).some(id=>LINES[id])) return;
+  stopPaycTimers();
+  upiState.failed=false;
+  upiState.verified=true;
+  upiState.awaiting=false;
+  const form=$("#coForm");
+  if(!form || !form.checkValidity()){
+    closePayConfirmModal();
+    renderUpiWaitBar();
+    showToast("Payment received! Fill remaining details to place your order.");
+    form?.reportValidity?.();
+    return;
+  }
+  upiState.autoPlacing=true;
   renderUpiWaitBar();
-  const msg=$("#upiWaitMsg");
-  if(msg) msg.textContent=`Welcome back from ${upiState.appName}! Once payment of ${inr(upiState.amount||totals().total)} is done, paste your 12-digit UTR to place your order.`;
-  $("#fUtr")?.focus();
+  if($("#payConfirmModal")?.classList.contains("open")){
+    updatePaycModalUI("confirmed");
+  } else {
+    openPayConfirmModal("confirmed");
+  }
+  showToast("Payment received! Placing your order...");
+  setTimeout(()=>{
+    closePayConfirmModal();
+    if(!$("#co")?.classList.contains("open")){ upiState.autoPlacing=false; return; }
+    submitCheckoutOrder();
+    upiState.autoPlacing=false;
+  },1150);
+}
+async function handleUpiReturn(){
+  if(!upiState.awaiting || hasValidUtr() || upiState.verified) return;
+  if(!$("#co")?.classList.contains("open") && !$("#payConfirmModal")?.classList.contains("open")) return;
+  if(Date.now()-upiState.launchedAt<1200) return;
+  // Quietly check clipboard for a 12-digit UTR copied from the UPI app receipt
+  try{
+    if(navigator.clipboard?.readText){
+      const txt=String(await navigator.clipboard.readText()||"").trim();
+      const match=txt.match(/\b\d{12}\b/);
+      if(match){
+        if($("#fUtr")) $("#fUtr").value=match[0];
+        if($("#paycUtrInput")) $("#paycUtrInput").value=match[0];
+        tryAutoPlaceUpiOrder(false);
+        return;
+      }
+    }
+  }catch(_){}
+  // If a real server status endpoint is configured, keep polling in waiting state
+  if(CONFIG.paymentVerifyUrl){
+    if($("#payConfirmModal")?.classList.contains("open")){
+      updatePaycModalUI("waiting",`Checking payment status with ${upiState.appName}...`);
+    }
+    return;
+  }
+  // Otherwise transition to Failed/Not Confirmed banner + Retry Payment (with UTR confirm box ready)
+  showUpiFailedBanner(`Returned from ${upiState.appName} without a confirmed payment of ${inr(upiState.amount||totals().total)}. If money was deducted, paste your 12-digit UTR below. Otherwise, tap Retry Payment.`);
 }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") handleUpiReturn(); });
 window.addEventListener("focus",handleUpiReturn);
+
+function checkUpiCallbackParams(){
+  try{
+    const qs=new URLSearchParams(window.location.search);
+    const status=String(qs.get("status")||qs.get("Status")||qs.get("txnStatus")||"").toUpperCase();
+    const ref=String(qs.get("txnRef")||qs.get("txnId")||qs.get("ApprovalRefNo")||qs.get("utr")||qs.get("ref")||"").replace(/\D/g,"");
+    if(!status && !ref) return;
+    if(["SUCCESS","PAID","COMPLETED","OK"].includes(status) && ref.length>=12){
+      if($("#fPay")) $("#fPay").value="UPI";
+      if($("#fUtr")) $("#fUtr").value=ref;
+      history.replaceState({},document.title,window.location.pathname+window.location.hash);
+      if($("#co")?.classList.contains("open")){ tryAutoPlaceUpiOrder(); }
+      else { showToast(`Payment recognised (UTR ${ref}).`); }
+    } else if(["FAIL","FAILED","FAILURE","CANCEL","CANCELLED","CANCELED","ABORTED","DECLINED"].includes(status)){
+      history.replaceState({},document.title,window.location.pathname+window.location.hash);
+      if($("#fPay")) $("#fPay").value="UPI";
+      if(Object.keys(cart).some(id=>LINES[id])){
+        syncCheckoutModeUI(); fillCheckoutInputs(); $("#coItems").innerHTML=orderThumbs();
+        openCart(false); $("#co").classList.add("open");
+        showUpiFailedBanner("Your UPI payment failed or was cancelled. Tap Retry Payment to try again.");
+      } else {
+        showToast("UPI payment failed or was cancelled.");
+      }
+    }
+  }catch(_){}
+}
 
 async function copyUpiId(){
   const id=CONFIG.upiId||"";
@@ -2686,8 +3185,12 @@ async function pasteUtrFromClipboard(){
     const clean=match?match[0]:txt.replace(/[^0-9]/g,"").slice(0,22);
     if(!clean){ showToast("No 12-digit UTR found in clipboard"); $("#fUtr")?.focus(); return; }
     if($("#fUtr")) $("#fUtr").value=clean;
-    renderUpiWaitBar();
-    showToast(clean.length>=12?"UTR captured! You can place your order now.":"UTR pasted — verify 12 digits.");
+    if(clean.length>=12){
+      tryAutoPlaceUpiOrder();
+    } else {
+      renderUpiWaitBar();
+      showToast("UTR pasted — enter full 12 digits to confirm payment.");
+    }
   }catch(_){
     $("#fUtr")?.focus();
     showToast("Tap & hold UTR field to paste");
@@ -2700,7 +3203,7 @@ const syncQr=()=>{
   $("#qrBox").classList.toggle("hidden",!isUpi);
   $("#qrAmt").textContent="Amount to pay: "+inr(t.total);
   if(CONFIG.upiId){
-    const links=buildUpiLinks(t.total,`${CONFIG.restaurant} Order`);
+    const links=buildUpiLinks(t.total,`${CONFIG.restaurant} Order`,upiState.txRef);
     if($("#upiIdTxt")) $("#upiIdTxt").textContent=CONFIG.upiId;
     if($("#upiPhonePe")) $("#upiPhonePe").href=links.phonepe;
     if($("#upiGPay")) $("#upiGPay").href=links.gpay;
@@ -2714,19 +3217,96 @@ const syncQr=()=>{
       $("#upiPayBtn").href=chosenHref;
       $("#upiPayBtn").textContent=`Go to ${upiState.appName} for Payment (${inr(t.total)})`;
     }
+    if($("#upiRetryBtn")){
+      $("#upiRetryBtn").href=chosenHref;
+      $("#upiRetryBtn").textContent=`Retry Payment (${inr(t.total)})`;
+    }
     $$("#upiAppsGrid .upi-app-btn").forEach(b=>b.classList.toggle("on",b.dataset.upiApp===upiState.app));
     if($("#qrImg") && t.total>0) $("#qrImg").src=links.qr;
   }
   renderUpiWaitBar();
 };
-$("#fPay").onchange=syncQr;
+$("#fPay").onchange=()=>{
+  if($("#fPay").value!=="UPI"){
+    upiState.awaiting=false;
+    upiState.failed=false;
+    upiState.failReason="";
+  }
+  syncQr();
+};
 $$("[data-upi-app]").forEach(el=>{
   el.addEventListener("click",()=>{
-    markUpiLaunched(el.dataset.upiApp,el.dataset.upiName);
+    markUpiLaunched(el.dataset.upiApp,el.dataset.upiName,false);
   });
 });
 $("#upiPayBtn")?.addEventListener("click",()=>{
-  markUpiLaunched(upiState.app,upiState.appName);
+  markUpiLaunched(upiState.app,upiState.appName,false);
+});
+$("#upiRetryBtn")?.addEventListener("click",()=>{
+  markUpiLaunched(upiState.app,upiState.appName,true);
+  showToast(`Retrying payment in ${upiState.appName}...`);
+});
+$("#upiMarkFailedBtn")?.addEventListener("click",()=>{
+  showUpiFailedBanner(`Payment via ${upiState.appName} was cancelled or failed. Tap Retry Payment to try again.`);
+});
+$("#upiCheckAgainBtn")?.addEventListener("click",pasteUtrFromClipboard);
+$("#paycReopenLink")?.addEventListener("click",()=>{
+  upiState.awaiting=true;
+  upiState.failed=false;
+  upiState.launchedAt=Date.now();
+  updatePaycModalUI("waiting");
+});
+$("#paycRetryLink")?.addEventListener("click",()=>{
+  upiState.txRef=newUpiTxRef();
+  upiState.awaiting=true;
+  upiState.failed=false;
+  upiState.verified=false;
+  upiState.failReason="";
+  upiState.launchedAt=Date.now();
+  syncQr();
+  updatePaycModalUI("waiting");
+  startPaycCountdown();
+  showToast(`Retrying payment in ${upiState.appName}...`);
+});
+$("#paycHavePaidBtn")?.addEventListener("click",()=>{
+  updatePaycModalUI("verify");
+});
+$("#paycNotDoneBtn")?.addEventListener("click",()=>{
+  stopPaycTimers();
+  showUpiFailedBanner(`Payment via ${upiState.appName} was cancelled or failed. Tap Retry Payment to try again.`);
+});
+$("#paycBackToCoBtn")?.addEventListener("click",()=>{
+  closePayConfirmModal();
+  upiState.awaiting=false;
+  syncQr();
+});
+$("#paycPasteBtn")?.addEventListener("click",async ()=>{
+  try{
+    if(!navigator.clipboard?.readText){ $("#paycUtrInput")?.focus(); showToast("Long-press UTR box to paste"); return; }
+    const txt=String(await navigator.clipboard.readText()||"").trim();
+    const match=txt.match(/\b\d{12}\b/);
+    const clean=match?match[0]:txt.replace(/[^0-9]/g,"").slice(0,22);
+    if(!clean){ showToast("No 12-digit UTR found in clipboard"); $("#paycUtrInput")?.focus(); return; }
+    if($("#paycUtrInput")) $("#paycUtrInput").value=clean;
+    if($("#fUtr")) $("#fUtr").value=clean;
+    if(clean.length>=12) tryAutoPlaceUpiOrder(false);
+    else showToast("Paste full 12-digit UTR to confirm payment.");
+  }catch(_){ $("#paycUtrInput")?.focus(); showToast("Tap & hold UTR box to paste"); }
+});
+$("#paycUtrInput")?.addEventListener("input",()=>{
+  const v=($("#paycUtrInput").value||"").replace(/\s+/g,"");
+  if(v!==$("#paycUtrInput").value) $("#paycUtrInput").value=v;
+  if($("#fUtr")) $("#fUtr").value=v;
+});
+$("#paycConfirmBtn")?.addEventListener("click",()=>{
+  const v=($("#paycUtrInput")?.value||"").trim();
+  if($("#fUtr")) $("#fUtr").value=v;
+  if(!hasValidUtr(v)){
+    showToast("Please enter a valid 12-digit UTR from your UPI receipt.");
+    $("#paycUtrInput")?.focus();
+    return;
+  }
+  tryAutoPlaceUpiOrder(false);
 });
 $("#copyUpiBtn")?.addEventListener("click",copyUpiId);
 $("#doneCopyUpiBtn")?.addEventListener("click",copyUpiId);
@@ -2735,16 +3315,21 @@ $("#pasteUtrInlineBtn")?.addEventListener("click",pasteUtrFromClipboard);
 $("#fUtr")?.addEventListener("input",()=>{
   const v=($("#fUtr").value||"").replace(/\s+/g,"");
   if(v!==$("#fUtr").value) $("#fUtr").value=v;
-  renderUpiWaitBar();
+  if($("#paycUtrInput")) $("#paycUtrInput").value=v;
+  if(hasValidUtr()){
+    tryAutoPlaceUpiOrder(false);
+  } else {
+    renderUpiWaitBar();
+  }
 });
 
 const orderThumbs=()=>Object.entries(cart).filter(([id])=>LINES[id]).map(([id,q])=>{
   const d=LINES[id];
-  return `<div class="co-item"><img src="${imgUrl(d.img,120)}" alt="${esc(d.name)}" onerror="imgErr(this,'${fbKey(d.img)}')"><span class="nm">${q} × ${esc(d.name)}</span><span class="pr">${inr(d.price*q)}</span></div>`;
+  return `<div class="co-item"><img src="${imgUrl(d.img,120)}" alt="${esc(d.name)}" onerror="imgErr(this,'${fbKey(d.img)}')"><span class="nm">${q} × ${esc(d.name)}${d.desc?`<span class="nm-desc">${esc(d.desc)}</span>`:""}</span><span class="pr">${inr(d.price*q)}</span></div>`;
 }).join("");
 
 $("#checkoutBtn").onclick=()=>{
-  upiState={awaiting:false,launchedAt:0,amount:totals().total,app:upiState.app||"phonepe",appName:upiState.appName||"PhonePe"};
+  upiState={awaiting:false,launchedAt:0,amount:totals().total,app:upiState.app||"phonepe",appName:upiState.appName||"PhonePe",failed:false,verified:false,failReason:"",autoPlacing:false,txRef:newUpiTxRef()};
   syncCheckoutModeUI();
   fillCheckoutInputs();
   $("#coItems").innerHTML=orderThumbs();
@@ -2752,16 +3337,23 @@ $("#checkoutBtn").onclick=()=>{
   openCart(false);
   $("#co").classList.add("open");
   maybeAutoFillOnOpen("co");
+  checkUpiCallbackParams();
 };
-$("#coCancel").onclick=()=>{$("#co").classList.remove("open");openCart(true);};
+$("#coCancel").onclick=()=>{
+  if(isUpiCancelLocked()){
+    showToast("Cancel is permanently disabled for online (UPI) payment.");
+    return;
+  }
+  $("#co").classList.remove("open");
+  openCart(true);
+};
 
-$("#coForm").onsubmit=e=>{
-  e.preventDefault();
+function submitCheckoutOrder(){
   const isUpi=$("#fPay").value==="UPI";
   if(isUpi && !hasValidUtr()){
-    showToast("Please complete UPI payment and enter your 12-digit UTR first.");
+    showUpiFailedBanner("Payment is not confirmed yet. Complete payment via Retry Payment or enter your 12-digit UTR.");
     $("#fUtr")?.focus();
-    return;
+    return false;
   }
   const saved=saveDelivery({
     name:$("#fName").value.trim(),
@@ -2775,7 +3367,7 @@ $("#coForm").onsubmit=e=>{
   const label={delivery:"Delivery",pickup:"Cash on Delivery",dinein:"Dine-In"}[orderType];
   const utr=isUpi?($("#fUtr").value||"").trim():"";
   const payLabel=isUpi?`UPI (${CONFIG.upiId||"PhonePe"} • ${upiState.appName}) — UTR: ${utr}`:$("#fPay").value;
-  const lines=Object.entries(cart).filter(([id])=>LINES[id]).map(([id,q])=>`${q} x ${LINES[id].name} - ${inr(LINES[id].price*q)}`);
+  const lines=Object.entries(cart).filter(([id])=>LINES[id]).map(([id,q])=>`${q} x ${LINES[id].name} - ${inr(LINES[id].price*q)}${LINES[id].desc?`\n   (${LINES[id].desc})`:""}`);
   const where=orderType==="delivery"?`Address: ${saved.addr}${saved.landmark?`\nLandmark: ${saved.landmark}`:""}${saved.mapsUrl?`\nLocation Pin: ${saved.mapsUrl}`:""}`:(saved.addr?`Address: ${saved.addr}${saved.landmark?`\nLandmark: ${saved.landmark}`:""}${saved.mapsUrl?`\nLocation Pin: ${saved.mapsUrl}`:""}`:"Cash on Delivery");
   const altLine=saved.altTel?`\nAlt Phone: ${saved.altTel}`:"";
   const noteLine=saved.note?`\nNote: ${saved.note}`:"";
@@ -2783,11 +3375,11 @@ $("#coForm").onsubmit=e=>{
   const feeLine=t.fee>0?`\nPacking & delivery: ${inr(t.fee)}`:"";
   const msg=`*New Order ${oid}* - ${CONFIG.restaurant}\n\n${lines.join("\n")}\n\nSubtotal: ${inr(t.sub)}${gstLine}${feeLine}\n*Final Payment Price: ${inr(t.total)}*\n\nType: ${label}\n${where}\nName: ${saved.name}\nPhone: ${saved.tel}${altLine}${noteLine}\nPayment: ${payLabel}`;
 
-  // Save for 10-minute cancellation option
-  const orderObj={oid,ts:Date.now(),cancelUntil:Date.now()+600000,total:t.total,payLabel,type:label,cancelled:false};
+  // Save for recent order box (Cancel disabled for UPI orders; 10-min cancel for Cash on Delivery)
+  const orderObj={oid,ts:Date.now(),cancelUntil:Date.now()+600000,total:t.total,payLabel,type:label,isUpi,cancelled:false};
   saveLastOrder(orderObj);
 
-  $("#doneTitle").textContent="Order Placed!";
+  $("#doneTitle").textContent=isUpi?"Payment Done • Order Placed!":"Order Placed!";
   $("#doneBanner").style.background="rgba(15,138,60,.16)";
   $("#doneBanner").style.borderBottomColor="rgba(15,138,60,.4)";
   $("#doneTick").style.background="#0f8a3c";
@@ -2804,18 +3396,27 @@ $("#coForm").onsubmit=e=>{
     </div>`;
   $("#doneQr").classList.add("hidden");
   $("#wa").href=`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+  upiState.awaiting=false;
+  upiState.failed=false;
   $("#co").classList.remove("open");
   $("#done").classList.add("open");
   renderCancelUI($("#doneCancelBox"),orderObj,false);
-  startCancelTimer();
+  if(!isUpi) startCancelTimer();
+  return true;
+}
+
+$("#coForm").onsubmit=e=>{
+  e.preventDefault();
+  submitCheckoutOrder();
 };
 $("#newOrder").onclick=()=>{
   cart={}; $("#coForm").reset(); ddDismissed=false;
-  upiState={awaiting:false,launchedAt:0,amount:0,app:"phonepe",appName:"PhonePe"};
+  upiState={awaiting:false,launchedAt:0,amount:0,app:"phonepe",appName:"PhonePe",failed:false,verified:false,failReason:"",autoPlacing:false,txRef:newUpiTxRef()};
   renderUpiWaitBar();
   $("#done").classList.remove("open");
   renderCart();
 };
+setTimeout(checkUpiCallbackParams,300);
 
 /* ========= VISIT INFO ========= */
 $("#vAddr").textContent=CONFIG.address;
@@ -3055,7 +3656,13 @@ window.addEventListener("touchend",e=>{
 
 /* Keyboard navigation (ONLY while locked) */
 window.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){ closeAllModals(); openCart(false); return; }
+  if(e.key==="Escape"){
+    if(($("#payConfirmModal")?.classList.contains("open") || $("#co")?.classList.contains("open")) && typeof isUpiCancelLocked==="function" && isUpiCancelLocked()){
+      showToast("Cancel is disabled during UPI payment.");
+      return;
+    }
+    closeAllModals(); openCart(false); return;
+  }
   if(isOverlayOpen() || !isLocked()) return;
   if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")) return;
   if(e.key==="ArrowDown"||e.key==="PageDown"||e.key===" "){ e.preventDefault(); step(1); }
