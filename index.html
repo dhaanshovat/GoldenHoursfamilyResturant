@@ -576,8 +576,53 @@ html.light .modal-card{background:linear-gradient(155deg,rgba(194,149,32,.07) 0%
 .co-item img{width:38px;height:38px;border-radius:12px;object-fit:cover;flex:none;background:var(--surface-2)}
 .co-item .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .co-item .pr{color:var(--accent);font-variant-numeric:tabular-nums}
-.qr-box{border:1px solid var(--soft-bd);border-radius:18px;padding:16px;background:rgba(var(--stage-rgb),.45);text-align:center;margin-bottom:12px}
-.qr-box img{width:170px;height:170px;object-fit:contain;background:#fff;padding:6px;border-radius:14px;margin:8px auto 6px;display:block}
+.qr-box{border:1px solid var(--hair-strong);border-radius:18px;padding:16px;background:linear-gradient(155deg,rgba(216,178,76,.08) 0%,rgba(var(--stage-rgb),.54) 100%);text-align:center;margin-bottom:12px;box-shadow:var(--glass-sheen)}
+.qr-box img{width:176px;height:176px;object-fit:contain;background:#fff;padding:6px;border-radius:14px;margin:8px auto 6px;display:block;border:1px solid rgba(250,230,158,.45);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.upi-primary-pay{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  padding:11px 16px;border-radius:14px;margin:8px 0 8px;
+  background:var(--gold-foil-btn);border:1px solid rgba(255,244,198,.44);color:var(--btn-ink);
+  font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  text-shadow:0 1px 0 rgba(255,250,224,.3);box-shadow:var(--gold-bevel),0 8px 24px rgba(216,178,76,.32);
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease);
+}
+.upi-primary-pay:hover{background:var(--gold-foil-hover);transform:translateY(-1px) scale(1.02);box-shadow:var(--gold-bevel),var(--gold-glow-rich)}
+.upi-apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px}
+.upi-app-btn{
+  display:flex;align-items:center;justify-content:center;padding:8px 6px;border-radius:12px;
+  border:1px solid var(--soft-bd);background:rgba(var(--stage-rgb),.45);color:var(--cream);
+  font-family:var(--f-ui);font-size:10.5px;font-weight:600;letter-spacing:.03em;white-space:nowrap;
+  transition:border-color .28s var(--ease),color .28s var(--ease),background .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease);
+}
+.upi-app-btn:hover{border-color:var(--hair-strong);color:var(--accent-hi);background:rgba(216,178,76,.14);transform:translateY(-1px)}
+.upi-app-btn.on{background:var(--gold-foil-btn);border-color:rgba(255,244,198,.5);color:var(--btn-ink);font-weight:700;box-shadow:var(--gold-bevel),0 6px 18px rgba(216,178,76,.28)}
+.upi-id-row{
+  display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;
+  font-size:11.5px;color:var(--muted);margin:6px 0 8px;
+}
+.upi-id-row code{color:var(--accent-hi);font-family:var(--f-ui);font-weight:600;letter-spacing:.02em;font-size:11.5px}
+.upi-mini-btn{
+  padding:4px 10px;border-radius:9999px;border:1px solid var(--hair-strong);
+  color:var(--accent-hi);background:rgba(216,178,76,.10);
+  font-family:var(--f-ui);font-size:10px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;
+  transition:background .25s var(--ease),color .25s var(--ease);
+}
+.upi-mini-btn:hover{background:var(--gold-foil-btn);color:var(--btn-ink)}
+.upi-wait-bar{
+  text-align:left;padding:10px 12px;border-radius:13px;margin:8px 0 10px;
+  border:1px solid var(--hair-strong);background:rgba(216,178,76,.10);
+  font-size:11.5px;color:var(--cream);line-height:1.45;
+}
+.upi-wait-bar.confirmed{border-color:rgba(91,209,131,.55);background:rgba(15,138,60,.16)}
+.upi-wait-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+.upi-utr-row{display:flex;gap:7px;align-items:center}
+.upi-utr-row input{flex:1;min-width:0}
+.upi-utr-row .upi-mini-btn{padding:10px 12px;border-radius:12px;flex:none}
+.co-gate-note{font-size:11.5px;color:var(--muted);text-align:center;margin:8px 0 2px;line-height:1.4}
+.co-gate-note.ready{color:#5bd183;font-weight:600}
+html.light .co-gate-note.ready{color:#0f7a34}
+.btn-primary:disabled{opacity:.48;cursor:not-allowed;transform:none!important;box-shadow:none;filter:grayscale(.25)}
+.btn-primary:disabled::after{display:none!important}
 .btn-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 
 /* Green-tick Order Placed banner */
@@ -1299,8 +1344,8 @@ html.light .loc-status.err{color:#b3261e}
     <form id="ddForm">
       <div class="field"><label for="ddName">Full name *</label><input id="ddName" autocomplete="name" placeholder="Your name" required></div>
       <div class="two-col">
-        <div class="field"><label for="ddTel">Contact no. *</label><input id="ddTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="10-digit mobile no." required pattern="[0-9+ \-]{10,16}"></div>
-        <div class="field"><label for="ddAltTel">Alternate no. (optional)</label><input id="ddAltTel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Optional backup no." pattern="[0-9+ \-]{10,16}"></div>
+        <div class="field"><label for="ddTel">Contact no. *</label><input id="ddTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="10-digit mobile no." required pattern="[0-9+ \-]{10,16}"></div>
+        <div class="field"><label for="ddAltTel">Alternate no. (optional)</label><input id="ddAltTel" name="tel-alt" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" placeholder="Optional backup no." pattern="[0-9+ \-]{10,16}"></div>
       </div>
       <div class="field" id="ddAddrWrap">
         <div class="field-label-row">
@@ -1331,8 +1376,8 @@ html.light .loc-status.err{color:#b3261e}
     <form id="coForm">
       <div class="field"><label for="fName">Name *</label><input id="fName" autocomplete="name" required></div>
       <div class="two-col">
-        <div class="field"><label for="fTel">Contact number *</label><input id="fTel" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9+ \-]{10,16}"></div>
-        <div class="field"><label for="fAltTel">Alternate no. (optional)</label><input id="fAltTel" type="tel" inputmode="tel" autocomplete="tel-national" pattern="[0-9+ \-]{10,16}"></div>
+        <div class="field"><label for="fTel">Contact number *</label><input id="fTel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" required pattern="[0-9+ \-]{10,16}"></div>
+        <div class="field"><label for="fAltTel">Alternate no. (optional)</label><input id="fAltTel" name="tel-alt" type="tel" inputmode="tel" autocomplete="tel-national" enterkeyhint="next" pattern="[0-9+ \-]{10,16}"></div>
       </div>
       <div class="field" id="addrWrap">
         <div class="field-label-row">
@@ -1355,17 +1400,42 @@ html.light .loc-status.err{color:#b3261e}
         </select>
       </div>
       <div class="qr-box" id="qrBox">
-        <p style="font-size:12px;color:var(--muted);margin:0">Scan with PhonePe or any UPI app to pay</p>
-        <img src="./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg" alt="PhonePe UPI QR Code" data-no-logo="1" onerror="window.imgErr?imgErr(this):this.dataset.err=1">
-        <p style="color:var(--accent);font-weight:600;margin:4px 0 8px" id="qrAmt"></p>
+        <p style="font-size:12px;color:var(--muted);margin:0">Select your UPI app — exact bill amount auto-fills</p>
+        <img id="qrImg" src="./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg" alt="UPI Payment QR Code" data-no-logo="1" onerror="this.onerror=null;this.src='./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg'">
+        <p style="color:var(--accent-hi);font-weight:700;margin:4px 0 4px;font-variant-numeric:tabular-nums" id="qrAmt"></p>
+        <div class="upi-apps-grid" id="upiAppsGrid">
+          <a id="upiPhonePe" data-upi-app="phonepe" data-upi-name="PhonePe" href="#" class="upi-app-btn on">PhonePe</a>
+          <a id="upiGPay" data-upi-app="gpay" data-upi-name="GPay" href="#" class="upi-app-btn">GPay</a>
+          <a id="upiPaytm" data-upi-app="paytm" data-upi-name="Paytm" href="#" class="upi-app-btn">Paytm</a>
+          <a id="upiBhim" data-upi-app="bhim" data-upi-name="BHIM" href="#" class="upi-app-btn">BHIM</a>
+          <a id="upiCred" data-upi-app="cred" data-upi-name="CRED" href="#" class="upi-app-btn">CRED</a>
+          <a id="upiAmazon" data-upi-app="amazon" data-upi-name="Amazon Pay" href="#" class="upi-app-btn">Amazon Pay</a>
+        </div>
+        <a id="upiPayBtn" href="#" class="upi-primary-pay">Go to App for Payment</a>
+        <a id="upiAnyBtn" data-upi-app="upi" data-upi-name="UPI App" href="#" style="display:inline-block;font-size:11px;color:var(--muted);text-decoration:underline;margin:2px 0 6px">Or open any other UPI app</a>
+        <div class="upi-id-row">
+          <span>UPI ID:</span>
+          <code id="upiIdTxt">7084618411@ybl</code>
+          <button type="button" class="upi-mini-btn" id="copyUpiBtn">Copy</button>
+        </div>
+        <div class="upi-wait-bar hidden" id="upiWaitBar">
+          <div id="upiWaitMsg">Waiting for payment in your UPI app. Return here once paid and paste your 12-digit UTR.</div>
+          <div class="upi-wait-actions">
+            <button type="button" class="upi-mini-btn" id="upiPasteUtrBtn">Paste UTR</button>
+          </div>
+        </div>
         <div class="field" style="text-align:left;margin-bottom:0">
-          <label for="fUtr">UPI Transaction ID / UTR (optional)</label>
-          <input id="fUtr" type="text" placeholder="Enter 12-digit UTR if paid">
+          <label for="fUtr">UPI Transaction ID / UTR (12 digits required) *</label>
+          <div class="upi-utr-row">
+            <input id="fUtr" type="text" inputmode="numeric" maxlength="22" placeholder="Paste 12-digit UTR after payment">
+            <button type="button" class="upi-mini-btn" id="pasteUtrInlineBtn">Paste</button>
+          </div>
         </div>
       </div>
+      <div class="co-gate-note hidden" id="coGateNote"></div>
       <div class="btn-row">
         <button type="button" class="btn-outline" id="coCancel">Back</button>
-        <button type="submit" class="btn-primary">Place order</button>
+        <button type="submit" class="btn-primary" id="coSubmitBtn">Place order</button>
       </div>
     </form>
   </div>
@@ -1386,8 +1456,15 @@ html.light .loc-status.err{color:#b3261e}
     <div class="done-body">
       <div id="osum"></div>
       <div class="qr-box hidden" id="doneQr" style="margin-top:12px;margin-bottom:0">
-        <p style="font-size:12px;color:var(--muted);margin:0">Scan PhonePe QR to complete UPI payment</p>
-        <img src="./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg" alt="PhonePe UPI QR Code" data-no-logo="1" style="width:142px;height:142px" onerror="window.imgErr?imgErr(this):this.dataset.err=1">
+        <p style="font-size:12px;color:var(--muted);margin:0">Scan or tap below to complete your UPI payment</p>
+        <img id="doneQrImg" src="./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg" alt="UPI Payment QR Code" data-no-logo="1" style="width:148px;height:148px" onerror="this.onerror=null;this.src='./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg'">
+        <p style="color:var(--accent-hi);font-weight:700;margin:4px 0 6px;font-variant-numeric:tabular-nums" id="doneQrAmt"></p>
+        <a id="doneUpiPayBtn" href="#" class="upi-primary-pay" style="margin-bottom:6px">Pay Now via UPI</a>
+        <div class="upi-id-row" style="margin-bottom:0">
+          <span>UPI ID:</span>
+          <code id="doneUpiIdTxt">7084618411@ybl</code>
+          <button type="button" class="upi-mini-btn" id="doneCopyUpiBtn">Copy</button>
+        </div>
       </div>
       <div class="cancel-box" id="doneCancelBox"></div>
       <a id="wa" target="_blank" rel="noopener" class="btn-primary" style="display:block;margin-top:14px">Send Order on WhatsApp</a>
@@ -1430,6 +1507,8 @@ const CONFIG = {
   restaurant: "Golden Hours Café",
   whatsappNumber: "917084618411",      // country code + number, no "+" or spaces
   phoneDisplay: "+91 70846 18411",
+  upiId: "7084618411@ybl",             // public receive-only UPI VPA from restaurant QR
+  upiName: "DHRUV PANDEY",
   social: {
     call: "tel:+917084618411",
     whatsapp: "https://wa.me/message/NYKLWCD72I3QE1",
@@ -1949,10 +2028,42 @@ function loadDelivery(){
     };
   }catch(_){ return {name:"",tel:"",altTel:"",addr:"",landmark:"",note:"",lat:null,lng:null,mapsUrl:"",savedAt:0}; }
 }
+const PHONE_MEMORY_KEY="gh_remembered_phone_v1";
+function normalizePhone(raw){
+  const s=String(raw||"").trim();
+  if(!s) return "";
+  const digits=s.replace(/\D/g,"");
+  if(digits.length===12 && digits.startsWith("91")) return digits.slice(2);
+  if(digits.length===11 && digits.startsWith("0")) return digits.slice(1);
+  if(digits.length===10) return digits;
+  return s.replace(/[^\d+\- ]/g,"").trim();
+}
+function getAutoPhone(savedTel=""){
+  const direct=normalizePhone(savedTel);
+  if(direct.replace(/\D/g,"").length>=10) return direct;
+  const authPhone=normalizePhone(window.__ghAuthUser?.phoneNumber||"");
+  if(authPhone.replace(/\D/g,"").length>=10) return authPhone;
+  try{
+    const mem=normalizePhone(localStorage.getItem(PHONE_MEMORY_KEY)||"");
+    if(mem.replace(/\D/g,"").length>=10) return mem;
+  }catch(_){}
+  try{
+    const last=loadLastOrder();
+    const prev=normalizePhone(last?.tel||"");
+    if(prev.replace(/\D/g,"").length>=10) return prev;
+  }catch(_){}
+  return direct;
+}
 function saveDelivery(patch){
   const cur=loadDelivery();
-  const next={...cur,...patch,savedAt:Date.now()};
-  try{ localStorage.setItem(DELIVERY_KEY,JSON.stringify(next)); }catch(_){}
+  const cleanPatch={...patch};
+  if("tel" in cleanPatch) cleanPatch.tel=normalizePhone(cleanPatch.tel);
+  if("altTel" in cleanPatch) cleanPatch.altTel=normalizePhone(cleanPatch.altTel);
+  const next={...cur,...cleanPatch,savedAt:Date.now()};
+  try{
+    localStorage.setItem(DELIVERY_KEY,JSON.stringify(next));
+    if(next.tel && next.tel.replace(/\D/g,"").length>=10) localStorage.setItem(PHONE_MEMORY_KEY,next.tel);
+  }catch(_){}
   renderCartDeliverySummary();
   return next;
 }
@@ -2064,8 +2175,10 @@ async function autoUpgradeSavedGps(target){
 function fillDeliveryInputs(){
   const d=loadDelivery();
   const signedName=(window.__ghAuthUser?.displayName||"").trim();
+  const autoTel=getAutoPhone(d.tel);
+  if(autoTel && !d.tel) saveDelivery({tel:autoTel});
   if($("#ddName")) $("#ddName").value=d.name||signedName;
-  if($("#ddTel")) $("#ddTel").value=d.tel;
+  if($("#ddTel")) $("#ddTel").value=autoTel;
   if($("#ddAltTel")) $("#ddAltTel").value=d.altTel;
   if($("#ddAddr")) $("#ddAddr").value=d.addr;
   if($("#ddLandmark")) $("#ddLandmark").value=d.landmark;
@@ -2076,8 +2189,10 @@ function fillDeliveryInputs(){
 function fillCheckoutInputs(){
   const d=loadDelivery();
   const signedName=(window.__ghAuthUser?.displayName||"").trim();
+  const autoTel=getAutoPhone(d.tel);
+  if(autoTel && !d.tel) saveDelivery({tel:autoTel});
   $("#fName").value=d.name||signedName;
-  $("#fTel").value=d.tel;
+  $("#fTel").value=autoTel;
   $("#fAltTel").value=d.altTel;
   $("#fAddrIn").value=d.addr;
   $("#fLandmark").value=d.landmark;
@@ -2115,14 +2230,34 @@ window.__ghAutoFillUserName=rawName=>{
   if($("#ddName") && !$("#ddName").value.trim()) $("#ddName").value=name;
   if($("#fName") && !$("#fName").value.trim()) $("#fName").value=name;
 };
+window.__ghAutoFillUserPhone=rawPhone=>{
+  const phone=normalizePhone(rawPhone);
+  if(phone.replace(/\D/g,"").length<10) return;
+  const d=loadDelivery();
+  if(!d.tel) saveDelivery({tel:phone});
+  if($("#ddTel") && !$("#ddTel").value.trim()) $("#ddTel").value=phone;
+  if($("#fTel") && !$("#fTel").value.trim()) $("#fTel").value=phone;
+};
 let draftSaveTimer=0;
 function bindLiveAutoSave(ids,getter){
   ids.forEach(sel=>{
     const el=$(sel);
     if(!el) return;
-    el.addEventListener("input",()=>{
+    const isPhone=el.type==="tel";
+    const sync=()=>{
+      if(isPhone){
+        const norm=normalizePhone(el.value);
+        if(norm && norm!==el.value && norm.replace(/\D/g,"").length>=10) el.value=norm;
+      }
       clearTimeout(draftSaveTimer);
-      draftSaveTimer=setTimeout(()=>{ saveDelivery(getter()); },250);
+      draftSaveTimer=setTimeout(()=>{ saveDelivery(getter()); },220);
+    };
+    el.addEventListener("input",sync);
+    el.addEventListener("change",sync);
+    if(isPhone) el.addEventListener("blur",()=>{
+      const norm=normalizePhone(el.value);
+      if(norm && norm!==el.value) el.value=norm;
+      sync();
     });
   });
 }
@@ -2451,18 +2586,165 @@ $("#addMomos").onclick=()=>{ addItem("1",momoQty,"Paneer Momos",true); hasRequir
 $("#addChowmein").onclick=()=>{ addItem("feat-chowmein",1,"Paneer Chowmein",true); hasRequiredDelivery()?openCart(true):openDeliveryModal(true); };
 $("#addChai").onclick=()=>{ addItem("chai-"+chaiVar.toLowerCase(),1,`Kulhad Chai (${chaiVar})`,true); hasRequiredDelivery()?openCart(true):openDeliveryModal(true); };
 
-/* ========= CHECKOUT FLOW ========= */
+/* ========= CHECKOUT & AUTO-AMOUNT UPI PAYMENT FLOW ========= */
+let upiState={awaiting:false,launchedAt:0,amount:0,app:"phonepe",appName:"PhonePe"};
+function hasValidUtr(){
+  return /^\d{12,}$/.test(String($("#fUtr")?.value||"").replace(/\D/g,"")) && String($("#fUtr")?.value||"").replace(/\D/g,"").length>=12;
+}
+function buildUpiLinks(amount,note){
+  const amt=Number(amount||0).toFixed(2);
+  const pa=encodeURIComponent(CONFIG.upiId||"");
+  const pn=encodeURIComponent(CONFIG.upiName||CONFIG.restaurant||"");
+  const tn=encodeURIComponent(String(note||CONFIG.restaurant).slice(0,50));
+  const query=`pa=${pa}&pn=${pn}&am=${amt}&cu=INR&tn=${tn}`;
+  const upi=`upi://pay?${query}`;
+  return {
+    upi,
+    phonepe:`phonepe://pay?${query}`,
+    gpay:`tez://upi/pay?${query}`,
+    paytm:`paytmmp://pay?${query}`,
+    bhim:`bhim://upi/pay?${query}`,
+    cred:`credpay://upi/pay?${query}`,
+    amazon:upi,
+    qr:`https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(upi)}`
+  };
+}
+function syncPlaceOrderGate(){
+  const btn=$("#coSubmitBtn"), note=$("#coGateNote");
+  const isUpi=$("#fPay").value==="UPI";
+  if(!btn) return;
+  if(!isUpi){
+    btn.disabled=false;
+    btn.textContent="Place order";
+    if(note){ note.classList.add("hidden"); note.classList.remove("ready"); }
+    return;
+  }
+  const ok=hasValidUtr();
+  btn.disabled=!ok;
+  btn.textContent=ok?"Place order":"Pay first to place order";
+  if(note){
+    note.classList.remove("hidden");
+    note.classList.toggle("ready",ok);
+    note.textContent=ok
+      ? "Payment UTR received — tap Place order to confirm!"
+      : "Complete payment in your UPI app, then enter the 12-digit UTR above to unlock Place order.";
+  }
+}
+function renderUpiWaitBar(){
+  const bar=$("#upiWaitBar"), msg=$("#upiWaitMsg");
+  if(!bar||!msg) return;
+  const utrOk=hasValidUtr();
+  if(!upiState.awaiting && !utrOk){ bar.classList.add("hidden"); syncPlaceOrderGate(); return; }
+  bar.classList.remove("hidden");
+  if(utrOk){
+    bar.classList.add("confirmed");
+    const utr=($("#fUtr")?.value||"").trim();
+    msg.textContent=`UTR ${utr} received! Tap "Place order" below to complete your order.`;
+  } else {
+    bar.classList.remove("confirmed");
+    msg.textContent=`Opened ${upiState.appName} for ${inr(upiState.amount||totals().total)}. After payment is done, return here and paste your 12-digit UTR to place order.`;
+  }
+  syncPlaceOrderGate();
+}
+function markUpiLaunched(appKey,appName){
+  if(appKey) upiState.app=appKey;
+  if(appName) upiState.appName=appName;
+  upiState.awaiting=true;
+  upiState.launchedAt=Date.now();
+  upiState.amount=totals().total;
+  syncQr();
+}
+function handleUpiReturn(){
+  if(!upiState.awaiting || hasValidUtr()) return;
+  if(!$("#co")?.classList.contains("open")) return;
+  if(Date.now()-upiState.launchedAt<1200) return;
+  renderUpiWaitBar();
+  const msg=$("#upiWaitMsg");
+  if(msg) msg.textContent=`Welcome back from ${upiState.appName}! Once payment of ${inr(upiState.amount||totals().total)} is done, paste your 12-digit UTR to place your order.`;
+  $("#fUtr")?.focus();
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") handleUpiReturn(); });
+window.addEventListener("focus",handleUpiReturn);
+
+async function copyUpiId(){
+  const id=CONFIG.upiId||"";
+  if(!id) return;
+  try{
+    if(navigator.clipboard?.writeText){ await navigator.clipboard.writeText(id); }
+    else {
+      const t=document.createElement("textarea"); t.value=id; t.style.position="fixed"; t.style.opacity="0";
+      document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+    }
+    showToast(`UPI ID copied: ${id}`);
+  }catch(_){ showToast(`UPI ID: ${id}`); }
+}
+async function pasteUtrFromClipboard(){
+  try{
+    if(!navigator.clipboard?.readText){ $("#fUtr")?.focus(); showToast("Long-press UTR box to paste"); return; }
+    const txt=String(await navigator.clipboard.readText()||"").trim();
+    const match=txt.match(/\b\d{12}\b/);
+    const clean=match?match[0]:txt.replace(/[^0-9]/g,"").slice(0,22);
+    if(!clean){ showToast("No 12-digit UTR found in clipboard"); $("#fUtr")?.focus(); return; }
+    if($("#fUtr")) $("#fUtr").value=clean;
+    renderUpiWaitBar();
+    showToast(clean.length>=12?"UTR captured! You can place your order now.":"UTR pasted — verify 12 digits.");
+  }catch(_){
+    $("#fUtr")?.focus();
+    showToast("Tap & hold UTR field to paste");
+  }
+}
+
 const syncQr=()=>{
-  $("#qrBox").classList.toggle("hidden",$("#fPay").value!=="UPI");
-  $("#qrAmt").textContent="Amount to pay: "+inr(totals().total);
+  const t=totals();
+  const isUpi=$("#fPay").value==="UPI";
+  $("#qrBox").classList.toggle("hidden",!isUpi);
+  $("#qrAmt").textContent="Amount to pay: "+inr(t.total);
+  if(CONFIG.upiId){
+    const links=buildUpiLinks(t.total,`${CONFIG.restaurant} Order`);
+    if($("#upiIdTxt")) $("#upiIdTxt").textContent=CONFIG.upiId;
+    if($("#upiPhonePe")) $("#upiPhonePe").href=links.phonepe;
+    if($("#upiGPay")) $("#upiGPay").href=links.gpay;
+    if($("#upiPaytm")) $("#upiPaytm").href=links.paytm;
+    if($("#upiBhim")) $("#upiBhim").href=links.bhim;
+    if($("#upiCred")) $("#upiCred").href=links.cred;
+    if($("#upiAmazon")) $("#upiAmazon").href=links.amazon;
+    if($("#upiAnyBtn")) $("#upiAnyBtn").href=links.upi;
+    const chosenHref=links[upiState.app]||links.upi;
+    if($("#upiPayBtn")){
+      $("#upiPayBtn").href=chosenHref;
+      $("#upiPayBtn").textContent=`Go to ${upiState.appName} for Payment (${inr(t.total)})`;
+    }
+    $$("#upiAppsGrid .upi-app-btn").forEach(b=>b.classList.toggle("on",b.dataset.upiApp===upiState.app));
+    if($("#qrImg") && t.total>0) $("#qrImg").src=links.qr;
+  }
+  renderUpiWaitBar();
 };
 $("#fPay").onchange=syncQr;
+$$("[data-upi-app]").forEach(el=>{
+  el.addEventListener("click",()=>{
+    markUpiLaunched(el.dataset.upiApp,el.dataset.upiName);
+  });
+});
+$("#upiPayBtn")?.addEventListener("click",()=>{
+  markUpiLaunched(upiState.app,upiState.appName);
+});
+$("#copyUpiBtn")?.addEventListener("click",copyUpiId);
+$("#doneCopyUpiBtn")?.addEventListener("click",copyUpiId);
+$("#upiPasteUtrBtn")?.addEventListener("click",pasteUtrFromClipboard);
+$("#pasteUtrInlineBtn")?.addEventListener("click",pasteUtrFromClipboard);
+$("#fUtr")?.addEventListener("input",()=>{
+  const v=($("#fUtr").value||"").replace(/\s+/g,"");
+  if(v!==$("#fUtr").value) $("#fUtr").value=v;
+  renderUpiWaitBar();
+});
+
 const orderThumbs=()=>Object.entries(cart).filter(([id])=>LINES[id]).map(([id,q])=>{
   const d=LINES[id];
   return `<div class="co-item"><img src="${imgUrl(d.img,120)}" alt="${esc(d.name)}" onerror="imgErr(this,'${fbKey(d.img)}')"><span class="nm">${q} × ${esc(d.name)}</span><span class="pr">${inr(d.price*q)}</span></div>`;
 }).join("");
 
 $("#checkoutBtn").onclick=()=>{
+  upiState={awaiting:false,launchedAt:0,amount:totals().total,app:upiState.app||"phonepe",appName:upiState.appName||"PhonePe"};
   syncCheckoutModeUI();
   fillCheckoutInputs();
   $("#coItems").innerHTML=orderThumbs();
@@ -2475,6 +2757,12 @@ $("#coCancel").onclick=()=>{$("#co").classList.remove("open");openCart(true);};
 
 $("#coForm").onsubmit=e=>{
   e.preventDefault();
+  const isUpi=$("#fPay").value==="UPI";
+  if(isUpi && !hasValidUtr()){
+    showToast("Please complete UPI payment and enter your 12-digit UTR first.");
+    $("#fUtr")?.focus();
+    return;
+  }
   const saved=saveDelivery({
     name:$("#fName").value.trim(),
     tel:$("#fTel").value.trim(),
@@ -2485,9 +2773,8 @@ $("#coForm").onsubmit=e=>{
   });
   const t=totals(), oid="GH"+Date.now().toString().slice(-6);
   const label={delivery:"Delivery",pickup:"Cash on Delivery",dinein:"Dine-In"}[orderType];
-  const isUpi=$("#fPay").value==="UPI";
   const utr=isUpi?($("#fUtr").value||"").trim():"";
-  const payLabel=isUpi?`PhonePe UPI${utr?` (UTR: ${utr})`:""}`:$("#fPay").value;
+  const payLabel=isUpi?`UPI (${CONFIG.upiId||"PhonePe"} • ${upiState.appName}) — UTR: ${utr}`:$("#fPay").value;
   const lines=Object.entries(cart).filter(([id])=>LINES[id]).map(([id,q])=>`${q} x ${LINES[id].name} - ${inr(LINES[id].price*q)}`);
   const where=orderType==="delivery"?`Address: ${saved.addr}${saved.landmark?`\nLandmark: ${saved.landmark}`:""}${saved.mapsUrl?`\nLocation Pin: ${saved.mapsUrl}`:""}`:(saved.addr?`Address: ${saved.addr}${saved.landmark?`\nLandmark: ${saved.landmark}`:""}${saved.mapsUrl?`\nLocation Pin: ${saved.mapsUrl}`:""}`:"Cash on Delivery");
   const altLine=saved.altTel?`\nAlt Phone: ${saved.altTel}`:"";
@@ -2513,9 +2800,9 @@ $("#coForm").onsubmit=e=>{
       ${t.fee>0?`<div class="bd-row"><span>Packing &amp; delivery</span><span>${inr(t.fee)}</span></div>`:""}
       <div class="bd-total"><span>Final Payment Price</span><span>${inr(t.total)}</span></div>
       <div class="bd-row" style="font-size:12px;margin-top:6px"><span>Order Type</span><span style="color:var(--cream)">${esc(label)}</span></div>
-      <div class="bd-row" style="font-size:12px"><span>Payment</span><span style="color:var(--cream)">${esc(payLabel)}</span></div>
+      <div class="bd-row" style="font-size:12px"><span>Payment</span><span style="color:var(--cream);text-align:right">${esc(payLabel)}</span></div>
     </div>`;
-  $("#doneQr").classList.toggle("hidden",!isUpi);
+  $("#doneQr").classList.add("hidden");
   $("#wa").href=`https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
   $("#co").classList.remove("open");
   $("#done").classList.add("open");
@@ -2524,6 +2811,8 @@ $("#coForm").onsubmit=e=>{
 };
 $("#newOrder").onclick=()=>{
   cart={}; $("#coForm").reset(); ddDismissed=false;
+  upiState={awaiting:false,launchedAt:0,amount:0,app:"phonepe",appName:"PhonePe"};
+  renderUpiWaitBar();
   $("#done").classList.remove("open");
   renderCart();
 };
@@ -3042,6 +3331,7 @@ try {
     if (user) {
       renderSignedIn(user);
       if (typeof window.__ghAutoFillUserName === "function") window.__ghAutoFillUserName(user.displayName);
+      if (typeof window.__ghAutoFillUserPhone === "function" && user.phoneNumber) window.__ghAutoFillUserPhone(user.phoneNumber);
       syncUserProfile(user).catch(() => {});
     } else {
       try { sessionStorage.removeItem(SYNC_KEY); } catch (_) {}
