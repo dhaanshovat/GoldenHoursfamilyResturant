@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Golden Hour's">
+<meta name="gmp-api-key" content="%VITE_GOOGLE_MAPS_API_KEY%">
 <link rel="icon" type="image/jpeg" href="./assets/aistudio/logo.jpg_194772fa.jpeg">
 <link rel="shortcut icon" type="image/jpeg" href="./assets/aistudio/logo.jpg_194772fa.jpeg">
 <link rel="apple-touch-icon" href="./assets/aistudio/logo.jpg_194772fa.jpeg">
@@ -762,17 +763,136 @@ footer.site-foot{
   .sec.is-active .media-3d{animation:ghFloat3D 4.5s ease-in-out infinite}
 }
 
+/* ========= LUXURY ZOOM EFFECTS ========= */
+@keyframes heroZoom{
+  0%{transform:scale(1)}
+  100%{transform:scale(1.07)}
+}
+.sec.is-active .layer-start,.sec.is-active .layer-done{
+  animation:heroZoom 14s ease-out both;
+  will-change:transform;
+}
+.brand img{transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.brand:hover img{transform:scale(1.12);box-shadow:0 10px 28px rgba(212,175,55,.34)}
+.icon-btn:hover{transform:translateY(-1px) scale(1.1)}
+.seg-btn{transition:background .45s var(--ease),color .45s var(--ease),box-shadow .45s var(--ease),transform .38s var(--ease)}
+.seg-btn:hover{transform:scale(1.05)}
+.add-btn:hover{transform:translateY(-2px) scale(1.045)}
+.btn-primary:hover{transform:translateY(-1px) scale(1.035)}
+.fab:hover{transform:translateY(-2px) scale(1.14)}
+.story-stat{transition:transform .44s var(--ease),box-shadow .44s var(--ease),border-color .44s var(--ease)}
+.story-stat:hover{transform:translate3d(0,-4px,0) scale(1.055);border-color:rgba(212,175,55,.48);box-shadow:var(--glass-sheen),var(--soft-glow)}
+
+/* ========= GMAIL / GOOGLE LOGIN ========= */
+.auth-wrap{position:relative;flex:none}
+.auth-btn{padding:0;overflow:hidden}
+.auth-btn img.auth-avatar{width:100%;height:100%;object-fit:cover;display:block;border-radius:9999px}
+.auth-btn .auth-initial{
+  font-family:var(--f-display);font-weight:700;font-size:13px;line-height:1;
+  color:var(--accent-hi);text-transform:uppercase;
+}
+.auth-btn.signed-in{border-color:var(--accent);box-shadow:0 0 0 1px rgba(212,175,55,.35),var(--glass-sheen)}
+.auth-menu{
+  position:absolute;top:calc(100% + 10px);right:0;min-width:236px;max-width:min(280px,calc(100vw - 24px));
+  padding:14px;border-radius:20px;z-index:80;
+  background:var(--glass);color:var(--cream);
+  border:1px solid var(--soft-bd);
+  backdrop-filter:blur(26px) saturate(160%);-webkit-backdrop-filter:blur(26px) saturate(160%);
+  box-shadow:var(--glass-sheen),var(--shadow);
+  display:none;flex-direction:column;gap:10px;
+  transform-origin:top right;
+}
+.auth-menu.open{display:flex;animation:modalZoomPop .28s var(--ease) both}
+.auth-meta{display:flex;align-items:center;gap:10px;min-width:0}
+.auth-meta-pic{
+  width:38px;height:38px;border-radius:9999px;flex:none;object-fit:cover;
+  border:1px solid var(--hair-strong);background:var(--surface-2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-display);font-weight:700;color:var(--accent-hi);
+}
+.auth-meta-txt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.auth-meta-name{font-size:13px;font-weight:600;color:var(--cream);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auth-meta-email{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.auth-signout{
+  width:100%;padding:9px 14px;border-radius:14px;
+  border:1px solid var(--soft-bd);background:rgba(var(--stage-rgb),.36);
+  color:var(--accent-hi);font-family:var(--f-ui);font-size:11px;font-weight:600;
+  letter-spacing:.1em;text-transform:uppercase;
+  transition:background .35s var(--ease),border-color .35s var(--ease),color .35s var(--ease),transform .35s var(--ease);
+}
+.auth-signout:hover{background:var(--accent);border-color:var(--accent);color:var(--btn-ink);transform:scale(1.03)}
+
+/* ========= DELIVERY DETAILS, AUTO-LOCATION & QUOTA BANNER ========= */
+.gmp-quota-banner{
+  position:fixed;top:0;left:0;right:0;z-index:95;
+  background:#fffbeb;border-bottom:1px solid #fde68a;color:#78350f;
+  padding:9px 40px 9px 14px;font-size:12px;line-height:1.4;text-align:center;
+  box-shadow:0 4px 16px rgba(0,0,0,.22);
+}
+.gmp-quota-banner a{color:#451a03;font-weight:700;text-decoration:underline}
+.gmp-quota-banner .q-close{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;border-radius:9999px;color:#78350f;font-size:16px;
+  display:flex;align-items:center;justify-content:center;
+}
+.field-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.loc-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 11px;border-radius:9999px;
+  border:1px solid var(--hair-strong);background:rgba(212,175,55,.12);
+  color:var(--accent-hi);font-family:var(--f-ui);font-size:10.5px;font-weight:600;
+  letter-spacing:.05em;white-space:nowrap;
+  transition:background .3s var(--ease),border-color .3s var(--ease),transform .3s var(--ease),color .3s var(--ease);
+}
+.loc-btn:hover{background:var(--accent);border-color:var(--accent);color:var(--btn-ink);transform:scale(1.04)}
+.loc-btn:disabled{opacity:.65;cursor:wait;transform:none}
+.loc-status{font-size:11.5px;color:var(--muted);margin-top:4px;line-height:1.4;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.loc-status.ok{color:#5bd183}
+html.light .loc-status.ok{color:#0f7a34}
+.loc-status.err{color:#f28b82}
+html.light .loc-status.err{color:#b3261e}
+.loc-status a{color:var(--accent-hi);text-decoration:underline;font-weight:600}
+.field textarea{
+  width:100%;padding:10px 14px;border-radius:16px;resize:vertical;min-height:58px;
+  border:1px solid var(--input-bd);background:var(--input-bg);color:var(--cream);
+  font:inherit;transition:border-color .45s var(--ease),box-shadow .45s var(--ease);
+}
+.field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(212,175,55,.14)}
+.delivery-summary{
+  border:1px solid var(--soft-bd);border-radius:16px;padding:10px 13px;
+  background:rgba(var(--stage-rgb),.38);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  font-size:12px;color:var(--muted);
+}
+.delivery-summary strong{color:var(--cream);font-weight:600;display:block;margin-bottom:2px}
+.delivery-summary .ds-txt{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.delivery-summary .ds-line{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.delivery-summary .ds-edit{
+  flex:none;padding:6px 12px;border-radius:9999px;
+  border:1px solid var(--hair-strong);color:var(--accent-hi);
+  font-family:var(--f-ui);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;
+  transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
+}
+.delivery-summary .ds-edit:hover{background:var(--accent);color:var(--btn-ink);transform:scale(1.05)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:440px){.two-col{grid-template-columns:1fr;gap:0}}
+
 /* ========= REDUCED MOTION ========= */
 @media(prefers-reduced-motion:reduce){
-  .sec.is-active .media-3d,.media-3d{transform:none!important;animation:none!important}
+  .sec.is-active .media-3d,.media-3d,.sec.is-active .layer-start,.sec.is-active .layer-done{transform:none!important;animation:none!important}
   .step-cue.ready{animation:none!important}
   .done-tick{animation:none!important}
-  .fm-card,.reveal{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
+  .fm-card,.reveal,.auth-menu.open{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}
 }
 .hidden{display:none!important}
 </style>
 </head>
 <body>
+
+<div id="gmpQuotaBanner" class="gmp-quota-banner hidden" role="alert">
+  <span>Google Maps Platform quota reached. If you are the app owner, visit <a href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors" target="_blank" rel="noopener noreferrer">maps developer site</a> for instructions to update your account.</span>
+  <button type="button" class="q-close" id="gmpQuotaClose" aria-label="Dismiss notice">&times;</button>
+</div>
 
 <!-- FIXED HEADER (never animates) -->
 <header class="nav" role="banner">
@@ -790,6 +910,21 @@ footer.site-foot{
     <button type="button" class="nav-link" data-nav="visit">VISIT</button>
   </nav>
   <div class="nav-actions">
+    <div class="auth-wrap" id="authWrap">
+      <button type="button" class="icon-btn auth-btn" id="authBtn" aria-label="Sign in with Google" title="Sign in with Gmail / Google" aria-haspopup="true" aria-expanded="false" aria-controls="authMenu">
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M23.52 12.27c0-.85-.08-1.68-.22-2.48H12v4.69h6.46a5.52 5.52 0 0 1-2.4 3.62v3h3.88c2.27-2.09 3.58-5.17 3.58-8.83z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.07 7.94-2.91l-3.88-3c-1.07.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.72-4.95H1.27v3.1A12 12 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.28 14.29A7.2 7.2 0 0 1 4.9 12c0-.8.14-1.57.38-2.29v-3.1H1.27A12 12 0 0 0 0 12c0 1.94.46 3.77 1.27 5.39l4.01-3.1z"/><path fill="#EA4335" d="M12 4.76c1.76 0 3.34.6 4.59 1.8l3.44-3.44C17.95 1.19 15.24 0 12 0A12 12 0 0 0 1.27 6.61l4.01 3.1C6.23 6.87 8.88 4.76 12 4.76z"/></svg>
+      </button>
+      <div class="auth-menu" id="authMenu" role="menu" aria-label="Account menu">
+        <div class="auth-meta">
+          <div class="auth-meta-pic" id="authMenuPic" aria-hidden="true">G</div>
+          <div class="auth-meta-txt">
+            <div class="auth-meta-name" id="authMenuName"></div>
+            <div class="auth-meta-email" id="authMenuEmail"></div>
+          </div>
+        </div>
+        <button type="button" class="auth-signout" id="authSignOut" role="menuitem">Sign out</button>
+      </div>
+    </div>
     <button type="button" class="icon-btn" id="themeBtnHdr" aria-label="Toggle theme" title="Toggle dark/light theme">
       <svg id="themeIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     </button>
@@ -1007,6 +1142,7 @@ footer.site-foot{
     </div>
   </div>
   <div class="drawer-body">
+    <div id="cartDeliverySummary"></div>
     <div id="recentOrderSlot"></div>
     <div id="items"></div>
   </div>
@@ -1022,15 +1158,66 @@ footer.site-foot{
   </div>
 </aside>
 
+<!-- DELIVERY DETAILS MODAL (shown when adding food item if details are missing) -->
+<div class="modal" id="deliveryModal" role="dialog" aria-modal="true" aria-label="Delivery details">
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2>Delivery details</h2>
+      <button type="button" class="close-x" id="ddClose" aria-label="Close">&times;</button>
+    </div>
+    <p style="font-size:12.5px;color:var(--muted);margin:-4px 0 14px;line-height:1.45" id="ddSubtitle">Add your contact &amp; delivery details so we can prepare and deliver your order smoothly.</p>
+    <div class="otypes" id="ddOtypes" style="margin-bottom:14px"></div>
+    <form id="ddForm">
+      <div class="field"><label for="ddName">Full name *</label><input id="ddName" autocomplete="name" placeholder="Your name" required></div>
+      <div class="two-col">
+        <div class="field"><label for="ddTel">Contact no. *</label><input id="ddTel" type="tel" autocomplete="tel" placeholder="10-digit mobile no." required pattern="[0-9+ \-]{10,16}"></div>
+        <div class="field"><label for="ddAltTel">Alternate no. (optional)</label><input id="ddAltTel" type="tel" placeholder="Optional backup no." pattern="[0-9+ \-]{10,16}"></div>
+      </div>
+      <div class="field" id="ddAddrWrap">
+        <div class="field-label-row">
+          <label id="ddAddrL" for="ddAddr">Delivery address *</label>
+          <button type="button" class="loc-btn" data-fetch-loc="dd">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+            <span>Auto-Fetch Location</span>
+          </button>
+        </div>
+        <input id="ddAddr" autocomplete="street-address" placeholder="House no., street, area, Varanasi" required>
+        <div class="loc-status" id="ddLocStatus"></div>
+      </div>
+      <div class="field" id="ddLandmarkWrap"><label for="ddLandmark">Flat / Floor / Landmark (optional)</label><input id="ddLandmark" placeholder="e.g. Near temple, 2nd floor, Gate B"></div>
+      <div class="field"><label for="ddNote">Instructions / Cooking note (optional)</label><textarea id="ddNote" placeholder="e.g. Ring bell, extra spicy dip, less sugar"></textarea></div>
+      <div class="btn-row">
+        <button type="button" class="btn-outline" id="ddSkip">Skip for now</button>
+        <button type="submit" class="btn-primary">Save details</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <!-- CHECKOUT MODAL -->
 <div class="modal" id="co" role="dialog" aria-modal="true" aria-label="Checkout">
   <div class="modal-card">
     <div class="modal-head"><h2>Your details</h2></div>
     <div class="co-items" id="coItems"></div>
     <form id="coForm">
-      <div class="field"><label for="fName">Name</label><input id="fName" required></div>
-      <div class="field"><label for="fTel">Phone number</label><input id="fTel" type="tel" required pattern="[0-9+ ]{10,15}"></div>
-      <div class="field" id="addrWrap"><label id="addrL" for="fAddrIn">Delivery address</label><input id="fAddrIn" required></div>
+      <div class="field"><label for="fName">Name *</label><input id="fName" autocomplete="name" required></div>
+      <div class="two-col">
+        <div class="field"><label for="fTel">Contact number *</label><input id="fTel" type="tel" autocomplete="tel" required pattern="[0-9+ \-]{10,16}"></div>
+        <div class="field"><label for="fAltTel">Alternate no. (optional)</label><input id="fAltTel" type="tel" pattern="[0-9+ \-]{10,16}"></div>
+      </div>
+      <div class="field" id="addrWrap">
+        <div class="field-label-row">
+          <label id="addrL" for="fAddrIn">Delivery address *</label>
+          <button type="button" class="loc-btn" id="coLocBtn" data-fetch-loc="co">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg>
+            <span>Auto-Fetch Location</span>
+          </button>
+        </div>
+        <input id="fAddrIn" autocomplete="street-address" required>
+        <div class="loc-status" id="coLocStatus"></div>
+      </div>
+      <div class="field" id="coLandmarkWrap"><label for="fLandmark">Flat / Floor / Landmark (optional)</label><input id="fLandmark" placeholder="Nearby landmark, floor or gate"></div>
+      <div class="field"><label for="fNote">Delivery / Cooking note (optional)</label><input id="fNote" placeholder="e.g. Ring bell, extra chutney"></div>
       <div class="field">
         <label for="fPay">Payment</label>
         <select id="fPay">
@@ -1444,22 +1631,281 @@ function renderCart(){
   $("#sTot").textContent=inr(t.total);
   $("#otypes").innerHTML=[["delivery","Delivery"],["pickup","Pickup"],["dinein","Dine-In"]]
     .map(([k,l])=>`<button type="button" class="otype-btn ${k===orderType?'on':''}" data-otype="${k}">${l}</button>`).join("");
+  if(typeof renderCartDeliverySummary==="function") renderCartDeliverySummary();
   refreshCancelBoxes();
   renderInlineMenu();
   if($("#fullMenuModal").classList.contains("open")) renderFullMenu();
 }
 
-function addItem(id, qty=1, label){
+/* ========= SAVED DELIVERY DETAILS & AUTO-FETCH LOCATION ========= */
+// Two-tier Google Maps Platform Demo Key quota monitoring (gmp_mcp_codeassist_v1_aistudio)
+(()=>{
+  const triggerQuota=()=>window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
+  window.gm_authFailure=triggerQuota;
+  const origError=console.error;
+  console.error=(...args)=>{
+    origError.apply(console,args);
+    const txt=args.map(a=>String(a)).join(" ");
+    if(txt.includes("OverQuotaMapError")||txt.includes("QuotaExceededError")) triggerQuota();
+  };
+  const banner=$("#gmpQuotaBanner");
+  window.addEventListener("gmp-quota-exceeded",()=>{ if(banner) banner.classList.remove("hidden"); });
+  $("#gmpQuotaClose")?.addEventListener("click",()=>{ if(banner) banner.classList.add("hidden"); });
+})();
+
+const DELIVERY_KEY="gh_delivery_details_v1";
+const GEO_TTL_MS=30*24*60*60*1000; // 30-day cache limit for coordinates
+let ddDismissed=false;
+let ddOpenAfterSave=false;
+let pendingLocBusy=false;
+let gmpLoaderPromise=null;
+
+function getMapsApiKey(){
+  const raw=document.querySelector('meta[name="gmp-api-key"]')?.getAttribute("content")||"";
+  return raw && !raw.includes("VITE_GOOGLE_MAPS_API_KEY") ? raw.trim() : "";
+}
+function loadGoogleMapsGeocoder(){
+  const key=getMapsApiKey();
+  if(!key) return Promise.resolve(null);
+  if(window.google?.maps?.importLibrary){
+    return window.google.maps.importLibrary("geocoding").then(lib=>new lib.Geocoder());
+  }
+  if(!gmpLoaderPromise){
+    gmpLoaderPromise=new Promise((resolve,reject)=>{
+      const g={key,v:"weekly",language:"en",region:"IN"};
+      const p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;
+      b[c]=b[c]||{};const d=b[c].maps||(b[c].maps={}),r=new Set,e=new URLSearchParams;
+      let h;
+      const u=()=>h||(h=new Promise(async(f,n)=>{
+        const a=m.createElement("script");
+        e.set("libraries",[...r]+"");
+        for(const k in g) e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);
+        e.set("callback",c+".maps."+q);
+        a.src="https://maps."+c+"apis.com/maps/api/js?"+e;
+        d[q]=f;
+        a.onerror=()=>{ h=null; gmpLoaderPromise=null; n(Error(p+" could not load.")); };
+        a.nonce=m.querySelector("script[nonce]")?.nonce||"";
+        m.head.append(a);
+      }));
+      if(!d[l]) d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n));
+      d[l]("geocoding").then(lib=>resolve(new lib.Geocoder())).catch(reject);
+    });
+  }
+  return gmpLoaderPromise;
+}
+
+function loadDelivery(){
+  try{
+    const d=JSON.parse(localStorage.getItem(DELIVERY_KEY)||"{}")||{};
+    // Auto-expire cached coordinates after 30 calendar days
+    if(d.lat!==undefined && d.savedAt && (Date.now()-d.savedAt>GEO_TTL_MS)){
+      delete d.lat; delete d.lng; delete d.mapsUrl;
+    }
+    return {
+      name:String(d.name||"").trim(),
+      tel:String(d.tel||"").trim(),
+      altTel:String(d.altTel||"").trim(),
+      addr:String(d.addr||"").trim(),
+      landmark:String(d.landmark||"").trim(),
+      note:String(d.note||"").trim(),
+      lat:typeof d.lat==="number"?d.lat:null,
+      lng:typeof d.lng==="number"?d.lng:null,
+      mapsUrl:typeof d.mapsUrl==="string"&&/^https:\/\//i.test(d.mapsUrl)?d.mapsUrl:"",
+      savedAt:d.savedAt||0
+    };
+  }catch(_){ return {name:"",tel:"",altTel:"",addr:"",landmark:"",note:"",lat:null,lng:null,mapsUrl:"",savedAt:0}; }
+}
+function saveDelivery(patch){
+  const cur=loadDelivery();
+  const next={...cur,...patch,savedAt:Date.now()};
+  try{ localStorage.setItem(DELIVERY_KEY,JSON.stringify(next)); }catch(_){}
+  renderCartDeliverySummary();
+  return next;
+}
+function hasRequiredDelivery(){
+  const d=loadDelivery();
+  const telDigits=d.tel.replace(/\D/g,"");
+  if(!d.name || telDigits.length<10) return false;
+  if(orderType!=="pickup" && !d.addr) return false;
+  return true;
+}
+function setLocStatus(target,msg,cls="",mapsUrl=""){
+  const el=target==="co"?$("#coLocStatus"):$("#ddLocStatus");
+  if(!el) return;
+  el.className="loc-status"+(cls?" "+cls:"");
+  el.innerHTML=msg
+    ? `<span>${esc(msg)}</span>${mapsUrl?`<a href="${esc(mapsUrl)}" target="_blank" rel="noopener noreferrer">Open in Maps</a>`:""}`
+    : "";
+}
+function renderCartDeliverySummary(){
+  const slot=$("#cartDeliverySummary");
+  if(!slot) return;
+  const d=loadDelivery();
+  if(!d.name && !d.tel && !d.addr){
+    slot.innerHTML=`<div class="delivery-summary"><div class="ds-txt"><strong>Delivery &amp; contact details</strong><div class="ds-line">Add phone, address or auto-fetch location</div></div><button type="button" class="ds-edit" id="editDeliveryBtn">Add</button></div>`;
+  } else {
+    const place=orderType==="pickup"?"Pickup at café":(d.addr||(orderType==="dinein"?"Add table no.":"Add delivery address"));
+    const line1=[d.name||"Add name",d.tel||"Add contact no."].join(" · ");
+    slot.innerHTML=`<div class="delivery-summary"><div class="ds-txt"><strong>${esc(line1)}</strong><div class="ds-line">${esc(place)}${d.landmark?` (${esc(d.landmark)})`:""}</div></div><button type="button" class="ds-edit" id="editDeliveryBtn">Edit</button></div>`;
+  }
+  $("#editDeliveryBtn")?.addEventListener("click",()=>openDeliveryModal(true));
+}
+function syncDeliveryModeUI(){
+  const dine=orderType==="dinein", pick=orderType==="pickup";
+  $("#ddOtypes").innerHTML=[["delivery","Delivery"],["pickup","Pickup"],["dinein","Dine-In"]]
+    .map(([k,l])=>`<button type="button" class="otype-btn ${k===orderType?'on':''}" data-dd-otype="${k}">${l}</button>`).join("");
+  $("#ddAddrWrap").style.display=pick?"none":"";
+  $("#ddLandmarkWrap").style.display=pick||dine?"none":"";
+  $("#ddAddr").required=!pick;
+  $("#ddAddrL").textContent=dine?"Table number *":"Delivery address *";
+  $("#ddAddr").placeholder=dine?"e.g. Table 4":"House no., street, area, Varanasi";
+  $$("[data-fetch-loc='dd']").forEach(b=>b.style.display=dine?"none":"");
+}
+function syncCheckoutModeUI(){
+  const dine=orderType==="dinein", del=orderType==="delivery", pick=orderType==="pickup";
+  $("#addrWrap").style.display=pick?"none":"";
+  $("#coLandmarkWrap").style.display=pick||dine?"none":"";
+  $("#fAddrIn").required=!pick;
+  $("#addrL").textContent=dine?"Table number *":"Delivery address *";
+  $("#fAddrIn").placeholder=dine?"e.g. Table 4":"House no., street, area, Varanasi";
+  $("#coLocBtn").style.display=dine?"none":"";
+  $("#cashOpt").textContent=del?"Cash on Delivery":"Pay at Counter";
+  $("#cashOpt").value=$("#cashOpt").textContent;
+}
+function fillDeliveryInputs(){
+  const d=loadDelivery();
+  const signedName=(window.__ghAuthUser?.displayName||"").trim();
+  if($("#ddName")) $("#ddName").value=d.name||signedName;
+  if($("#ddTel")) $("#ddTel").value=d.tel;
+  if($("#ddAltTel")) $("#ddAltTel").value=d.altTel;
+  if($("#ddAddr")) $("#ddAddr").value=d.addr;
+  if($("#ddLandmark")) $("#ddLandmark").value=d.landmark;
+  if($("#ddNote")) $("#ddNote").value=d.note;
+  if(d.mapsUrl) setLocStatus("dd","Location pinned", "ok", d.mapsUrl);
+  else setLocStatus("dd","");
+}
+function fillCheckoutInputs(){
+  const d=loadDelivery();
+  const signedName=(window.__ghAuthUser?.displayName||"").trim();
+  if(!$("#fName").value) $("#fName").value=d.name||signedName;
+  if(!$("#fTel").value) $("#fTel").value=d.tel;
+  if(!$("#fAltTel").value) $("#fAltTel").value=d.altTel;
+  if(!$("#fAddrIn").value) $("#fAddrIn").value=d.addr;
+  if(!$("#fLandmark").value) $("#fLandmark").value=d.landmark;
+  if(!$("#fNote").value) $("#fNote").value=d.note;
+  if(d.mapsUrl) setLocStatus("co","Location pinned", "ok", d.mapsUrl);
+  else setLocStatus("co","");
+}
+function openDeliveryModal(reopenCart=false){
+  ddOpenAfterSave=reopenCart;
+  closeAllModals();
+  if(reopenCart) openCart(false);
+  fillDeliveryInputs();
+  syncDeliveryModeUI();
+  $("#deliveryModal").classList.add("open");
+}
+
+function autoFetchLocation(target){
+  if(pendingLocBusy) return;
+  if(!navigator.geolocation){
+    setLocStatus(target,"Location is not supported by this browser. Please type your address.","err");
+    return;
+  }
+  const btns=$$(`[data-fetch-loc="${target}"]`);
+  pendingLocBusy=true;
+  btns.forEach(b=>{ b.disabled=true; const s=b.querySelector("span"); if(s) s.textContent="Fetching..."; });
+  setLocStatus(target,"Detecting your current GPS location...");
+
+  navigator.geolocation.getCurrentPosition(
+    async pos=>{
+      const lat=Number(pos.coords.latitude.toFixed(6));
+      const lng=Number(pos.coords.longitude.toFixed(6));
+      const mapsUrl=`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+      const addrInput=target==="co"?$("#fAddrIn"):$("#ddAddr");
+      try{
+        const geocoder=await loadGoogleMapsGeocoder();
+        if(geocoder){
+          const {results}=await geocoder.geocode({location:{lat,lng}});
+          const formatted=results?.[0]?.formatted_address||"";
+          if(formatted){
+            if(addrInput) addrInput.value=formatted;
+            saveDelivery({addr:formatted,lat,lng,mapsUrl});
+            setLocStatus(target,"Location detected & address filled","ok",mapsUrl);
+            showToast("Location detected!");
+          } else {
+            saveDelivery({lat,lng,mapsUrl});
+            setLocStatus(target,`GPS pinned (${lat}, ${lng}). Please add flat/street name.`,"ok",mapsUrl);
+          }
+        } else {
+          saveDelivery({lat,lng,mapsUrl});
+          if(addrInput && !addrInput.value.trim()) addrInput.value=`GPS: ${lat}, ${lng}`;
+          setLocStatus(target,`GPS pinned (${lat}, ${lng}). Add street/landmark if needed.`,"ok",mapsUrl);
+          showToast("GPS location pinned!");
+        }
+      }catch(err){
+        const msg=String(err?.code||err?.message||err||"");
+        if(msg.includes("OVER_QUERY_LIMIT")||msg.includes("RESOURCE_EXHAUSTED")||msg.includes("429")){
+          window.dispatchEvent(new CustomEvent("gmp-quota-exceeded"));
+        }
+        saveDelivery({lat,lng,mapsUrl});
+        if(addrInput && !addrInput.value.trim()) addrInput.value=`GPS: ${lat}, ${lng}`;
+        setLocStatus(target,`GPS pinned (${lat}, ${lng}). Please confirm your street address.`,"ok",mapsUrl);
+      }finally{
+        pendingLocBusy=false;
+        btns.forEach(b=>{ b.disabled=false; const s=b.querySelector("span"); if(s) s.textContent="Auto-Fetch Location"; });
+      }
+    },
+    err=>{
+      pendingLocBusy=false;
+      btns.forEach(b=>{ b.disabled=false; const s=b.querySelector("span"); if(s) s.textContent="Auto-Fetch Location"; });
+      const msg=err?.code===1
+        ? "Location permission denied. Allow location access or enter address manually."
+        : err?.code===3
+          ? "Location request timed out. Please try again or type your address."
+          : "Could not detect location. Please type your address manually.";
+      setLocStatus(target,msg,"err");
+    },
+    {enableHighAccuracy:true,timeout:12000,maximumAge:60000}
+  );
+}
+
+$("#ddClose").onclick=$("#ddSkip").onclick=()=>{
+  ddDismissed=true;
+  $("#deliveryModal").classList.remove("open");
+  if(ddOpenAfterSave) openCart(true);
+};
+$("#ddForm").onsubmit=e=>{
+  e.preventDefault();
+  saveDelivery({
+    name:$("#ddName").value.trim(),
+    tel:$("#ddTel").value.trim(),
+    altTel:$("#ddAltTel").value.trim(),
+    addr:$("#ddAddr").value.trim(),
+    landmark:$("#ddLandmark").value.trim(),
+    note:$("#ddNote").value.trim()
+  });
+  ddDismissed=false;
+  $("#deliveryModal").classList.remove("open");
+  showToast("Delivery details saved");
+  if(ddOpenAfterSave) openCart(true);
+};
+
+function addItem(id, qty=1, label, skipPrompt=false){
   if(!LINES[id]) return;
+  const wasEmpty=Object.keys(cart).length===0;
   cart[id]=(cart[id]||0)+qty;
   renderCart();
   showToast(`Added ${qty>1?qty+" × ":""}${label||LINES[id].name}`);
+  if(!skipPrompt && (wasEmpty || !ddDismissed) && !hasRequiredDelivery()){
+    ddDismissed=true;
+    setTimeout(()=>openDeliveryModal(false),280);
+  }
 }
 
 function openCart(open){
   $("#drawer").classList.toggle("open",open);
   $("#ov").classList.toggle("open",open);
-  if(open){ refreshCancelBoxes(); startCancelTimer(); }
+  if(open){ renderCartDeliverySummary(); refreshCancelBoxes(); startCancelTimer(); }
 }
 
 /* ========= FULL MENU RENDERER (shared by Modal & Inline Below-Stage Section) ========= */
@@ -1518,6 +1964,8 @@ document.addEventListener("click",e=>{
   else if(d.dec){ cart[d.dec]--; if(cart[d.dec]<=0) delete cart[d.dec]; renderCart(); }
   else if(d.del){ delete cart[d.del]; renderCart(); }
   else if(d.otype){ orderType=d.otype; renderCart(); }
+  else if(d.ddOtype){ orderType=d.ddOtype; syncDeliveryModeUI(); renderCart(); }
+  else if(d.fetchLoc){ autoFetchLocation(d.fetchLoc); }
   else if(d.fmcat){ fmCat=d.fmcat; fmQuery=""; $("#fmSearch").value=""; renderInlineMenu(); if($("#fullMenuModal").classList.contains("open")) renderFullMenu(); }
   else if(d.openModal){ openModal(d.openModal); }
   else if(d.closeModal){ $("#"+d.closeModal)?.classList.remove("open"); }
@@ -1546,9 +1994,9 @@ if($("#backToShowcaseBtn")) $("#backToShowcaseBtn").onclick=()=>returnToShowcase
 /* Featured Dish Controls */
 $("#momoDec").onclick=()=>{ momoQty=Math.max(1,momoQty-1); $("#momoQty").textContent=momoQty; };
 $("#momoInc").onclick=()=>{ momoQty=Math.min(9,momoQty+1); $("#momoQty").textContent=momoQty; };
-$("#addMomos").onclick=()=>{ addItem("1",momoQty,"Paneer Momos"); openCart(true); };
-$("#addChowmein").onclick=()=>{ addItem("feat-chowmein",1,"Paneer Chowmein"); openCart(true); };
-$("#addChai").onclick=()=>{ addItem("chai-"+chaiVar.toLowerCase(),1,`Kulhad Chai (${chaiVar})`); openCart(true); };
+$("#addMomos").onclick=()=>{ addItem("1",momoQty,"Paneer Momos",true); hasRequiredDelivery()?openCart(true):openDeliveryModal(true); };
+$("#addChowmein").onclick=()=>{ addItem("feat-chowmein",1,"Paneer Chowmein",true); hasRequiredDelivery()?openCart(true):openDeliveryModal(true); };
+$("#addChai").onclick=()=>{ addItem("chai-"+chaiVar.toLowerCase(),1,`Kulhad Chai (${chaiVar})`,true); hasRequiredDelivery()?openCart(true):openDeliveryModal(true); };
 
 /* ========= CHECKOUT FLOW ========= */
 const syncQr=()=>{
@@ -1562,12 +2010,8 @@ const orderThumbs=()=>Object.entries(cart).filter(([id])=>LINES[id]).map(([id,q]
 }).join("");
 
 $("#checkoutBtn").onclick=()=>{
-  const dine=orderType==="dinein", del=orderType==="delivery";
-  $("#addrWrap").style.display=orderType==="pickup"?"none":"";
-  $("#fAddrIn").required=orderType!=="pickup";
-  $("#addrL").textContent=dine?"Table number":"Delivery address";
-  $("#cashOpt").textContent=del?"Cash on Delivery":"Pay at Counter";
-  $("#cashOpt").value=$("#cashOpt").textContent;
+  syncCheckoutModeUI();
+  fillCheckoutInputs();
   $("#coItems").innerHTML=orderThumbs();
   syncQr();
   openCart(false);
@@ -1577,16 +2021,26 @@ $("#coCancel").onclick=()=>{$("#co").classList.remove("open");openCart(true);};
 
 $("#coForm").onsubmit=e=>{
   e.preventDefault();
+  const saved=saveDelivery({
+    name:$("#fName").value.trim(),
+    tel:$("#fTel").value.trim(),
+    altTel:$("#fAltTel").value.trim(),
+    addr:$("#fAddrIn").value.trim(),
+    landmark:$("#fLandmark").value.trim(),
+    note:$("#fNote").value.trim()
+  });
   const t=totals(), oid="GH"+Date.now().toString().slice(-6);
   const label={delivery:"Delivery",pickup:"Pickup",dinein:"Dine-In"}[orderType];
   const isUpi=$("#fPay").value==="UPI";
   const utr=isUpi?($("#fUtr").value||"").trim():"";
   const payLabel=isUpi?`PhonePe UPI${utr?` (UTR: ${utr})`:""}`:$("#fPay").value;
   const lines=Object.entries(cart).filter(([id])=>LINES[id]).map(([id,q])=>`${q} x ${LINES[id].name} - ${inr(LINES[id].price*q)}`);
-  const where=orderType==="dinein"?`Table: ${$("#fAddrIn").value}`:orderType==="delivery"?`Address: ${$("#fAddrIn").value}`:"Pickup at café";
+  const where=orderType==="dinein"?`Table: ${saved.addr}`:orderType==="delivery"?`Address: ${saved.addr}${saved.landmark?`\nLandmark: ${saved.landmark}`:""}${saved.mapsUrl?`\nLocation Pin: ${saved.mapsUrl}`:""}`:"Pickup at café";
+  const altLine=saved.altTel?`\nAlt Phone: ${saved.altTel}`:"";
+  const noteLine=saved.note?`\nNote: ${saved.note}`:"";
   const gstLine=t.gst>0?`\nGST (${CONFIG.gstPercent}%): ${inr(t.gst)}`:"";
   const feeLine=t.fee>0?`\nPacking & delivery: ${inr(t.fee)}`:"";
-  const msg=`*New Order ${oid}* - ${CONFIG.restaurant}\n\n${lines.join("\n")}\n\nSubtotal: ${inr(t.sub)}${gstLine}${feeLine}\n*Final Payment Price: ${inr(t.total)}*\n\nType: ${label}\n${where}\nName: ${$("#fName").value}\nPhone: ${$("#fTel").value}\nPayment: ${payLabel}`;
+  const msg=`*New Order ${oid}* - ${CONFIG.restaurant}\n\n${lines.join("\n")}\n\nSubtotal: ${inr(t.sub)}${gstLine}${feeLine}\n*Final Payment Price: ${inr(t.total)}*\n\nType: ${label}\n${where}\nName: ${saved.name}\nPhone: ${saved.tel}${altLine}${noteLine}\nPayment: ${payLabel}`;
 
   // Save for 10-minute cancellation option
   const orderObj={oid,ts:Date.now(),cancelUntil:Date.now()+600000,total:t.total,payLabel,type:label,cancelled:false};
@@ -1615,7 +2069,7 @@ $("#coForm").onsubmit=e=>{
   startCancelTimer();
 };
 $("#newOrder").onclick=()=>{
-  cart={}; $("#coForm").reset();
+  cart={}; $("#coForm").reset(); ddDismissed=false;
   $("#done").classList.remove("open");
   renderCart();
 };
@@ -1919,6 +2373,283 @@ moveLine();
 build(0);
 syncCue();
 if(loadLastOrder()) startCancelTimer();
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  getDocFromServer,
+  setDoc,
+  updateDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const OperationType = {
+  CREATE: "create",
+  UPDATE: "update",
+  DELETE: "delete",
+  LIST: "list",
+  GET: "get",
+  WRITE: "write"
+};
+
+const authBtn = document.getElementById("authBtn");
+const authMenu = document.getElementById("authMenu");
+const authWrap = document.getElementById("authWrap");
+const authMenuPic = document.getElementById("authMenuPic");
+const authMenuName = document.getElementById("authMenuName");
+const authMenuEmail = document.getElementById("authMenuEmail");
+const authSignOut = document.getElementById("authSignOut");
+const googleBtnSvg = authBtn ? authBtn.innerHTML : "";
+
+function notify(msg) {
+  if (typeof window.toast === "function") { window.toast(msg); return; }
+  const t = document.getElementById("toast");
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window.__authToastTimer);
+  window.__authToastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+function closeAuthMenu() {
+  if (!authMenu || !authBtn) return;
+  authMenu.classList.remove("open");
+  authBtn.setAttribute("aria-expanded", "false");
+}
+
+function renderSignedOut() {
+  if (!authBtn) return;
+  closeAuthMenu();
+  authBtn.classList.remove("signed-in");
+  authBtn.setAttribute("aria-label", "Sign in with Google");
+  authBtn.setAttribute("title", "Sign in with Gmail / Google");
+  authBtn.innerHTML = googleBtnSvg;
+}
+
+function renderSignedIn(user) {
+  if (!authBtn) return;
+  const label = (user.displayName || user.email || "G").trim();
+  const initial = label.charAt(0).toUpperCase() || "G";
+  authBtn.classList.add("signed-in");
+  authBtn.setAttribute("aria-label", "Account menu");
+  authBtn.setAttribute("title", user.email || label);
+  authBtn.innerHTML = "";
+  if (user.photoURL) {
+    const img = document.createElement("img");
+    img.className = "auth-avatar";
+    img.src = user.photoURL;
+    img.alt = label;
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => {
+      authBtn.textContent = "";
+      const sp = document.createElement("span");
+      sp.className = "auth-initial";
+      sp.textContent = initial;
+      authBtn.appendChild(sp);
+    };
+    authBtn.appendChild(img);
+  } else {
+    const sp = document.createElement("span");
+    sp.className = "auth-initial";
+    sp.textContent = initial;
+    authBtn.appendChild(sp);
+  }
+
+  if (authMenuName) authMenuName.textContent = user.displayName || "Guest";
+  if (authMenuEmail) authMenuEmail.textContent = user.email || "";
+  if (authMenuPic) {
+    authMenuPic.innerHTML = "";
+    if (user.photoURL) {
+      const pic = document.createElement("img");
+      pic.src = user.photoURL;
+      pic.alt = label;
+      pic.referrerPolicy = "no-referrer";
+      pic.style.cssText = "width:100%;height:100%;object-fit:cover;border-radius:9999px;display:block";
+      pic.onerror = () => { authMenuPic.textContent = initial; };
+      authMenuPic.appendChild(pic);
+    } else {
+      authMenuPic.textContent = initial;
+    }
+  }
+}
+
+try {
+  const res = await fetch("./firebase-applet-config.json", { cache: "no-store" });
+  if (!res.ok) throw new Error("Unable to load firebase-applet-config.json");
+  const firebaseConfig = await res.json();
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  const auth = getAuth(app);
+  const googleProvider = new GoogleAuthProvider();
+  googleProvider.setCustomParameters({ prompt: "select_account" });
+
+  function handleFirestoreError(error, operationType, path) {
+    const errInfo = {
+      error: error instanceof Error ? error.message : String(error),
+      authInfo: {
+        userId: auth.currentUser?.uid,
+        email: auth.currentUser?.email,
+        emailVerified: auth.currentUser?.emailVerified,
+        isAnonymous: auth.currentUser?.isAnonymous,
+        tenantId: auth.currentUser?.tenantId,
+        providerInfo: auth.currentUser?.providerData?.map(p => ({
+          providerId: p.providerId,
+          email: p.email
+        })) || []
+      },
+      operationType,
+      path
+    };
+    console.error("Firestore Error: ", JSON.stringify(errInfo));
+    throw new Error(JSON.stringify(errInfo));
+  }
+
+  async function testConnection() {
+    try {
+      await getDocFromServer(doc(db, "test", "connection"));
+    } catch (error) {
+      if (error instanceof Error && error.message.includes("the client is offline")) {
+        console.error("Please check your Firebase configuration.");
+      }
+    }
+  }
+  testConnection();
+
+  const SYNC_KEY = "gh_profile_sync_v1";
+
+  function safeHttpsUrl(raw) {
+    if (!raw || typeof raw !== "string") return "";
+    const trimmed = raw.trim().slice(0, 1024);
+    return /^https:\/\//i.test(trimmed) ? trimmed : "";
+  }
+
+  async function syncUserProfile(user) {
+    if (!user || !user.emailVerified || !user.email) return;
+    const displayName = (user.displayName || "").trim().slice(0, 120);
+    const email = user.email.trim().slice(0, 254);
+    const photoURL = safeHttpsUrl(user.photoURL);
+    const fingerprint = `${user.uid}|${email}|${displayName}|${photoURL}`;
+    try {
+      if (sessionStorage.getItem(SYNC_KEY) === fingerprint) return;
+    } catch (_) {}
+
+    const path = `users/${user.uid}`;
+    const ref = doc(db, "users", user.uid);
+    try {
+      const snap = await getDoc(ref);
+      if (snap.exists()) {
+        const cur = snap.data() || {};
+        const patch = {};
+        if (cur.email !== email) patch.email = email;
+        if (displayName && cur.displayName !== displayName) patch.displayName = displayName;
+        if (photoURL && cur.photoURL !== photoURL) patch.photoURL = photoURL;
+        if (Object.keys(patch).length > 0) {
+          patch.updatedAt = serverTimestamp();
+          await updateDoc(ref, patch);
+        }
+      } else {
+        const payload = {
+          uid: user.uid,
+          email,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+        if (displayName) payload.displayName = displayName;
+        if (photoURL) payload.photoURL = photoURL;
+        await setDoc(ref, payload);
+      }
+      try { sessionStorage.setItem(SYNC_KEY, fingerprint); } catch (_) {}
+    } catch (error) {
+      handleFirestoreError(error, OperationType.WRITE, path);
+    }
+  }
+
+  let currentUser = null;
+  let authReady = false;
+  let signInPending = false;
+  onAuthStateChanged(auth, user => {
+    authReady = true;
+    currentUser = user;
+    window.__ghAuthUser = user || null;
+    if (user) {
+      renderSignedIn(user);
+      syncUserProfile(user).catch(() => {});
+    } else {
+      try { sessionStorage.removeItem(SYNC_KEY); } catch (_) {}
+      renderSignedOut();
+    }
+  });
+
+  if (authBtn) {
+    authBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      if (!authReady) return;
+      if (currentUser) {
+        const open = authMenu.classList.toggle("open");
+        authBtn.setAttribute("aria-expanded", String(open));
+        return;
+      }
+      if (signInPending) return;
+      signInPending = true;
+      // Call signInWithPopup synchronously inside the user click gesture to prevent popup blocking
+      signInWithPopup(auth, googleProvider)
+        .then(cred => {
+          notify(`Signed in as ${cred.user.displayName || cred.user.email}`);
+        })
+        .catch(err => {
+          const code = err && err.code ? err.code : "";
+          if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return;
+          if (code === "auth/unauthorized-domain") {
+            notify("Sign-in domain not authorized yet in Firebase Auth settings.");
+          } else if (code === "auth/popup-blocked") {
+            notify("Popup was blocked. Please allow popups for this site and try again.");
+          } else {
+            notify("Google sign-in failed. Please try again.");
+          }
+          console.error("Google sign-in error:", err);
+        })
+        .finally(() => {
+          signInPending = false;
+        });
+    });
+  }
+
+  if (authSignOut) {
+    authSignOut.addEventListener("click", async () => {
+      try {
+        await signOut(auth);
+        notify("Signed out");
+      } catch (err) {
+        notify("Could not sign out. Please try again.");
+        console.error("Sign-out error:", err);
+      }
+    });
+  }
+
+  document.addEventListener("click", e => {
+    if (authWrap && !authWrap.contains(e.target)) closeAuthMenu();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") closeAuthMenu();
+  });
+} catch (err) {
+  console.error("Firebase initialization skipped:", err);
+  if (authBtn) {
+    authBtn.addEventListener("click", () => {
+      notify("Google sign-in is unavailable right now.");
+    });
+  }
+}
 </script>
 </body>
 </html>
