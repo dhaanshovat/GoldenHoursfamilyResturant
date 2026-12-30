@@ -898,9 +898,9 @@ html.light .co-gate-note.failed{color:#a12018}
 .reveal.is-visible{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateX(0deg) scale(1);will-change:auto}
 .fm-card{
   position:relative;z-index:1;
-  border:1px solid var(--soft-bd);border-radius:18px;overflow:hidden;
-  background:radial-gradient(ellipse 90% 42% at 50% 0%,rgba(250,230,158,.09) 0%,transparent 70%),linear-gradient(168deg,rgba(250,230,158,.075) 0%,var(--card-bg) 34%,var(--card-bg) 100%);
-  box-shadow:inset 0 1px 0 rgba(255,248,214,.34),inset 0 -1px 0 rgba(216,178,76,.16),0 14px 32px rgba(0,0,0,.32),0 6px 18px rgba(216,178,76,.10);
+  border:1px solid rgba(216,178,76,.32);border-radius:19px;overflow:hidden;
+  background:radial-gradient(ellipse 92% 44% at 50% 0%,rgba(255,238,170,.12) 0%,transparent 70%),linear-gradient(168deg,rgba(250,230,158,.09) 0%,var(--card-bg) 34%,var(--card-bg) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,248,214,.42),inset 0 -1px 0 rgba(216,178,76,.22),0 16px 36px rgba(0,0,0,.36),0 8px 22px rgba(216,178,76,.13);
   display:flex;flex-direction:column;transform-origin:center center;
   isolation:isolate;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   contain:layout style;
@@ -910,12 +910,12 @@ html.light .co-gate-note.failed{color:#a12018}
 }
 .fm-card.scroll-3d-item{
   opacity:0;
-  transform:translate3d(0,28px,0) scale(.96);
-  transition:opacity .52s var(--ease),transform .52s var(--ease),box-shadow .38s var(--ease),border-color .38s var(--ease);
+  transform:translate3d(0,32px,0) scale(.95);
+  transition:opacity .56s var(--ease),transform .56s var(--ease),box-shadow .38s var(--ease),border-color .38s var(--ease);
 }
 @media(hover:hover){
   .fm-card.scroll-3d-item{
-    transform:perspective(1000px) translate3d(0,34px,-38px) rotateX(12deg) scale(.93);
+    transform:perspective(1100px) translate3d(0,40px,-52px) rotateX(16deg) scale(.91);
   }
   .fm-card.is-in-viewport{will-change:transform}
 }
@@ -4710,11 +4710,16 @@ import {
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {
   getFirestore,
+  collection,
   doc,
   getDoc,
   getDocFromServer,
+  limit,
+  onSnapshot,
+  query,
   setDoc,
   updateDoc,
+  where,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -4809,15 +4814,29 @@ function renderSignedIn(user) {
 }
 
 try {
-  const res = await fetch("./firebase-applet-config.json", { cache: "no-store" });
-  if (!res.ok) throw new Error("Unable to load firebase-applet-config.json");
-  const firebaseConfig = await res.json();
+  // User-configured Firebase Web App credentials (resounding-chimera-j4flp)
+  const USER_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyBI0FRcSwZmJIp8_-zGTRRd-JgsKxmZSLg",
+    authDomain: "resounding-chimera-j4flp.firebaseapp.com",
+    projectId: "resounding-chimera-j4flp",
+    storageBucket: "resounding-chimera-j4flp.firebasestorage.app",
+    messagingSenderId: "487878084466",
+    appId: "1:487878084466:web:0d9637ac37cd664fcfbfeb"
+  };
+  let appletMeta = {};
+  try {
+    const res = await fetch("./firebase-applet-config.json", { cache: "no-store" });
+    if (res.ok) appletMeta = await res.json();
+  } catch (_) {}
+  const FIRESTORE_DATABASE_ID =
+    appletMeta.firestoreDatabaseId || "ai-studio-goldenhoursfamil-b1fd8814-8789-4264-bf39-8fb7e77d6907";
+  const firebaseConfig = { ...USER_FIREBASE_CONFIG };
   const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  const db = getFirestore(app, FIRESTORE_DATABASE_ID);
   const ADMIN_DB_ID = "ai-studio-66431bac-ed98-43fd-ba3a-5a3237ed73d9";
   const ADMIN_ORDERS_COLLECTION = "websiteOrders";
   const PRIMARY_ORDERS_COLLECTION = "orders";
-  const adminDb = (ADMIN_DB_ID && ADMIN_DB_ID !== firebaseConfig.firestoreDatabaseId)
+  const adminDb = (ADMIN_DB_ID && ADMIN_DB_ID !== FIRESTORE_DATABASE_ID)
     ? getFirestore(app, ADMIN_DB_ID)
     : db;
   const auth = getAuth(app);
@@ -5084,6 +5103,80 @@ try {
   let currentUser = null;
   let authReady = false;
   let signInPending = false;
+  let unsubProfile = null;
+  let unsubOrders = null;
+  let orderStatusCache = new Map();
+
+  function stopRealtimeSync() {
+    if (unsubProfile) { try { unsubProfile(); } catch (_) {} unsubProfile = null; }
+    if (unsubOrders) { try { unsubOrders(); } catch (_) {} unsubOrders = null; }
+    orderStatusCache.clear();
+    window.__ghLiveOrders = [];
+  }
+
+  function startRealtimeSync(user) {
+    stopRealtimeSync();
+    if (!user || !user.emailVerified) return;
+
+    // 1. Live profile sync (/users/{uid})
+    const profilePath = `users/${user.uid}`;
+    unsubProfile = onSnapshot(
+      doc(db, "users", user.uid),
+      snap => {
+        if (!snap.exists()) return;
+        const data = snap.data() || {};
+        if (data.displayName && authMenuName) {
+          authMenuName.textContent = data.displayName;
+          if (typeof window.__ghAutoFillUserName === "function") {
+            window.__ghAutoFillUserName(data.displayName);
+          }
+        }
+        if (data.email && authMenuEmail) {
+          authMenuEmail.textContent = data.email;
+        }
+      },
+      error => {
+        try { handleFirestoreError(error, OperationType.GET, profilePath); } catch (_) {}
+      }
+    );
+
+    // 2. Live customer orders sync (/orders filtered by owner UID, bounded to 10 docs)
+    const ordersPath = PRIMARY_ORDERS_COLLECTION;
+    const liveOrdersQuery = query(
+      collection(db, PRIMARY_ORDERS_COLLECTION),
+      where("userId", "==", user.uid),
+      limit(10)
+    );
+    let initialLoad = true;
+    unsubOrders = onSnapshot(
+      liveOrdersQuery,
+      snap => {
+        const docs = [];
+        snap.forEach(d => {
+          const item = { id: d.id, ...(d.data() || {}) };
+          docs.push(item);
+          const prevStatus = orderStatusCache.get(d.id);
+          if (!initialLoad && prevStatus && item.status && prevStatus !== item.status) {
+            const label = String(item.status).charAt(0).toUpperCase() + String(item.status).slice(1);
+            notify(`Order ${item.orderId || d.id} update: ${label}`);
+          }
+          if (item.status) orderStatusCache.set(d.id, item.status);
+        });
+        docs.sort((a, b) => {
+          const ta = a.createdAt?.toMillis?.() || 0;
+          const tb = b.createdAt?.toMillis?.() || 0;
+          return tb - ta;
+        });
+        window.__ghLiveOrders = docs;
+        window.dispatchEvent(new CustomEvent("gh-orders-sync", { detail: { orders: docs } }));
+        initialLoad = false;
+      },
+      error => {
+        try { handleFirestoreError(error, OperationType.LIST, ordersPath); } catch (_) {}
+      }
+    );
+  }
+
   onAuthStateChanged(auth, user => {
     authReady = true;
     currentUser = user;
@@ -5093,7 +5186,9 @@ try {
       if (typeof window.__ghAutoFillUserName === "function") window.__ghAutoFillUserName(user.displayName);
       if (typeof window.__ghAutoFillUserPhone === "function" && user.phoneNumber) window.__ghAutoFillUserPhone(user.phoneNumber);
       syncUserProfile(user).catch(() => {});
+      startRealtimeSync(user);
     } else {
+      stopRealtimeSync();
       try { sessionStorage.removeItem(SYNC_KEY); } catch (_) {}
       renderSignedOut();
     }
