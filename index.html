@@ -4041,6 +4041,36 @@ function submitCheckoutOrder(){
   // Save for recent order box (Cancel disabled for UPI orders; 10-min cancel for Cash on Delivery)
   const orderObj={oid,ts:Date.now(),cancelUntil:Date.now()+600000,total:t.total,payLabel,type:label,isUpi,cancelled:false};
   saveLastOrder(orderObj);
+  if(typeof window.__ghSyncOrderToAdmin==="function"){
+    const itemList=Object.entries(cart).filter(([id])=>LINES[id]).slice(0,30).map(([id,q])=>({
+      name:String(LINES[id].name||"").slice(0,120),
+      qty:Math.min(99,Math.max(1,Math.round(Number(q)||1))),
+      price:Number(LINES[id].price)||0,
+      cat:String(LINES[id].cat||""),
+      modifiers:String(LINES[id].desc||"").slice(0,200)
+    }));
+    window.__ghSyncOrderToAdmin({
+      orderId:oid,
+      customerName:String(saved.name||"").slice(0,120),
+      phone:String(saved.tel||"").slice(0,32),
+      altPhone:String(saved.altTel||"").slice(0,20),
+      email:String(window.__ghAuthUser?.email||"").slice(0,120),
+      address:String(saved.addr||"").slice(0,300),
+      landmark:String(saved.landmark||"").slice(0,200),
+      note:String(saved.note||"").slice(0,300),
+      orderType:String(orderType||"delivery"),
+      items:itemList,
+      itemsSummary:lines.join("\n").slice(0,1500),
+      subtotal:Number(t.sub)||0,
+      gst:Number(t.gst)||0,
+      fee:Number(t.fee)||0,
+      total:Number(t.total)||0,
+      paymentMethod:String($("#fPay").value||"").slice(0,40),
+      paymentApp:String(isUpi?(isAmzOrder?"Amazon Pay":upiState.appName):"Cash on Delivery").slice(0,40),
+      paymentLabel:String(payLabel||"").slice(0,180),
+      utr:String(utr||"").slice(0,24)
+    });
+  }
 
   $("#doneTitle").textContent=isUpi?"Payment Done • Order Placed!":"Order Placed!";
   $("#doneBanner").style.background="rgba(15,138,60,.16)";
@@ -4784,6 +4814,12 @@ try {
   const firebaseConfig = await res.json();
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  const ADMIN_DB_ID = "ai-studio-66431bac-ed98-43fd-ba3a-5a3237ed73d9";
+  const ADMIN_ORDERS_COLLECTION = "websiteOrders";
+  const PRIMARY_ORDERS_COLLECTION = "orders";
+  const adminDb = (ADMIN_DB_ID && ADMIN_DB_ID !== firebaseConfig.firestoreDatabaseId)
+    ? getFirestore(app, ADMIN_DB_ID)
+    : db;
   const auth = getAuth(app);
   const googleProvider = new GoogleAuthProvider();
   googleProvider.setCustomParameters({ prompt: "select_account" });
@@ -4868,6 +4904,182 @@ try {
       handleFirestoreError(error, OperationType.WRITE, path);
     }
   }
+
+  const ALLOWED_ADMIN_CHANNELS = new Set(["website", "pickup", "delivery"]);
+  const ALLOWED_ADMIN_STATIONS = new Set(["grill", "curry", "tandoor", "bakery", "cold", "bar"]);
+
+  function mapCategoryToStation(cat, explicitStation) {
+    if (ALLOWED_ADMIN_STATIONS.has(explicitStation)) return explicitStation;
+    const c = String(cat || "").toLowerCase();
+    if (c.includes("cold")) return "cold";
+    if (c.includes("hot") || c.includes("chai") || c.includes("coffee")) return "bar";
+    if (c.includes("burger") || c.includes("sandwich") || c.includes("morning") || c.includes("snack")) return "grill";
+    if (c.includes("bread") || c.includes("paratha")) return "tandoor";
+    return "curry";
+  }
+
+  function makeAdminOrderRef(rawId) {
+    const cleaned = String(rawId || "").replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 56);
+    const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    if (cleaned) return (cleaned + "-" + rand).slice(0, 64);
+    return ("WEB-" + Date.now().toString(36).toUpperCase() + "-" + rand).slice(0, 64);
+  }
+
+  function clampStr(value, maxLen) {
+    return String(value || "").trim().slice(0, maxLen);
+  }
+
+  function buildAdminWebsiteOrderPayload(raw) {
+    const customerName = clampStr(raw?.customerName || raw?.name, 80);
+    if (!customerName) return null;
+    const rawItems = Array.isArray(raw?.items) ? raw.items : [];
+    const items = rawItems.slice(0, 30).map(item => {
+      const unitPriceCents = Number.isFinite(Number(item?.unitPriceCents))
+        ? Math.max(0, Math.min(500000, Math.round(Number(item.unitPriceCents))))
+        : Math.max(0, Math.min(500000, Math.round((Number(item?.price) || 0) * 100)));
+      return {
+        name: clampStr(item?.name || item?.title || "Menu Item", 80) || "Menu Item",
+        quantity: Math.max(1, Math.min(100, Math.round(Number(item?.quantity ?? item?.qty ?? 1)))),
+        unitPriceCents,
+        station: mapCategoryToStation(item?.cat, item?.station),
+        modifiers: clampStr(item?.modifiers || "", 200)
+      };
+    });
+    if (!items.length) return null;
+
+    const orderRef = makeAdminOrderRef(raw?.orderId || raw?.id || raw?.orderRef);
+    const rawChannel = String(raw?.channel || raw?.orderType || "website").toLowerCase();
+    const channel = ALLOWED_ADMIN_CHANNELS.has(rawChannel) ? rawChannel : "website";
+    const itemCount = Math.min(100, items.reduce((sum, i) => sum + i.quantity, 0));
+    const subtotalCents = Math.min(10000000, items.reduce((sum, i) => sum + i.quantity * i.unitPriceCents, 0));
+    const itemsSummary = clampStr(items.map(i => `${i.quantity}x ${i.name}`).join(", "), 300) || "Website Order";
+
+    const addrParts = [clampStr(raw?.deliveryAddress || raw?.address, 200), clampStr(raw?.landmark, 80)].filter(Boolean);
+    const deliveryAddress = clampStr(addrParts.join(", "), 240);
+
+    const noteParts = [];
+    const payLabel = clampStr(raw?.paymentLabel || raw?.paymentMethod, 120);
+    if (payLabel) noteParts.push(`Pay: ${payLabel}`);
+    const totalNum = Number(raw?.total);
+    if (Number.isFinite(totalNum) && totalNum > 0) {
+      const gstNum = Number(raw?.gst) || 0;
+      const feeNum = Number(raw?.fee) || 0;
+      noteParts.push(`Bill: ₹${Math.round(totalNum)}${gstNum > 0 ? ` (GST ₹${Math.round(gstNum)})` : ""}${feeNum > 0 ? ` (Fee ₹${Math.round(feeNum)})` : ""}`);
+    }
+    const altPhone = clampStr(raw?.altPhone, 20);
+    if (altPhone) noteParts.push(`Alt: ${altPhone}`);
+    const userNote = clampStr(raw?.note || raw?.notes, 180);
+    if (userNote) noteParts.push(userNote);
+
+    const email = clampStr(raw?.email || auth.currentUser?.email || "", 120);
+
+    return {
+      orderRef,
+      payload: {
+        orderRef,
+        source: "website",
+        channel,
+        status: "pending",
+        paymentStatus: "unpaid",
+        customerName,
+        phone: clampStr(raw?.phone, 32),
+        email,
+        deliveryAddress,
+        notes: clampStr(noteParts.join(" | "), 300),
+        itemsSummary,
+        itemCount,
+        subtotalCents,
+        items,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      },
+      itemCount,
+      subtotalCents
+    };
+  }
+
+  async function syncOrderToFirestore(raw) {
+    // 1. Always push to Golden Hour Admin App database (/websiteOrders/{orderRef}) — works for BOTH guests and signed-in users
+    const built = buildAdminWebsiteOrderPayload(raw);
+    if (built) {
+      try {
+        await setDoc(doc(adminDb, ADMIN_ORDERS_COLLECTION, built.orderRef), built.payload);
+        notify("Order sent to Golden Hour Admin App!");
+      } catch (error) {
+        console.error("[GoldenHour] Admin DB sync failed:", error);
+        const code = error && error.code ? ` (${error.code})` : "";
+        notify(`Could not sync order to Admin App${code}. Please check WhatsApp.`);
+      }
+    }
+
+    // 2. Also archive to this site's own Firestore (/orders/{orderId}) when signed in with a verified Google account
+    const user = auth.currentUser;
+    if (!user || !user.emailVerified) return;
+
+    const orderId = String(raw?.orderId || "").toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
+    const phone = String(raw?.phone || "").trim().slice(0, 20);
+    const items = Array.isArray(raw?.items)
+      ? raw.items.slice(0, 30).map(it => ({
+          name: String(it?.name || "Item").trim().slice(0, 120) || "Item",
+          qty: Math.min(99, Math.max(1, Math.round(Number(it?.qty) || 1))),
+          price: Math.min(100000, Math.max(0, Number(it?.price) || 0))
+        }))
+      : [];
+    if (!orderId || phone.length < 10 || items.length < 1) return;
+
+    const total = Math.min(1000000, Math.max(0.01, Number(raw?.total) || 0));
+    const orderType = ["delivery", "pickup", "dinein"].includes(raw?.orderType) ? raw.orderType : "delivery";
+    const archivePayload = {
+      orderId,
+      userId: user.uid,
+      customerName: String(raw?.customerName || "Guest").trim().slice(0, 120) || "Guest",
+      phone,
+      orderType,
+      items,
+      itemsSummary: String(raw?.itemsSummary || "").trim().slice(0, 1500) || "Order",
+      subtotal: Math.min(1000000, Math.max(0, Number(raw?.subtotal) || 0)),
+      gst: Math.min(1000000, Math.max(0, Number(raw?.gst) || 0)),
+      fee: Math.min(100000, Math.max(0, Number(raw?.fee) || 0)),
+      total,
+      paymentMethod: String(raw?.paymentMethod || "Cash on Delivery").trim().slice(0, 40),
+      paymentLabel: String(raw?.paymentLabel || "Cash on Delivery").trim().slice(0, 180),
+      status: "pending",
+      source: "golden-hours-website",
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    const altPhone = String(raw?.altPhone || "").trim().slice(0, 20);
+    const address = String(raw?.address || "").trim().slice(0, 300);
+    const landmark = String(raw?.landmark || "").trim().slice(0, 200);
+    const note = String(raw?.note || "").trim().slice(0, 300);
+    const paymentApp = String(raw?.paymentApp || "").trim().slice(0, 40);
+    const utr = String(raw?.utr || "").trim().slice(0, 24);
+    if (altPhone) archivePayload.altPhone = altPhone;
+    if (address) archivePayload.address = address;
+    if (landmark) archivePayload.landmark = landmark;
+    if (note) archivePayload.note = note;
+    if (paymentApp) archivePayload.paymentApp = paymentApp;
+    if (utr) archivePayload.utr = utr;
+
+    const path = `${PRIMARY_ORDERS_COLLECTION}/${orderId}`;
+    try {
+      await setDoc(doc(db, PRIMARY_ORDERS_COLLECTION, orderId), archivePayload);
+    } catch (error) {
+      try { handleFirestoreError(error, OperationType.CREATE, path); } catch (_) {}
+    }
+  }
+  window.__ghSyncOrderToAdmin = raw => {
+    syncOrderToFirestore(raw).catch(() => {});
+  };
+  window.saveGoldenHourOrder = async raw => {
+    const built = buildAdminWebsiteOrderPayload(raw);
+    if (!built) throw new Error("Order details are incomplete.");
+    await setDoc(doc(adminDb, ADMIN_ORDERS_COLLECTION, built.orderRef), built.payload);
+    return { ok: true, orderRef: built.orderRef, itemCount: built.itemCount, subtotalCents: built.subtotalCents };
+  };
+  window.GoldenHourCheckout = {
+    submitOrder: window.saveGoldenHourOrder
+  };
 
   let currentUser = null;
   let authReady = false;

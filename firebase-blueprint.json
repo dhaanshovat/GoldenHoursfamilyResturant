@@ -41,12 +41,185 @@
         }
       },
       "required": ["uid", "email", "createdAt", "updatedAt"]
+    },
+    "AdminMember": {
+      "title": "Admin Member",
+      "description": "Trusted admin role marker document managed via Firebase Console / backend.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Admin user UID matching the document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "description": "Role label."
+        }
+      },
+      "required": ["uid", "role"]
+    },
+    "Order": {
+      "title": "Customer Order",
+      "description": "Food order placed from the Golden Hour's Café website and mirrored to the Golden Hour Admin App database.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "Order code matching the document ID (e.g. GH123456).",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Authenticated customer UID who placed the order.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Customer contact number.",
+          "minLength": 10,
+          "maxLength": 20
+        },
+        "altPhone": {
+          "type": "string",
+          "description": "Optional alternate contact number.",
+          "maxLength": 20
+        },
+        "address": {
+          "type": "string",
+          "description": "Optional delivery address.",
+          "maxLength": 300
+        },
+        "landmark": {
+          "type": "string",
+          "description": "Optional nearby landmark or floor.",
+          "maxLength": 200
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional delivery or cooking note.",
+          "maxLength": 300
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["delivery", "pickup", "dinein"],
+          "description": "Fulfillment mode."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of ordered line items (max 30)."
+        },
+        "itemsSummary": {
+          "type": "string",
+          "description": "Human-readable summary of ordered items.",
+          "minLength": 1,
+          "maxLength": 1500
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Items subtotal in INR."
+        },
+        "gst": {
+          "type": "number",
+          "description": "GST amount in INR."
+        },
+        "fee": {
+          "type": "number",
+          "description": "Packing and delivery fee in INR."
+        },
+        "total": {
+          "type": "number",
+          "description": "Final order total in INR."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment mode key (UPI, AmazonPay, Cash on Delivery).",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "paymentApp": {
+          "type": "string",
+          "description": "Selected payment app label.",
+          "maxLength": 40
+        },
+        "paymentLabel": {
+          "type": "string",
+          "description": "Full payment display string.",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "utr": {
+          "type": "string",
+          "description": "Optional 12+ digit UPI UTR / transaction reference.",
+          "maxLength": 24
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "preparing", "ready", "delivered", "cancelled"],
+          "description": "Order lifecycle status."
+        },
+        "source": {
+          "type": "string",
+          "description": "Originating storefront identifier.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when order was last updated."
+        }
+      },
+      "required": [
+        "orderId",
+        "userId",
+        "customerName",
+        "phone",
+        "orderType",
+        "items",
+        "itemsSummary",
+        "subtotal",
+        "gst",
+        "fee",
+        "total",
+        "paymentMethod",
+        "paymentLabel",
+        "status",
+        "source",
+        "createdAt",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
     "/users/{userId}": {
       "schema": { "$ref": "#/entities/UserProfile" },
       "description": "Private user profile document accessible exclusively by the owning verified user."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMember" },
+      "description": "Read-only admin role marker managed exclusively via Console / trusted backend."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders readable by the owning verified customer or verified admin; synced to Golden Hour Admin App database ai-studio-66431bac-ed98-43fd-ba3a-5a3237ed73d9."
     }
   }
 }
