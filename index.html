@@ -668,6 +668,73 @@ html.light .modal-card{background:linear-gradient(155deg,rgba(194,149,32,.10) 0%
 }
 .upi-app-btn:hover{border-color:var(--hair-strong);color:var(--accent-hi);background:rgba(216,178,76,.14);transform:translateY(-1px)}
 .upi-app-btn.on{background:var(--gold-foil-btn);border-color:rgba(255,244,198,.5);color:var(--btn-ink);font-weight:700;box-shadow:var(--gold-bevel),0 6px 18px rgba(216,178,76,.28)}
+.amazon-pay-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border-radius:12px;margin:0 0 8px;text-align:left;
+  background:linear-gradient(135deg,rgba(19,25,33,.92),rgba(35,47,62,.86));
+  border:1px solid rgba(255,153,0,.48);
+  box-shadow:0 6px 18px rgba(0,0,0,.28);
+}
+.amazon-pay-left{display:flex;align-items:center;gap:10px;min-width:0}
+.amazon-pay-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:5px 9px;border-radius:8px;flex-shrink:0;
+  background:#ff9900;color:#111;font-family:var(--f-ui);font-size:10.5px;font-weight:800;letter-spacing:.03em;
+}
+.amazon-pay-copy{font-family:var(--f-ui);font-size:11px;color:#f3f4f6;line-height:1.35}
+.amazon-pay-copy strong{display:block;color:#ffbf5f;font-size:11.5px;font-weight:700}
+.amazon-pay-switch{
+  border:1px solid rgba(255,191,95,.42);background:transparent;color:#ffbf5f;
+  font-family:var(--f-ui);font-size:10px;font-weight:600;padding:5px 9px;border-radius:8px;
+  cursor:pointer;white-space:nowrap;touch-action:manipulation;
+}
+.amazon-pay-switch:hover{background:rgba(255,153,0,.14)}
+/* Top-level Payment Mode Choice (Online Payment vs Cash on Delivery) */
+.pay-mode-native{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px;overflow:hidden}
+.pay-mode-cards{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay-mode-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;
+  padding:11px 12px;border-radius:14px;cursor:pointer;touch-action:manipulation;min-height:60px;
+  border:1px solid var(--soft-bd);background:rgba(var(--stage-rgb),.45);color:var(--cream);
+  transition:border-color .28s var(--ease),background .28s var(--ease),transform .28s var(--ease),box-shadow .28s var(--ease);
+}
+.pay-mode-card:hover{border-color:var(--hair-strong);transform:translateY(-1px)}
+.pay-mode-card.on{
+  background:var(--gold-foil-btn);border-color:rgba(255,244,198,.55);color:var(--btn-ink);
+  box-shadow:var(--gold-bevel),0 6px 20px rgba(216,178,76,.3);
+}
+.pay-mode-title{display:flex;align-items:center;gap:6px;font-family:var(--f-ui);font-size:12px;font-weight:700;letter-spacing:.02em;line-height:1.2}
+.pay-mode-sub{font-family:var(--f-ui);font-size:10px;opacity:.78;line-height:1.25}
+.pay-cod-note{
+  padding:11px 13px;border-radius:12px;margin:0 0 12px;
+  border:1px solid var(--hair);background:rgba(216,178,76,.08);
+  font-family:var(--f-ui);font-size:12px;color:var(--cream);line-height:1.4;
+}
+.pay-cod-note strong{color:var(--accent-hi)}
+.pay-sec-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin:2px 0 7px;text-align:left;
+  font-family:var(--f-ui);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-hi);
+}
+.pay-sec-head span:last-child{font-weight:500;letter-spacing:.02em;text-transform:none;color:var(--muted);font-size:10px}
+.pay-qr-panel{
+  margin-top:10px;padding:12px 10px 10px;border-radius:14px;
+  border:1px solid var(--soft-bd);background:rgba(var(--stage-rgb),.36);
+}
+.upi-app-btn.scanner-opt{grid-column:1 / -1;gap:6px;border-style:dashed;border-color:var(--hair-strong)}
+.upi-app-btn.scanner-opt.on{border-style:solid}
+.pay-qr-head{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-bottom:6px;text-align:left}
+.pay-qr-head strong{font-family:var(--f-ui);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-hi)}
+.pay-qr-close{border:1px solid var(--soft-bd);background:transparent;color:var(--muted);font-family:var(--f-ui);font-size:10px;font-weight:600;padding:4px 8px;border-radius:8px;cursor:pointer;touch-action:manipulation}
+.pay-qr-close:hover{color:var(--cream);border-color:var(--hair-strong)}
+/* Override old order swap so App List always sits first, then Direct Scanner (when opened) */
+.qr-box[data-pay-platform="android"] .upi-apps-col,
+.qr-box[data-pay-platform="iphone"] .upi-apps-col,
+.qr-box .upi-apps-col{order:1}
+.qr-box[data-pay-platform="android"] .upi-qr-col,
+.qr-box[data-pay-platform="iphone"] .upi-qr-col,
+.qr-box .upi-qr-col{order:2;margin-top:10px;padding-top:0;border-top:0}
+.qr-box[data-pay-platform="ipad"] .upi-pay-layout{display:flex;flex-direction:column;gap:6px;text-align:center}
 /* Prevent iOS/iPadOS auto-zoom on UTR inputs & add safe-area bottom padding */
 #fUtr,#paycUtrInput{font-size:16px}
 .payc-card{padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -1689,24 +1756,45 @@ html.light .loc-status.err{color:#b3261e}
       <div class="field" id="coLandmarkWrap"><label for="fLandmark">Flat / Floor / Landmark (optional)</label><input id="fLandmark" autocomplete="address-line2" placeholder="Nearby landmark, floor or gate"></div>
       <div class="field"><label for="fNote">Delivery / Cooking note (optional)</label><input id="fNote" placeholder="e.g. Ring bell, extra chutney"></div>
       <div class="field">
-        <label for="fPay">Payment</label>
-        <select id="fPay">
-          <option value="UPI">UPI (PhonePe / GPay / Paytm)</option>
+        <label id="payMethodLbl">Payment Method *</label>
+        <div class="pay-mode-cards" role="radiogroup" aria-labelledby="payMethodLbl">
+          <button type="button" class="pay-mode-card on" id="payModeOnline" data-pay-mode="online" role="radio" aria-checked="true">
+            <span class="pay-mode-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+              <span>Online Payment</span>
+            </span>
+            <span class="pay-mode-sub">UPI Apps &bull; Amazon Pay &bull; QR Scanner</span>
+          </button>
+          <button type="button" class="pay-mode-card" id="payModeCod" data-pay-mode="cod" role="radio" aria-checked="false">
+            <span class="pay-mode-title">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+              <span id="codCardTitle">Cash on Delivery</span>
+            </span>
+            <span class="pay-mode-sub">Pay when your order arrives</span>
+          </button>
+        </div>
+        <select id="fPay" class="pay-mode-native" aria-hidden="true" tabindex="-1">
+          <option value="UPI">UPI App (PhonePe / GPay / Paytm / BHIM / CRED)</option>
+          <option value="AmazonPay">Amazon Pay (Online Payment)</option>
           <option id="cashOpt" value="Cash on Delivery">Cash on Delivery</option>
         </select>
       </div>
+      <div class="pay-cod-note hidden" id="codNote">Pay <strong id="codAmt">₹0</strong> in cash when your order arrives.</div>
       <div class="qr-box" id="qrBox" data-pay-platform="other">
-        <div class="upi-plat-hint" id="upiPlatHint">Select your UPI app — exact bill amount auto-fills</div>
-        <div class="upi-pay-layout">
-          <div class="upi-qr-col">
-            <img id="qrImg" src="./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg" alt="UPI Payment QR Code" data-no-logo="1" onerror="this.onerror=null;this.src='./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg'">
-            <p style="color:var(--accent-hi);font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums" id="qrAmt"></p>
-            <div class="upi-qr-tools">
-              <button type="button" class="upi-mini-btn" id="copyAmtBtn">Copy Amount</button>
-              <a class="upi-mini-btn" id="dlQrBtn" download="golden-hours-upi-qr.png" target="_blank" rel="noopener" href="./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg">Save QR</a>
+        <div class="upi-plat-hint" id="upiPlatHint">Choose a UPI app to redirect with exact price, or tap Direct Scanner</div>
+        <div class="amazon-pay-banner hidden" id="amazonPayBanner">
+          <div class="amazon-pay-left">
+            <span class="amazon-pay-badge" aria-hidden="true">amazon pay</span>
+            <div class="amazon-pay-copy">
+              <strong>Amazon Pay Selected</strong>
+              <span id="amazonPaySub">Opens Amazon Pay UPI with exact bill amount</span>
             </div>
           </div>
+          <button type="button" class="amazon-pay-switch" id="switchOtherUpiBtn">Show All Apps</button>
+        </div>
+        <div class="upi-pay-layout">
           <div class="upi-apps-col">
+            <div class="pay-sec-head"><span>Pay via UPI App or Direct Scanner</span><span>Exact price</span></div>
             <div class="upi-apps-grid" id="upiAppsGrid">
               <a id="upiPhonePe" data-upi-app="phonepe" data-upi-name="PhonePe" href="#" class="upi-app-btn on">PhonePe</a>
               <a id="upiGPay" data-upi-app="gpay" data-upi-name="GPay" href="#" class="upi-app-btn">GPay</a>
@@ -1714,15 +1802,31 @@ html.light .loc-status.err{color:#b3261e}
               <a id="upiBhim" data-upi-app="bhim" data-upi-name="BHIM" href="#" class="upi-app-btn">BHIM</a>
               <a id="upiCred" data-upi-app="cred" data-upi-name="CRED" href="#" class="upi-app-btn">CRED</a>
               <a id="upiAmazon" data-upi-app="amazon" data-upi-name="Amazon Pay" href="#" class="upi-app-btn">Amazon Pay</a>
+              <button type="button" id="upiDirectScannerBtn" class="upi-app-btn scanner-opt" aria-expanded="false" aria-controls="directQrPanel">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h3v-3M14 20h.01"/></svg>
+                <span>Direct Scanner</span>
+              </button>
             </div>
             <a id="upiPayBtn" href="#" class="upi-primary-pay">Go to App for Payment</a>
             <a id="upiAnyBtn" data-upi-app="upi" data-upi-name="UPI App" href="#" style="display:inline-block;font-size:11px;color:var(--muted);text-decoration:underline;margin:2px 0 4px">Or open any other UPI app</a>
           </div>
-        </div>
-        <div class="upi-id-row">
-          <span>UPI ID:</span>
-          <code id="upiIdTxt">7084618411@ybl</code>
-          <button type="button" class="upi-mini-btn" id="copyUpiBtn">Copy UPI ID</button>
+          <div class="upi-qr-col pay-qr-panel hidden" id="directQrPanel">
+            <div class="pay-qr-head">
+              <strong>Direct Scanner (QR)</strong>
+              <button type="button" class="pay-qr-close" id="closeDirectQrBtn">Hide</button>
+            </div>
+            <img id="qrImg" src="./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg" alt="UPI Payment QR Code" data-no-logo="1" onerror="this.onerror=null;this.src='./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg'">
+            <p style="color:var(--accent-hi);font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums" id="qrAmt"></p>
+            <div class="upi-qr-tools">
+              <button type="button" class="upi-mini-btn" id="copyAmtBtn">Copy Amount</button>
+              <a class="upi-mini-btn" id="dlQrBtn" download="golden-hours-upi-qr.png" target="_blank" rel="noopener" href="./assets/aistudio/phonepe-qr.png_ab07d5e0.jpeg">Save QR</a>
+            </div>
+            <div class="upi-id-row" style="margin-bottom:0">
+              <span>UPI ID:</span>
+              <code id="upiIdTxt">7084618411@ybl</code>
+              <button type="button" class="upi-mini-btn" id="copyUpiBtn">Copy UPI ID</button>
+            </div>
+          </div>
         </div>
         <div class="upi-wait-bar hidden" id="upiWaitBar">
           <div id="upiWaitMsg">Waiting for payment in your UPI app. Return here once paid and paste your 12-digit UTR.</div>
@@ -1797,7 +1901,7 @@ html.light .loc-status.err{color:#b3261e}
 <div class="modal" id="payConfirmModal" role="dialog" aria-modal="true" aria-label="Confirming UPI Payment">
   <div class="modal-card payc-card">
     <div class="payc-top">
-      <div style="font-family:var(--f-ui);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Golden Hour's UPI Checkout</div>
+      <div id="paycBrandHead" style="font-family:var(--f-ui);font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">Golden Hour's UPI Checkout</div>
       <div class="payc-amt" id="paycAmt">₹0</div>
       <p class="payc-sub" id="paycMerchant">To DHRUV PANDEY &bull; 7084618411@ybl</p>
       <div class="payc-ref">Ref: <strong id="paycRef" style="color:var(--cream)">GH000000</strong></div>
@@ -2128,7 +2232,7 @@ function fmtLeft(ms){
 }
 function renderCancelUI(target, o, compact){
   if(!target||!o){ if(target) target.innerHTML=""; return; }
-  const isUpiOrder=Boolean(o.isUpi || /^UPI\b/i.test(String(o.payLabel||"")));
+  const isUpiOrder=Boolean(o.isUpi || /^(UPI|Amazon\s*Pay)\b/i.test(String(o.payLabel||"")));
   const left=o.cancelUntil-Date.now();
   if(o.cancelled){
     const waCancel="https://wa.me/"+CONFIG.whatsappNumber+"?text="+encodeURIComponent(`Cancel Order ${o.oid} - ${CONFIG.restaurant}\nPlease cancel my order (${inr(o.total)}).`);
@@ -2520,7 +2624,9 @@ function syncCheckoutModeUI(){
   $("#coLocBtn").style.display="";
   $("#cashOpt").textContent="Cash on Delivery";
   $("#cashOpt").value="Cash on Delivery";
+  if($("#codCardTitle")) $("#codCardTitle").textContent="Cash on Delivery";
   if(pick) $("#fPay").value="Cash on Delivery";
+  if(typeof syncQr==="function") syncQr();
 }
 function applyResolvedAddress(formatted,landmark,lat,lng,mapsUrl){
   const cur=loadDelivery();
@@ -3023,7 +3129,7 @@ $$(".modal").forEach(m=>m.addEventListener("click",e=>{
     cancelUpiTransaction();
     return;
   }
-  if(m.id==="co" && $("#fPay")?.value==="UPI" && upiState?.awaiting){
+  if(m.id==="co" && isOnlinePay() && upiState?.awaiting){
     stopPaycTimers();
     upiState.awaiting=false;
     upiState.failed=false;
@@ -3144,36 +3250,64 @@ function fmtMmSs(ms){
 function isDesktopPayPlatform(plat){
   return plat==="mac" || plat==="windows" || plat==="other";
 }
+const SAFE_PAY_SCHEMES=/^(upi|phonepe|gpay|tez|paytmmp|bhim|credpay|amazonpay|intent|https):/i;
+function isSafePaymentUrl(url){
+  const s=String(url||"").trim();
+  if(!s || s==="#") return true;
+  return SAFE_PAY_SCHEMES.test(s);
+}
+function isAmazonPaySelected(){
+  return $("#fPay")?.value==="AmazonPay";
+}
+function isOnlinePay(){
+  const v=$("#fPay")?.value;
+  return v==="UPI" || v==="AmazonPay";
+}
+function ensureCheckoutDetailsReady(){
+  const form=$("#coForm");
+  if(!form) return true;
+  if(form.checkValidity()) return true;
+  showToast("Please fill your name, phone & delivery address first.");
+  form.reportValidity?.();
+  return false;
+}
 function getPayPlatformInfo(){
   const p = typeof detectDevicePlatform==="function" ? detectDevicePlatform() : "other";
-  if(p==="iphone") return {key:"iphone",isDesktop:false,isIOS:true,hint:"iPhone: Tap your UPI app below — amount auto-fills cleanly.",pasteKey:"Tap & hold to paste 12-digit UTR"};
-  if(p==="ipad") return {key:"ipad",isDesktop:false,isIOS:true,hint:"iPad: Scan the QR with your phone OR tap a UPI app on the right.",pasteKey:"Tap & hold to paste 12-digit UTR"};
-  if(p==="android") return {key:"android",isDesktop:false,isIOS:false,hint:"Android: Tap your UPI app below — exact amount auto-fills.",pasteKey:"Long-press to paste 12-digit UTR"};
-  if(p==="mac") return {key:"mac",isDesktop:true,isIOS:false,hint:"Mac: Scan the QR with your iPhone or Android UPI app — exact amount auto-fills.",pasteKey:"Press ⌘V to paste 12-digit UTR"};
-  if(p==="windows") return {key:"windows",isDesktop:true,isIOS:false,hint:"Windows: Scan the QR with PhonePe, GPay, Paytm or any UPI app on your phone.",pasteKey:"Press Ctrl+V to paste 12-digit UTR"};
-  return {key:"other",isDesktop:true,isIOS:false,hint:"Scan the QR code with any UPI app on your phone — exact amount auto-fills.",pasteKey:"Paste 12-digit UTR"};
+  if(p==="iphone") return {key:"iphone",isDesktop:false,isIOS:true,isAndroid:false,hint:"iPhone: Tap your UPI app below — amount auto-fills cleanly.",pasteKey:"Tap & hold to paste 12-digit UTR"};
+  if(p==="ipad") return {key:"ipad",isDesktop:false,isIOS:true,isAndroid:false,hint:"iPad: Scan the QR with your phone OR tap a UPI app on the right.",pasteKey:"Tap & hold to paste 12-digit UTR"};
+  if(p==="android") return {key:"android",isDesktop:false,isIOS:false,isAndroid:true,hint:"Android: Tap your UPI app below — exact amount auto-fills.",pasteKey:"Long-press to paste 12-digit UTR"};
+  if(p==="mac") return {key:"mac",isDesktop:true,isIOS:false,isAndroid:false,hint:"Mac: Tap your UPI app below to open it directly — exact amount auto-fills.",pasteKey:"Press ⌘V to paste 12-digit UTR"};
+  if(p==="windows") return {key:"windows",isDesktop:true,isIOS:false,isAndroid:false,hint:"Windows: Tap your UPI app below to open it directly — exact amount auto-fills.",pasteKey:"Press Ctrl+V to paste 12-digit UTR"};
+  return {key:"other",isDesktop:true,isIOS:false,isAndroid:false,hint:"Tap your UPI app below to open it directly — exact amount auto-fills.",pasteKey:"Paste 12-digit UTR"};
 }
 function buildUpiLinks(amount,note,txRef){
-  const amt=Number(amount||0).toFixed(2);
-  const pa=encodeURIComponent(CONFIG.upiId||"");
-  const pn=encodeURIComponent(CONFIG.upiName||CONFIG.restaurant||"");
+  const amtNum=Number(amount||0);
+  const amt=(Number.isFinite(amtNum) && amtNum>0 ? amtNum : 0).toFixed(2);
+  const pa=encodeURIComponent(String(CONFIG.upiId||"").trim());
+  const pn=encodeURIComponent(String(CONFIG.upiName||CONFIG.restaurant||"").trim());
   const tn=encodeURIComponent(String(note||CONFIG.restaurant).slice(0,50));
-  const tr=encodeURIComponent(String(txRef||upiState.txRef||newUpiTxRef()).slice(0,30));
+  const rawTr=String(txRef||upiState.txRef||newUpiTxRef()).replace(/[^a-zA-Z0-9]/g,"").slice(0,30);
+  const tr=encodeURIComponent(rawTr);
   const query=`pa=${pa}&pn=${pn}&tr=${tr}&am=${amt}&cu=INR&tn=${tn}`;
   const upi=`upi://pay?${query}`;
   const pInfo=getPayPlatformInfo();
-  // iPhone & iPad use gpay:// for Google Pay; Android uses tez://
+  // iPhone & iPad use app URL schemes; Android uses package-targeted intent for Amazon Pay & tez:// for GPay
   const gpayScheme=pInfo.isIOS?`gpay://upi/pay?${query}`:`tez://upi/pay?${query}`;
-  return {
+  const amazonScheme=pInfo.isIOS
+    ? `amazonpay://upi/pay?${query}`
+    : (pInfo.isAndroid ? `intent://pay?${query}#Intent;scheme=upi;package=in.amazon.mShop.android.shopping;end` : upi);
+  const links={
     upi,
     phonepe:`phonepe://pay?${query}`,
     gpay:gpayScheme,
     paytm:`paytmmp://pay?${query}`,
     bhim:`bhim://upi/pay?${query}`,
     cred:`credpay://upi/pay?${query}`,
-    amazon:upi,
+    amazon:amazonScheme,
     qr:`https://api.qrserver.com/v1/create-qr-code/?size=280x280&margin=8&data=${encodeURIComponent(upi)}`
   };
+  Object.keys(links).forEach(k=>{ if(!isSafePaymentUrl(links[k])) links[k]="#"; });
+  return links;
 }
 function setPaycStep(id,state,txt){
   const el=$("#"+id), dot=el?.querySelector(".payc-dot"), label=$("#"+id+"Txt");
@@ -3194,17 +3328,20 @@ function updatePaycModalUI(mode, customMsg){
   const amt=upiState.amount||totals().total;
   const links=buildUpiLinks(amt,`${CONFIG.restaurant} Order`,upiState.txRef);
   const href=links[upiState.app]||links.upi;
+  if($("#paycBrandHead")){
+    $("#paycBrandHead").textContent=upiState.app==="amazon"?"Amazon Pay • Online Checkout":"Golden Hour's UPI Checkout";
+  }
   if($("#paycAmt")) $("#paycAmt").textContent=inr(amt);
   if($("#paycMerchant")) $("#paycMerchant").textContent=`To ${CONFIG.upiName||CONFIG.restaurant} • ${CONFIG.upiId}`;
   if($("#paycRef")) $("#paycRef").textContent=upiState.txRef;
   const pInfo=getPayPlatformInfo();
   if($("#paycReopenLink")){
-    $("#paycReopenLink").href=pInfo.isDesktop?"#":href;
-    $("#paycReopenLink").textContent=pInfo.isDesktop?"Show QR Code":`Open ${upiState.appName} Again (${inr(amt)})`;
+    $("#paycReopenLink").href=isSafePaymentUrl(href)?href:"#";
+    $("#paycReopenLink").textContent=`Open ${upiState.appName} Again (${inr(amt)})`;
   }
   if($("#paycRetryLink")){
-    $("#paycRetryLink").href=pInfo.isDesktop?"#":href;
-    $("#paycRetryLink").textContent=`Retry Payment (${inr(amt)})`;
+    $("#paycRetryLink").href=isSafePaymentUrl(href)?href:"#";
+    $("#paycRetryLink").textContent=`Retry ${upiState.appName} Payment (${inr(amt)})`;
   }
   const orb=$("#paycOrb"), icon=$("#paycOrbIcon");
   const title=$("#paycTitle"), desc=$("#paycDesc");
@@ -3357,12 +3494,12 @@ function closePayConfirmModal(){
 
 function syncPlaceOrderGate(){
   const btn=$("#coSubmitBtn"), note=$("#coGateNote"), cancelBtn=$("#coCancel");
-  const isUpi=$("#fPay").value==="UPI";
+  const isUpi=isOnlinePay();
   if(cancelBtn){
     cancelBtn.disabled=false;
     cancelBtn.setAttribute("aria-disabled","false");
     cancelBtn.textContent=isUpi?"Cancel":"Back";
-    cancelBtn.title=isUpi?"Cancel UPI payment and return to cart.":"";
+    cancelBtn.title=isUpi?"Cancel online payment and return to cart.":"";
   }
   if(!btn) return;
   if(!isUpi){
@@ -3392,7 +3529,7 @@ function syncPlaceOrderGate(){
 function renderUpiWaitBar(){
   const bar=$("#upiWaitBar"), msg=$("#upiWaitMsg");
   const failBanner=$("#upiFailBanner"), failMsg=$("#upiFailMsg");
-  const isUpi=$("#fPay")?.value==="UPI";
+  const isUpi=isOnlinePay();
   const utrOk=hasValidUtr();
   if(failBanner){
     if(isUpi && upiState.failed && !utrOk){
@@ -3420,7 +3557,7 @@ function renderUpiWaitBar(){
   syncPlaceOrderGate();
 }
 function showUpiFailedBanner(reason){
-  if($("#fPay")?.value!=="UPI" || hasValidUtr()) return;
+  if(!isOnlinePay() || hasValidUtr()) return;
   upiState.awaiting=false;
   upiState.verified=false;
   upiState.failed=true;
@@ -3445,7 +3582,7 @@ function markUpiLaunched(appKey,appName,isRetry){
   openPayConfirmModal("waiting");
 }
 function tryAutoPlaceUpiOrder(fromServer){
-  if($("#fPay")?.value!=="UPI" || (!fromServer && !hasValidUtr()) || upiState.autoPlacing) return;
+  if(!isOnlinePay() || (!fromServer && !hasValidUtr()) || upiState.autoPlacing) return;
   if(!$("#co")?.classList.contains("open") && !$("#payConfirmModal")?.classList.contains("open")) return;
   if(!Object.keys(cart).some(id=>LINES[id])) return;
   stopPaycTimers();
@@ -3480,7 +3617,7 @@ function handleUpiReturn(){
   if(!upiState.awaiting || hasValidUtr() || upiState.verified) return;
   if(!$("#co")?.classList.contains("open") && !$("#payConfirmModal")?.classList.contains("open")) return;
   const now=Date.now();
-  if(now-upiState.launchedAt<2000 || now-lastUpiReturnAt<800) return;
+  if(now-upiState.launchedAt<1200 || now-lastUpiReturnAt<800) return;
   lastUpiReturnAt=now;
   // If a real server status endpoint is configured, keep polling in waiting state
   if(CONFIG.paymentVerifyUrl){
@@ -3499,6 +3636,7 @@ function handleUpiReturn(){
 }
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") handleUpiReturn(); });
 window.addEventListener("focus",handleUpiReturn);
+window.addEventListener("pageshow",handleUpiReturn);
 
 function checkUpiCallbackParams(){
   try{
@@ -3579,15 +3717,43 @@ async function pasteUtrFromClipboard(){
   }
 }
 
+let showDirectScanner=false;
 const syncQr=()=>{
   const t=totals();
-  const isUpi=$("#fPay").value==="UPI";
+  const isUpi=isOnlinePay();
+  const isAmz=isAmazonPaySelected() || (isUpi && upiState.app==="amazon");
   const pInfo=getPayPlatformInfo();
   const box=$("#qrBox");
   box.classList.toggle("hidden",!isUpi);
   box.dataset.payPlatform=pInfo.key;
+  if($("#payModeOnline")){
+    $("#payModeOnline").classList.toggle("on",isUpi);
+    $("#payModeOnline").setAttribute("aria-checked",String(isUpi));
+  }
+  if($("#payModeCod")){
+    $("#payModeCod").classList.toggle("on",!isUpi);
+    $("#payModeCod").setAttribute("aria-checked",String(!isUpi));
+  }
+  if($("#codNote")) $("#codNote").classList.toggle("hidden",isUpi);
+  if($("#codAmt")) $("#codAmt").textContent=inr(t.total);
   if($("#payConfirmModal")) $("#payConfirmModal").dataset.payPlatform=pInfo.key;
-  if($("#upiPlatHint")) $("#upiPlatHint").textContent=pInfo.hint;
+  if($("#amazonPayBanner")) $("#amazonPayBanner").classList.toggle("hidden",!isAmz || showDirectScanner);
+  if($("#upiAppsGrid")) $("#upiAppsGrid").classList.remove("hidden");
+  if($("#directQrPanel")) $("#directQrPanel").classList.toggle("hidden",!isUpi || !showDirectScanner);
+  if($("#upiDirectScannerBtn")){
+    $("#upiDirectScannerBtn").classList.toggle("on",showDirectScanner);
+    $("#upiDirectScannerBtn").setAttribute("aria-expanded",String(showDirectScanner));
+  }
+  if($("#upiPlatHint")){
+    $("#upiPlatHint").textContent=showDirectScanner
+      ? "Scan the QR code below with any UPI app — exact bill amount auto-fills."
+      : (isAmz
+        ? "Amazon Pay selected — tap below to open Amazon Pay with exact amount."
+        : "Choose a UPI app to redirect with exact price, or tap Direct Scanner.");
+  }
+  if($("#amazonPaySub")){
+    $("#amazonPaySub").textContent="Opens Amazon Pay UPI with exact bill amount";
+  }
   $("#qrAmt").textContent="Amount to pay: "+inr(t.total);
   if(CONFIG.upiId){
     const links=buildUpiLinks(t.total,`${CONFIG.restaurant} Order`,upiState.txRef);
@@ -3600,77 +3766,123 @@ const syncQr=()=>{
     if($("#upiAmazon")) $("#upiAmazon").href=links.amazon;
     if($("#upiAnyBtn")){
       $("#upiAnyBtn").href=links.upi;
-      $("#upiAnyBtn").textContent=pInfo.isDesktop?"Try opening desktop UPI app":"Or open any other UPI app";
+      $("#upiAnyBtn").textContent=isAmz?"Or pay with another UPI app":"Or open any other UPI app";
+      $("#upiAnyBtn").classList.toggle("hidden",showDirectScanner);
     }
     if($("#dlQrBtn") && t.total>0) $("#dlQrBtn").href=links.qr;
-    const chosenHref=links[upiState.app]||links.upi;
+    const chosenKey=isAmz?"amazon":upiState.app;
+    const chosenName=isAmz?"Amazon Pay":upiState.appName;
+    const chosenHref=links[chosenKey]||links.upi;
     if($("#upiPayBtn")){
-      if(pInfo.isDesktop){
-        $("#upiPayBtn").href="#";
-        $("#upiPayBtn").textContent=`I'm Scanning QR — Confirm (${inr(t.total)})`;
-      } else {
-        $("#upiPayBtn").href=chosenHref;
-        $("#upiPayBtn").textContent=`Go to ${upiState.appName} for Payment (${inr(t.total)})`;
-      }
+      $("#upiPayBtn").href=isSafePaymentUrl(chosenHref)?chosenHref:"#";
+      $("#upiPayBtn").textContent=`Go to ${chosenName} for Payment (${inr(t.total)})`;
+      $("#upiPayBtn").classList.toggle("hidden",showDirectScanner);
     }
     if($("#upiRetryBtn")){
-      $("#upiRetryBtn").href=pInfo.isDesktop?"#":chosenHref;
-      $("#upiRetryBtn").textContent=`Retry Payment (${inr(t.total)})`;
+      $("#upiRetryBtn").href=isSafePaymentUrl(chosenHref)?chosenHref:"#";
+      $("#upiRetryBtn").textContent=`Retry ${chosenName} (${inr(t.total)})`;
     }
     if($("#fUtr")) $("#fUtr").placeholder=pInfo.pasteKey;
     if($("#paycUtrInput")) $("#paycUtrInput").placeholder=pInfo.pasteKey;
-    $$("#upiAppsGrid .upi-app-btn").forEach(b=>b.classList.toggle("on",b.dataset.upiApp===upiState.app));
+    $$("#upiAppsGrid .upi-app-btn[data-upi-app]").forEach(b=>b.classList.toggle("on",!showDirectScanner && b.dataset.upiApp===chosenKey));
     if($("#qrImg") && t.total>0) $("#qrImg").src=links.qr;
   }
   renderUpiWaitBar();
 };
+$("#upiDirectScannerBtn")?.addEventListener("click",()=>{
+  showDirectScanner=!showDirectScanner;
+  syncQr();
+  if(showDirectScanner){
+    setTimeout(()=>$("#directQrPanel")?.scrollIntoView({behavior:"smooth",block:"nearest"}),60);
+  }
+});
+$("#closeDirectQrBtn")?.addEventListener("click",()=>{
+  showDirectScanner=false;
+  syncQr();
+});
+$("#payModeOnline")?.addEventListener("click",()=>{
+  if(!isOnlinePay()){
+    if($("#fPay")) $("#fPay").value=upiState.app==="amazon"?"AmazonPay":"UPI";
+  }
+  upiState.failed=false;
+  upiState.failReason="";
+  syncQr();
+});
+$("#payModeCod")?.addEventListener("click",()=>{
+  if($("#fPay")) $("#fPay").value="Cash on Delivery";
+  showDirectScanner=false;
+  upiState.awaiting=false;
+  upiState.failed=false;
+  upiState.failReason="";
+  stopPaycTimers();
+  syncQr();
+});
 $("#fPay").onchange=()=>{
-  if($("#fPay").value!=="UPI"){
+  const v=$("#fPay").value;
+  if(v==="AmazonPay"){
+    showDirectScanner=false;
+    upiState.app="amazon";
+    upiState.appName="Amazon Pay";
+    upiState.failed=false;
+    upiState.failReason="";
+  } else if(v==="UPI"){
+    if(upiState.app==="amazon"){
+      upiState.app="phonepe";
+      upiState.appName="PhonePe";
+    }
+    upiState.failed=false;
+    upiState.failReason="";
+  } else {
+    showDirectScanner=false;
     upiState.awaiting=false;
     upiState.failed=false;
     upiState.failReason="";
   }
   syncQr();
 };
+$("#switchOtherUpiBtn")?.addEventListener("click",()=>{
+  showDirectScanner=false;
+  if($("#fPay")) $("#fPay").value="UPI";
+  upiState.app="phonepe";
+  upiState.appName="PhonePe";
+  syncQr();
+});
 $$("[data-upi-app]").forEach(el=>{
   el.addEventListener("click",e=>{
-    const pInfo=getPayPlatformInfo();
-    if(pInfo.isDesktop && el.id!=="upiAnyBtn"){
-      // On Mac/Windows avoid firing dead mobile deep-links; select app & focus QR confirmation
+    showDirectScanner=false;
+    if(!ensureCheckoutDetailsReady()){
       e.preventDefault();
       upiState.app=el.dataset.upiApp;
       upiState.appName=el.dataset.upiName;
       syncQr();
-      showToast(`Scan the QR code using ${el.dataset.upiName} on your phone.`);
       return;
     }
+    const freshLinks=buildUpiLinks(totals().total,`${CONFIG.restaurant} Order`,upiState.txRef);
+    const targetHref=freshLinks[el.dataset.upiApp]||freshLinks.upi;
+    if(isSafePaymentUrl(targetHref)) el.href=targetHref;
     markUpiLaunched(el.dataset.upiApp,el.dataset.upiName,false);
   });
 });
 $("#upiPayBtn")?.addEventListener("click",e=>{
-  const pInfo=getPayPlatformInfo();
-  if(pInfo.isDesktop){
+  if(!ensureCheckoutDetailsReady()){
     e.preventDefault();
-    upiState.awaiting=false;
-    upiState.failed=false;
-    upiState.verified=false;
-    upiState.amount=totals().total;
-    openPayConfirmModal("verify");
     return;
   }
+  if(isAmazonPaySelected()){
+    upiState.app="amazon";
+    upiState.appName="Amazon Pay";
+  }
+  const freshLinks=buildUpiLinks(totals().total,`${CONFIG.restaurant} Order`,upiState.txRef);
+  const targetHref=freshLinks[upiState.app]||freshLinks.upi;
+  if(isSafePaymentUrl(targetHref)) e.currentTarget.href=targetHref;
   markUpiLaunched(upiState.app,upiState.appName,false);
 });
 $("#upiRetryBtn")?.addEventListener("click",e=>{
-  const pInfo=getPayPlatformInfo();
-  if(pInfo.isDesktop){
-    e.preventDefault();
-    upiState.txRef=newUpiTxRef();
-    upiState.failed=false;
-    syncQr();
-    openPayConfirmModal("verify");
-    return;
-  }
-  markUpiLaunched(upiState.app,upiState.appName,true);
+  upiState.txRef=newUpiTxRef();
+  const freshLinks=buildUpiLinks(totals().total,`${CONFIG.restaurant} Order`,upiState.txRef);
+  const targetHref=freshLinks[upiState.app]||freshLinks.upi;
+  if(isSafePaymentUrl(targetHref)) e.currentTarget.href=targetHref;
+  markUpiLaunched(upiState.app,upiState.appName,false);
   showToast(`Retrying payment in ${upiState.appName}...`);
 });
 $("#copyAmtBtn")?.addEventListener("click",()=>{
@@ -3682,31 +3894,19 @@ $("#upiMarkFailedBtn")?.addEventListener("click",()=>{
 });
 $("#upiCheckAgainBtn")?.addEventListener("click",pasteUtrFromClipboard);
 $("#paycReopenLink")?.addEventListener("click",e=>{
-  const pInfo=getPayPlatformInfo();
-  if(pInfo.isDesktop){
-    e.preventDefault();
-    closePayConfirmModal();
-    $("#qrImg")?.scrollIntoView({behavior:"smooth",block:"center"});
-    return;
-  }
+  const freshLinks=buildUpiLinks(upiState.amount||totals().total,`${CONFIG.restaurant} Order`,upiState.txRef);
+  const targetHref=freshLinks[upiState.app]||freshLinks.upi;
+  if(isSafePaymentUrl(targetHref)) e.currentTarget.href=targetHref;
   upiState.awaiting=true;
   upiState.failed=false;
   upiState.launchedAt=Date.now();
   updatePaycModalUI("waiting");
 });
 $("#paycRetryLink")?.addEventListener("click",e=>{
-  const pInfo=getPayPlatformInfo();
-  if(pInfo.isDesktop){
-    e.preventDefault();
-    upiState.txRef=newUpiTxRef();
-    upiState.failed=false;
-    upiState.failReason="";
-    syncQr();
-    updatePaycModalUI("verify");
-    startPaycCountdown();
-    return;
-  }
   upiState.txRef=newUpiTxRef();
+  const freshLinks=buildUpiLinks(upiState.amount||totals().total,`${CONFIG.restaurant} Order`,upiState.txRef);
+  const targetHref=freshLinks[upiState.app]||freshLinks.upi;
+  if(isSafePaymentUrl(targetHref)) e.currentTarget.href=targetHref;
   upiState.awaiting=true;
   upiState.failed=false;
   upiState.verified=false;
@@ -3782,6 +3982,7 @@ const orderThumbs=()=>Object.entries(cart).filter(([id])=>LINES[id]).map(([id,q]
 }).join("");
 
 $("#checkoutBtn").onclick=()=>{
+  showDirectScanner=false;
   upiState={awaiting:false,launchedAt:0,amount:totals().total,app:upiState.app||"phonepe",appName:upiState.appName||"PhonePe",failed:false,verified:false,failReason:"",autoPlacing:false,txRef:newUpiTxRef()};
   syncCheckoutModeUI();
   fillCheckoutInputs();
@@ -3794,7 +3995,7 @@ $("#checkoutBtn").onclick=()=>{
   checkUpiCallbackParams();
 };
 $("#coCancel").onclick=()=>{
-  if($("#fPay")?.value==="UPI" && (upiState.awaiting || $("#payConfirmModal")?.classList.contains("open"))){
+  if(isOnlinePay() && (upiState.awaiting || $("#payConfirmModal")?.classList.contains("open"))){
     cancelUpiTransaction();
   } else {
     stopPaycTimers();
@@ -3806,7 +4007,7 @@ $("#coCancel").onclick=()=>{
 };
 
 function submitCheckoutOrder(){
-  const isUpi=$("#fPay").value==="UPI";
+  const isUpi=isOnlinePay();
   if(isUpi && !hasValidUtr()){
     showUpiFailedBanner("Payment is not confirmed yet. Complete payment via Retry Payment or enter your 12-digit UTR.");
     $("#fUtr")?.focus();
@@ -3822,8 +4023,13 @@ function submitCheckoutOrder(){
   });
   const t=totals(), oid="GH"+Date.now().toString().slice(-6);
   const label={delivery:"Delivery",pickup:"Cash on Delivery",dinein:"Dine-In"}[orderType];
-  const utr=isUpi?($("#fUtr").value||"").trim():"";
-  const payLabel=isUpi?`UPI (${CONFIG.upiId||"PhonePe"} • ${upiState.appName}) — UTR: ${utr}`:$("#fPay").value;
+  const utr=isUpi?String($("#fUtr").value||"").replace(/\s+/g,"").slice(0,22):"";
+  const isAmzOrder=isUpi && (isAmazonPaySelected() || upiState.app==="amazon");
+  const payLabel=isUpi
+    ? (isAmzOrder
+      ? `Amazon Pay (Online • ${CONFIG.upiId||"UPI"}) — UTR: ${utr}`
+      : `UPI (${upiState.appName} • ${CONFIG.upiId||"PhonePe"}) — UTR: ${utr}`)
+    : $("#fPay").value;
   const lines=Object.entries(cart).filter(([id])=>LINES[id]).map(([id,q])=>`${q} x ${LINES[id].name} - ${inr(LINES[id].price*q)}${LINES[id].desc?`\n   (${LINES[id].desc})`:""}`);
   const where=orderType==="delivery"?`Address: ${saved.addr}${saved.landmark?`\nLandmark: ${saved.landmark}`:""}${saved.mapsUrl?`\nLocation Pin: ${saved.mapsUrl}`:""}`:(saved.addr?`Address: ${saved.addr}${saved.landmark?`\nLandmark: ${saved.landmark}`:""}${saved.mapsUrl?`\nLocation Pin: ${saved.mapsUrl}`:""}`:"Cash on Delivery");
   const altLine=saved.altTel?`\nAlt Phone: ${saved.altTel}`:"";
@@ -3869,6 +4075,9 @@ $("#coForm").onsubmit=e=>{
 };
 $("#newOrder").onclick=()=>{
   cart={}; $("#coForm").reset(); ddDismissed=false;
+  showDirectScanner=false;
+  if($("#fUtr")) $("#fUtr").value="";
+  if($("#paycUtrInput")) $("#paycUtrInput").value="";
   upiState={awaiting:false,launchedAt:0,amount:0,app:"phonepe",appName:"PhonePe",failed:false,verified:false,failReason:"",autoPlacing:false,txRef:newUpiTxRef()};
   renderUpiWaitBar();
   $("#done").classList.remove("open");
