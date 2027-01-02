@@ -727,6 +727,56 @@ html.light .modal-card{background:linear-gradient(155deg,rgba(194,149,32,.10) 0%
 .pay-qr-head strong{font-family:var(--f-ui);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-hi)}
 .pay-qr-close{border:1px solid var(--soft-bd);background:transparent;color:var(--muted);font-family:var(--f-ui);font-size:10px;font-weight:600;padding:4px 8px;border-radius:8px;cursor:pointer;touch-action:manipulation}
 .pay-qr-close:hover{color:var(--cream);border-color:var(--hair-strong)}
+/* Admin Orders Viewer (shown exclusively to verified admin) */
+.auth-admin-btn{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;
+  padding:9px 11px;margin:0 0 6px;border-radius:10px;cursor:pointer;touch-action:manipulation;
+  border:1px solid var(--hair-strong);background:rgba(216,178,76,.12);color:var(--accent-hi);
+  font-family:var(--f-ui);font-size:11.5px;font-weight:700;letter-spacing:.03em;text-align:left;
+  transition:background .25s var(--ease),transform .25s var(--ease);
+}
+.auth-admin-btn:hover{background:rgba(216,178,76,.22);transform:translateY(-1px)}
+.auth-admin-btn.hidden{display:none}
+.adm-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.adm-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.adm-tab{
+  border:1px solid var(--soft-bd);background:rgba(var(--stage-rgb),.42);color:var(--muted);
+  font-family:var(--f-ui);font-size:11px;font-weight:600;padding:6px 11px;border-radius:9999px;
+  cursor:pointer;touch-action:manipulation;transition:all .22s var(--ease);
+}
+.adm-tab.on{background:var(--gold-foil-btn);border-color:rgba(255,244,198,.5);color:var(--btn-ink);font-weight:700}
+.adm-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.adm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 12px}
+.adm-stat{padding:9px 10px;border-radius:12px;border:1px solid var(--soft-bd);background:rgba(var(--stage-rgb),.38);text-align:center}
+.adm-stat .v{font-family:var(--f-serif);font-size:20px;font-weight:700;color:var(--accent-hi);line-height:1.1;font-variant-numeric:tabular-nums}
+.adm-stat .l{font-family:var(--f-ui);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.adm-notice{
+  padding:9px 12px;border-radius:10px;margin:0 0 10px;
+  border:1px solid var(--hair);background:rgba(216,178,76,.08);
+  font-family:var(--f-ui);font-size:11.5px;color:var(--cream);line-height:1.4;
+}
+.adm-list{display:grid;gap:10px;max-height:56dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:2px}
+.adm-card{
+  padding:12px 13px;border-radius:14px;border:1px solid var(--soft-bd);
+  background:rgba(var(--stage-rgb),.44);display:grid;gap:6px;text-align:left;
+}
+.adm-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.adm-id{font-family:var(--f-ui);font-size:12px;font-weight:700;color:var(--accent-hi);letter-spacing:.03em}
+.adm-badges{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.adm-src{font-family:var(--f-ui);font-size:9.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:9999px;border:1px solid var(--hair);color:var(--muted)}
+.adm-status{font-family:var(--f-ui);font-size:9.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:9999px;background:rgba(216,178,76,.18);color:var(--accent-hi)}
+.adm-status.delivered,.adm-status.confirmed{background:rgba(15,138,60,.24);color:#6fe096}
+.adm-status.cancelled{background:rgba(179,38,30,.28);color:#ff9e96}
+.adm-meta{font-family:var(--f-ui);font-size:11.5px;color:var(--cream);line-height:1.4}
+.adm-sub{font-family:var(--f-ui);font-size:11px;color:var(--muted);line-height:1.38}
+.adm-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px dashed var(--soft-bd)}
+.adm-price{font-family:var(--f-serif);font-size:16px;font-weight:700;color:var(--accent-hi);font-variant-numeric:tabular-nums}
+.adm-ctrl{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.adm-select{
+  padding:5px 8px;border-radius:8px;border:1px solid var(--hair);background:rgba(var(--stage-rgb),.75);
+  color:var(--cream);font-family:var(--f-ui);font-size:11px;min-height:32px;
+}
+.adm-empty{padding:26px 14px;text-align:center;color:var(--muted);font-family:var(--f-ui);font-size:12.5px}
 /* Override old order swap so App List always sits first, then Direct Scanner (when opened) */
 .qr-box[data-pay-platform="android"] .upi-apps-col,
 .qr-box[data-pay-platform="iphone"] .upi-apps-col,
@@ -898,9 +948,9 @@ html.light .co-gate-note.failed{color:#a12018}
 .reveal.is-visible{opacity:1;transform:perspective(1100px) translate3d(0,0,0) rotateX(0deg) scale(1);will-change:auto}
 .fm-card{
   position:relative;z-index:1;
-  border:1px solid rgba(216,178,76,.32);border-radius:19px;overflow:hidden;
-  background:radial-gradient(ellipse 92% 44% at 50% 0%,rgba(255,238,170,.12) 0%,transparent 70%),linear-gradient(168deg,rgba(250,230,158,.09) 0%,var(--card-bg) 34%,var(--card-bg) 100%);
-  box-shadow:inset 0 1px 0 rgba(255,248,214,.42),inset 0 -1px 0 rgba(216,178,76,.22),0 16px 36px rgba(0,0,0,.36),0 8px 22px rgba(216,178,76,.13);
+  border:1px solid var(--soft-bd);border-radius:18px;overflow:hidden;
+  background:radial-gradient(ellipse 90% 42% at 50% 0%,rgba(250,230,158,.09) 0%,transparent 70%),linear-gradient(168deg,rgba(250,230,158,.075) 0%,var(--card-bg) 34%,var(--card-bg) 100%);
+  box-shadow:inset 0 1px 0 rgba(255,248,214,.34),inset 0 -1px 0 rgba(216,178,76,.16),0 14px 32px rgba(0,0,0,.32),0 6px 18px rgba(216,178,76,.10);
   display:flex;flex-direction:column;transform-origin:center center;
   isolation:isolate;backface-visibility:hidden;-webkit-backface-visibility:hidden;
   contain:layout style;
@@ -910,12 +960,12 @@ html.light .co-gate-note.failed{color:#a12018}
 }
 .fm-card.scroll-3d-item{
   opacity:0;
-  transform:translate3d(0,32px,0) scale(.95);
-  transition:opacity .56s var(--ease),transform .56s var(--ease),box-shadow .38s var(--ease),border-color .38s var(--ease);
+  transform:translate3d(0,28px,0) scale(.96);
+  transition:opacity .52s var(--ease),transform .52s var(--ease),box-shadow .38s var(--ease),border-color .38s var(--ease);
 }
 @media(hover:hover){
   .fm-card.scroll-3d-item{
-    transform:perspective(1100px) translate3d(0,40px,-52px) rotateX(16deg) scale(.91);
+    transform:perspective(1000px) translate3d(0,34px,-38px) rotateX(12deg) scale(.93);
   }
   .fm-card.is-in-viewport{will-change:transform}
 }
@@ -1434,6 +1484,14 @@ html.light .loc-status.err{color:#b3261e}
             <div class="auth-meta-email" id="authMenuEmail"></div>
           </div>
         </div>
+        <button type="button" class="auth-admin-btn hidden" id="authAdminOrders" role="menuitem">
+          <span>Admin Orders</span>
+          <span aria-hidden="true">&#8594;</span>
+        </button>
+        <a class="auth-admin-btn hidden" id="authStaffOrders" href="./admin.html" role="menuitem">
+          <span>Order Manager</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
         <button type="button" class="auth-signout" id="authSignOut" role="menuitem">Sign out</button>
       </div>
     </div>
@@ -1984,6 +2042,36 @@ html.light .loc-status.err{color:#b3261e}
       <div><strong>Phone &amp; WhatsApp</strong><div id="vPhone"></div></div>
     </div>
     <div class="social-row" id="vSocial"></div>
+  </div>
+</div>
+
+<!-- ADMIN ORDERS MODAL (Verified admin only) -->
+<div class="modal" id="adminOrdersModal" role="dialog" aria-modal="true" aria-label="Admin Orders">
+  <div class="modal-card wide">
+    <div class="modal-head">
+      <h2>Admin Orders</h2>
+      <button type="button" class="close-x" data-close-modal="adminOrdersModal" aria-label="Close">&times;</button>
+    </div>
+    <div class="adm-bar">
+      <div class="adm-tabs" role="tablist" aria-label="Order source filter">
+        <button type="button" class="adm-tab on" data-adm-tab="all" role="tab" aria-selected="true">All</button>
+        <button type="button" class="adm-tab" data-adm-tab="admin" role="tab" aria-selected="false">Admin DB</button>
+        <button type="button" class="adm-tab" data-adm-tab="site" role="tab" aria-selected="false">Website DB</button>
+      </div>
+      <div class="adm-actions">
+        <button type="button" class="upi-mini-btn" id="admRefreshBtn">Refresh</button>
+        <a class="upi-mini-btn" id="adminExternalLink" href="./admin.html">Open Order Manager &#8599;</a>
+      </div>
+    </div>
+    <div class="adm-stats">
+      <div class="adm-stat"><div class="v" id="admStatTotal">0</div><div class="l">Orders</div></div>
+      <div class="adm-stat"><div class="v" id="admStatPending">0</div><div class="l">Pending</div></div>
+      <div class="adm-stat"><div class="v" id="admStatRev">₹0</div><div class="l">Total Value</div></div>
+    </div>
+    <div class="adm-notice hidden" id="admNotice"></div>
+    <div class="adm-list" id="admList">
+      <div class="adm-empty">Open Admin Orders while signed in as the restaurant admin to view live orders.</div>
+    </div>
   </div>
 </div>
 
@@ -4713,13 +4801,15 @@ import {
   collection,
   doc,
   getDoc,
+  getDocs,
   getDocFromServer,
+  query,
+  orderBy,
   limit,
   onSnapshot,
-  query,
   setDoc,
   updateDoc,
-  where,
+  writeBatch,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -4814,29 +4904,32 @@ function renderSignedIn(user) {
 }
 
 try {
-  // User-configured Firebase Web App credentials (resounding-chimera-j4flp)
-  const USER_FIREBASE_CONFIG = {
+  const DEFAULT_FIREBASE_CONFIG = {
     apiKey: "AIzaSyBI0FRcSwZmJIp8_-zGTRRd-JgsKxmZSLg",
     authDomain: "resounding-chimera-j4flp.firebaseapp.com",
     projectId: "resounding-chimera-j4flp",
     storageBucket: "resounding-chimera-j4flp.firebasestorage.app",
     messagingSenderId: "487878084466",
-    appId: "1:487878084466:web:0d9637ac37cd664fcfbfeb"
+    appId: "1:487878084466:web:0d9637ac37cd664fcfbfeb",
+    firestoreDatabaseId: "ai-studio-goldenhoursfamil-b1fd8814-8789-4264-bf39-8fb7e77d6907"
   };
-  let appletMeta = {};
+  let remoteConfig = {};
   try {
     const res = await fetch("./firebase-applet-config.json", { cache: "no-store" });
-    if (res.ok) appletMeta = await res.json();
+    if (res.ok) remoteConfig = await res.json();
   } catch (_) {}
-  const FIRESTORE_DATABASE_ID =
-    appletMeta.firestoreDatabaseId || "ai-studio-goldenhoursfamil-b1fd8814-8789-4264-bf39-8fb7e77d6907";
-  const firebaseConfig = { ...USER_FIREBASE_CONFIG };
+  const firebaseConfig = {
+    ...DEFAULT_FIREBASE_CONFIG,
+    ...remoteConfig,
+    appId: DEFAULT_FIREBASE_CONFIG.appId,
+    firestoreDatabaseId: remoteConfig.firestoreDatabaseId || DEFAULT_FIREBASE_CONFIG.firestoreDatabaseId
+  };
   const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app, FIRESTORE_DATABASE_ID);
+  const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
   const ADMIN_DB_ID = "ai-studio-66431bac-ed98-43fd-ba3a-5a3237ed73d9";
   const ADMIN_ORDERS_COLLECTION = "websiteOrders";
   const PRIMARY_ORDERS_COLLECTION = "orders";
-  const adminDb = (ADMIN_DB_ID && ADMIN_DB_ID !== FIRESTORE_DATABASE_ID)
+  const adminDb = (ADMIN_DB_ID && ADMIN_DB_ID !== firebaseConfig.firestoreDatabaseId)
     ? getFirestore(app, ADMIN_DB_ID)
     : db;
   const auth = getAuth(app);
@@ -4949,11 +5042,17 @@ try {
   }
 
   function buildAdminWebsiteOrderPayload(raw) {
+    if (!raw || typeof raw !== "object") return { error: "Order details are missing." };
     const customerName = clampStr(raw?.customerName || raw?.name, 80);
-    if (!customerName) return null;
+    if (!customerName) return { error: "Please enter your name before placing the order." };
     const rawItems = Array.isArray(raw?.items) ? raw.items : [];
     const items = rawItems.slice(0, 30).map(item => {
-      const unitPriceCents = Number.isFinite(Number(item?.unitPriceCents))
+      const hasExplicitCents =
+        item?.unitPriceCents !== undefined &&
+        item?.unitPriceCents !== null &&
+        item?.unitPriceCents !== "" &&
+        Number.isFinite(Number(item.unitPriceCents));
+      const unitPriceCents = hasExplicitCents
         ? Math.max(0, Math.min(500000, Math.round(Number(item.unitPriceCents))))
         : Math.max(0, Math.min(500000, Math.round((Number(item?.price) || 0) * 100)));
       return {
@@ -4961,10 +5060,10 @@ try {
         quantity: Math.max(1, Math.min(100, Math.round(Number(item?.quantity ?? item?.qty ?? 1)))),
         unitPriceCents,
         station: mapCategoryToStation(item?.cat, item?.station),
-        modifiers: clampStr(item?.modifiers || "", 200)
+        modifiers: clampStr(item?.modifiers || item?.notes || "", 200)
       };
     });
-    if (!items.length) return null;
+    if (!items.length) return { error: "Your cart is empty. Please add at least one item." };
 
     const orderRef = makeAdminOrderRef(raw?.orderId || raw?.id || raw?.orderRef);
     const rawChannel = String(raw?.channel || raw?.orderType || "website").toLowerCase();
@@ -5020,7 +5119,7 @@ try {
   async function syncOrderToFirestore(raw) {
     // 1. Always push to Golden Hour Admin App database (/websiteOrders/{orderRef}) — works for BOTH guests and signed-in users
     const built = buildAdminWebsiteOrderPayload(raw);
-    if (built) {
+    if (built && !built.error) {
       try {
         await setDoc(doc(adminDb, ADMIN_ORDERS_COLLECTION, built.orderRef), built.payload);
         notify("Order sent to Golden Hour Admin App!");
@@ -5080,104 +5179,490 @@ try {
     if (paymentApp) archivePayload.paymentApp = paymentApp;
     if (utr) archivePayload.utr = utr;
 
+    const contactPayload = {
+      orderId,
+      userId: user.uid,
+      customerName: archivePayload.customerName,
+      phone,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    const email = String(raw?.email || user.email || "").trim().slice(0, 254);
+    if (altPhone) contactPayload.altPhone = altPhone;
+    if (email) contactPayload.email = email;
+    if (address) contactPayload.address = address;
+    if (landmark) contactPayload.landmark = landmark;
+
     const path = `${PRIMARY_ORDERS_COLLECTION}/${orderId}`;
     try {
-      await setDoc(doc(db, PRIMARY_ORDERS_COLLECTION, orderId), archivePayload);
+      // Atomically archive /orders/{orderId} and Pass Desk private PII doc /orders/{orderId}/private/contact
+      const batch = writeBatch(db);
+      batch.set(doc(db, PRIMARY_ORDERS_COLLECTION, orderId), archivePayload);
+      batch.set(doc(db, PRIMARY_ORDERS_COLLECTION, orderId, "private", "contact"), contactPayload);
+      await batch.commit();
     } catch (error) {
       try { handleFirestoreError(error, OperationType.CREATE, path); } catch (_) {}
     }
   }
+
+  async function submitGoldenHourOrder(raw) {
+    const built = buildAdminWebsiteOrderPayload(raw);
+    if (!built || built.error) {
+      throw new Error((built && built.error) || "Order details are incomplete.");
+    }
+    try {
+      await setDoc(doc(adminDb, ADMIN_ORDERS_COLLECTION, built.orderRef), built.payload);
+      return { ok: true, orderRef: built.orderRef, itemCount: built.itemCount, subtotalCents: built.subtotalCents };
+    } catch (err) {
+      if (err && err.code === "permission-denied") {
+        throw new Error("Could not submit order. Please double-check your details or use a new order ID.");
+      }
+      throw new Error((err && err.message) || "Failed to send order. Please try again.");
+    }
+  }
+
+  function attachGoldenHourCheckoutForm(formSelector, getCartItems, callbacks = {}) {
+    const form = typeof formSelector === "string" ? document.querySelector(formSelector) : formSelector;
+    if (!form) {
+      console.warn("[GoldenHour] Checkout form not found:", formSelector);
+      return;
+    }
+    let submitting = false;
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (submitting) return;
+      const submitBtn = form.querySelector('button[type="submit"], input[type="submit"]');
+      const originalLabel = submitBtn ? submitBtn.textContent : "";
+      submitting = true;
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Placing Order...";
+      }
+      try {
+        const formData = new FormData(form);
+        const cartItems = typeof getCartItems === "function" ? getCartItems() : [];
+        const result = await submitGoldenHourOrder({
+          customerName: formData.get("customerName") || formData.get("name") || "",
+          phone: formData.get("phone") || "",
+          email: formData.get("email") || "",
+          deliveryAddress: formData.get("deliveryAddress") || formData.get("address") || "",
+          notes: formData.get("notes") || "",
+          channel: formData.get("channel") || "website",
+          items: cartItems
+        });
+        form.reset();
+        if (typeof callbacks.onSuccess === "function") callbacks.onSuccess(result);
+      } catch (err) {
+        if (typeof callbacks.onError === "function") {
+          callbacks.onError(err);
+        } else {
+          console.error("[GoldenHour] Checkout failed:", err);
+        }
+      } finally {
+        submitting = false;
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          if (originalLabel) submitBtn.textContent = originalLabel;
+        }
+      }
+    });
+  }
+
   window.__ghSyncOrderToAdmin = raw => {
     syncOrderToFirestore(raw).catch(() => {});
   };
-  window.saveGoldenHourOrder = async raw => {
-    const built = buildAdminWebsiteOrderPayload(raw);
-    if (!built) throw new Error("Order details are incomplete.");
-    await setDoc(doc(adminDb, ADMIN_ORDERS_COLLECTION, built.orderRef), built.payload);
-    return { ok: true, orderRef: built.orderRef, itemCount: built.itemCount, subtotalCents: built.subtotalCents };
-  };
+  window.saveGoldenHourOrder = submitGoldenHourOrder;
   window.GoldenHourCheckout = {
-    submitOrder: window.saveGoldenHourOrder
+    submitOrder: submitGoldenHourOrder,
+    attachForm: attachGoldenHourCheckoutForm
   };
+
+  const ADMIN_EMAIL = "dhaanshovat.ishaan@gmail.com";
+  const ADMIN_APP_URL = "./admin.html";
+  const authAdminOrders = document.getElementById("authAdminOrders");
+  const adminOrdersModal = document.getElementById("adminOrdersModal");
+  const adminExternalLink = document.getElementById("adminExternalLink");
+  const admRefreshBtn = document.getElementById("admRefreshBtn");
+  const admList = document.getElementById("admList");
+  const admNotice = document.getElementById("admNotice");
+  const admStatTotal = document.getElementById("admStatTotal");
+  const admStatPending = document.getElementById("admStatPending");
+  const admStatRev = document.getElementById("admStatRev");
+  const admTabs = Array.from(document.querySelectorAll("[data-adm-tab]"));
+
+  if (adminExternalLink && (/^https:\/\//i.test(ADMIN_APP_URL) || /^\.\/[a-zA-Z0-9._-]+$/.test(ADMIN_APP_URL))) {
+    adminExternalLink.href = ADMIN_APP_URL;
+    adminExternalLink.classList.remove("hidden");
+  }
 
   let currentUser = null;
   let authReady = false;
   let signInPending = false;
-  let unsubProfile = null;
-  let unsubOrders = null;
-  let orderStatusCache = new Map();
+  let isCurrentAdmin = false;
+  let admFilter = "all";
+  let admRecords = [];
+  let admSiteRows = [];
+  let admExternalRows = [];
+  let admSiteNotice = "";
+  let admExternalNotice = "";
+  let unsubAdmSite = null;
+  let unsubAdmExternal = null;
 
-  function stopRealtimeSync() {
-    if (unsubProfile) { try { unsubProfile(); } catch (_) {} unsubProfile = null; }
-    if (unsubOrders) { try { unsubOrders(); } catch (_) {} unsubOrders = null; }
-    orderStatusCache.clear();
-    window.__ghLiveOrders = [];
+  async function checkIsAdminUser(user) {
+    if (!user || !user.emailVerified) return false;
+    if (String(user.email || "").toLowerCase() === ADMIN_EMAIL) return true;
+    try {
+      const marker = await getDoc(doc(db, "admins", user.uid));
+      return marker.exists();
+    } catch (_) {
+      return false;
+    }
   }
 
-  function startRealtimeSync(user) {
-    stopRealtimeSync();
-    if (!user || !user.emailVerified) return;
+  async function checkIsStaffUser(user) {
+    if (!user || !user.emailVerified || !user.email) return false;
+    try {
+      const emailLower = String(user.email).toLowerCase();
+      const sSnap = await getDoc(doc(db, "staff", emailLower));
+      return sSnap.exists() && sSnap.data()?.active === true;
+    } catch (_) {
+      return false;
+    }
+  }
+  const authStaffOrders = document.getElementById("authStaffOrders");
 
-    // 1. Live profile sync (/users/{uid})
-    const profilePath = `users/${user.uid}`;
-    unsubProfile = onSnapshot(
-      doc(db, "users", user.uid),
-      snap => {
-        if (!snap.exists()) return;
-        const data = snap.data() || {};
-        if (data.displayName && authMenuName) {
-          authMenuName.textContent = data.displayName;
-          if (typeof window.__ghAutoFillUserName === "function") {
-            window.__ghAutoFillUserName(data.displayName);
-          }
-        }
-        if (data.email && authMenuEmail) {
-          authMenuEmail.textContent = data.email;
-        }
-      },
-      error => {
-        try { handleFirestoreError(error, OperationType.GET, profilePath); } catch (_) {}
-      }
-    );
-
-    // 2. Live customer orders sync (/orders filtered by owner UID, bounded to 10 docs)
-    const ordersPath = PRIMARY_ORDERS_COLLECTION;
-    const liveOrdersQuery = query(
-      collection(db, PRIMARY_ORDERS_COLLECTION),
-      where("userId", "==", user.uid),
-      limit(10)
-    );
-    let initialLoad = true;
-    unsubOrders = onSnapshot(
-      liveOrdersQuery,
-      snap => {
-        const docs = [];
-        snap.forEach(d => {
-          const item = { id: d.id, ...(d.data() || {}) };
-          docs.push(item);
-          const prevStatus = orderStatusCache.get(d.id);
-          if (!initialLoad && prevStatus && item.status && prevStatus !== item.status) {
-            const label = String(item.status).charAt(0).toUpperCase() + String(item.status).slice(1);
-            notify(`Order ${item.orderId || d.id} update: ${label}`);
-          }
-          if (item.status) orderStatusCache.set(d.id, item.status);
-        });
-        docs.sort((a, b) => {
-          const ta = a.createdAt?.toMillis?.() || 0;
-          const tb = b.createdAt?.toMillis?.() || 0;
-          return tb - ta;
-        });
-        window.__ghLiveOrders = docs;
-        window.dispatchEvent(new CustomEvent("gh-orders-sync", { detail: { orders: docs } }));
-        initialLoad = false;
-      },
-      error => {
-        try { handleFirestoreError(error, OperationType.LIST, ordersPath); } catch (_) {}
-      }
-    );
+  function toMillis(ts) {
+    if (!ts) return 0;
+    if (typeof ts.toMillis === "function") return ts.toMillis();
+    if (typeof ts.seconds === "number") return ts.seconds * 1000;
+    const d = new Date(ts).getTime();
+    return Number.isFinite(d) ? d : 0;
   }
 
-  onAuthStateChanged(auth, user => {
+  function fmtOrderTime(ms) {
+    if (!ms) return "Just now";
+    try {
+      return new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+    } catch (_) {
+      return "";
+    }
+  }
+
+  function safeTelHref(raw) {
+    const cleaned = String(raw || "").replace(/[^0-9+\- ]/g, "").trim();
+    return cleaned.length >= 6 ? `tel:${cleaned.replace(/\s+/g, "")}` : "";
+  }
+
+  function safeWaHref(rawPhone, oid) {
+    const digits = String(rawPhone || "").replace(/\D/g, "");
+    if (digits.length < 10) return "";
+    const intl = digits.length === 10 ? `91${digits}` : digits;
+    const txt = encodeURIComponent(`Hello! Regarding your Golden Hour's Café order ${oid}.`);
+    return `https://wa.me/${intl}?text=${txt}`;
+  }
+
+  function renderAdminOrders() {
+    if (!admList) return;
+    const filtered = admRecords.filter(r => admFilter === "all" || r.sourceDb === admFilter);
+    const pendingCount = filtered.filter(r => String(r.status || "").toLowerCase() === "pending").length;
+    const totalVal = filtered.reduce((sum, r) => sum + (Number(r.totalInr) || 0), 0);
+    if (admStatTotal) admStatTotal.textContent = String(filtered.length);
+    if (admStatPending) admStatPending.textContent = String(pendingCount);
+    if (admStatRev) admStatRev.textContent = `₹${Math.round(totalVal).toLocaleString("en-IN")}`;
+
+    admList.textContent = "";
+    if (!filtered.length) {
+      const empty = document.createElement("div");
+      empty.className = "adm-empty";
+      empty.textContent = admFilter === "admin"
+        ? "No orders visible in Admin DB (websiteOrders) yet."
+        : (admFilter === "site" ? "No orders in Website DB (orders) yet." : "No orders found yet.");
+      admList.appendChild(empty);
+      return;
+    }
+
+    const STATUS_OPTS = ["pending", "confirmed", "preparing", "ready", "delivered", "cancelled"];
+    filtered.forEach(r => {
+      const card = document.createElement("div");
+      card.className = "adm-card";
+
+      const top = document.createElement("div");
+      top.className = "adm-card-top";
+      const idEl = document.createElement("span");
+      idEl.className = "adm-id";
+      idEl.textContent = r.id;
+      const badges = document.createElement("div");
+      badges.className = "adm-badges";
+      const srcEl = document.createElement("span");
+      srcEl.className = "adm-src";
+      srcEl.textContent = r.sourceDb === "admin" ? "Admin DB" : "Website DB";
+      const stEl = document.createElement("span");
+      const stSafe = STATUS_OPTS.includes(r.status) ? r.status : "pending";
+      stEl.className = `adm-status ${stSafe}`;
+      stEl.textContent = stSafe;
+      badges.append(srcEl, stEl);
+      top.append(idEl, badges);
+
+      const meta = document.createElement("div");
+      meta.className = "adm-meta";
+      meta.textContent = `${r.customerName} • ${fmtOrderTime(r.createdMs)}${r.channel ? ` • ${r.channel}` : ""}`;
+
+      const itemsEl = document.createElement("div");
+      itemsEl.className = "adm-sub";
+      itemsEl.textContent = r.itemsSummary || "Order items";
+
+      const infoParts = [];
+      if (r.phone) infoParts.push(`Phone: ${r.phone}`);
+      if (r.address) infoParts.push(`Address: ${r.address}`);
+      if (r.notes) infoParts.push(r.notes);
+      const infoEl = document.createElement("div");
+      infoEl.className = "adm-sub";
+      infoEl.textContent = infoParts.join(" • ");
+
+      const foot = document.createElement("div");
+      foot.className = "adm-foot";
+      const priceEl = document.createElement("span");
+      priceEl.className = "adm-price";
+      priceEl.textContent = `₹${Math.round(Number(r.totalInr) || 0).toLocaleString("en-IN")}`;
+
+      const ctrl = document.createElement("div");
+      ctrl.className = "adm-ctrl";
+      const tel = safeTelHref(r.phone);
+      if (tel) {
+        const callA = document.createElement("a");
+        callA.className = "upi-mini-btn";
+        callA.href = tel;
+        callA.textContent = "Call";
+        ctrl.appendChild(callA);
+      }
+      const wa = safeWaHref(r.phone, r.id);
+      if (wa) {
+        const waA = document.createElement("a");
+        waA.className = "upi-mini-btn";
+        waA.href = wa;
+        waA.target = "_blank";
+        waA.rel = "noopener";
+        waA.textContent = "WhatsApp";
+        ctrl.appendChild(waA);
+      }
+      if (r.sourceDb === "site") {
+        const sel = document.createElement("select");
+        sel.className = "adm-select";
+        sel.setAttribute("aria-label", `Order status for ${r.id}`);
+        STATUS_OPTS.forEach(opt => {
+          const o = document.createElement("option");
+          o.value = opt;
+          o.textContent = opt.charAt(0).toUpperCase() + opt.slice(1);
+          if (opt === stSafe) o.selected = true;
+          sel.appendChild(o);
+        });
+        sel.addEventListener("change", async () => {
+          const next = sel.value;
+          sel.disabled = true;
+          try {
+            await updateDoc(doc(db, PRIMARY_ORDERS_COLLECTION, r.id), {
+              status: next,
+              updatedAt: serverTimestamp()
+            });
+            r.status = next;
+            renderAdminOrders();
+            notify(`Order ${r.id} marked ${next}.`);
+          } catch (err) {
+            notify("Could not update order status.");
+            try { handleFirestoreError(err, OperationType.UPDATE, `${PRIMARY_ORDERS_COLLECTION}/${r.id}`); } catch (_) {}
+          } finally {
+            sel.disabled = false;
+          }
+        });
+        ctrl.appendChild(sel);
+      }
+
+      foot.append(priceEl, ctrl);
+      card.append(top, meta, itemsEl);
+      if (infoEl.textContent) card.appendChild(infoEl);
+      card.appendChild(foot);
+      admList.appendChild(card);
+    });
+  }
+
+  async function fetchCollectionBounded(targetDb, colName) {
+    try {
+      const q = query(collection(targetDb, colName), orderBy("createdAt", "desc"), limit(50));
+      return { snap: await getDocs(q), error: null };
+    } catch (err) {
+      if (err && (err.code === "failed-precondition" || String(err.message || "").includes("index"))) {
+        try {
+          const q2 = query(collection(targetDb, colName), limit(50));
+          return { snap: await getDocs(q2), error: null };
+        } catch (err2) {
+          return { snap: null, error: err2 };
+        }
+      }
+      return { snap: null, error: err };
+    }
+  }
+
+  function mapSiteOrderDoc(d) {
+    const x = d.data() || {};
+    return {
+      sourceDb: "site",
+      id: String(x.orderId || d.id),
+      customerName: String(x.customerName || "Guest"),
+      phone: String(x.phone || ""),
+      address: [x.address, x.landmark].filter(Boolean).join(", "),
+      channel: String(x.orderType || "delivery"),
+      itemsSummary: String(x.itemsSummary || ""),
+      notes: [x.paymentLabel, x.note].filter(Boolean).join(" • "),
+      totalInr: Number(x.total) || 0,
+      status: String(x.status || "pending").toLowerCase(),
+      createdMs: toMillis(x.createdAt)
+    };
+  }
+
+  function mapAdminOrderDoc(d) {
+    const x = d.data() || {};
+    return {
+      sourceDb: "admin",
+      id: String(x.orderRef || d.id),
+      customerName: String(x.customerName || "Guest"),
+      phone: String(x.phone || ""),
+      address: String(x.deliveryAddress || ""),
+      channel: String(x.channel || "website"),
+      itemsSummary: String(x.itemsSummary || ""),
+      notes: String(x.notes || ""),
+      totalInr: (Number(x.subtotalCents) || 0) / 100,
+      status: String(x.status || "pending").toLowerCase(),
+      createdMs: toMillis(x.createdAt)
+    };
+  }
+
+  function mergeAndRenderAdminOrders() {
+    admRecords = [...admSiteRows, ...admExternalRows].sort((a, b) => b.createdMs - a.createdMs);
+    const notices = [admSiteNotice, admExternalNotice].filter(Boolean);
+    if (admNotice) {
+      if (notices.length) {
+        admNotice.textContent = notices.join(" ");
+        admNotice.classList.remove("hidden");
+      } else {
+        admNotice.textContent = "";
+        admNotice.classList.add("hidden");
+      }
+    }
+    renderAdminOrders();
+  }
+
+  function stopAdminOrdersSync() {
+    if (unsubAdmSite) { unsubAdmSite(); unsubAdmSite = null; }
+    if (unsubAdmExternal) { unsubAdmExternal(); unsubAdmExternal = null; }
+  }
+
+  function startAdminOrdersSync() {
+    stopAdminOrdersSync();
+    if (!isCurrentAdmin || !auth.currentUser || !auth.currentUser.emailVerified) return;
+    admSiteNotice = "";
+    admExternalNotice = "";
+
+    const siteQuery = query(collection(db, PRIMARY_ORDERS_COLLECTION), orderBy("createdAt", "desc"), limit(50));
+    unsubAdmSite = onSnapshot(siteQuery, snap => {
+      admSiteNotice = "";
+      admSiteRows = snap.docs.map(mapSiteOrderDoc);
+      mergeAndRenderAdminOrders();
+    }, err => {
+      admSiteNotice = "Website DB (orders) live sync error (" + (err.code || "error") + ").";
+      mergeAndRenderAdminOrders();
+    });
+
+    if (adminDb !== db) {
+      const adminQuery = query(collection(adminDb, ADMIN_ORDERS_COLLECTION), orderBy("createdAt", "desc"), limit(50));
+      unsubAdmExternal = onSnapshot(adminQuery, snap => {
+        admExternalNotice = "";
+        admExternalRows = snap.docs.map(mapAdminOrderDoc);
+        mergeAndRenderAdminOrders();
+      }, err => {
+        if (err && err.code === "permission-denied") {
+          admExternalNotice = "Admin DB (websiteOrders) allows order submission from the site, while reading is restricted to staff accounts in your Golden Hour Admin App. Showing Website DB orders below.";
+        } else {
+          admExternalNotice = "Admin DB (websiteOrders) live sync error (" + (err.code || "error") + ").";
+        }
+        mergeAndRenderAdminOrders();
+      });
+    }
+  }
+
+  async function loadAdminOrders() {
+    if (!isCurrentAdmin || !auth.currentUser || !auth.currentUser.emailVerified) {
+      notify("Sign in with your verified admin Google account to view orders.");
+      return;
+    }
+    if (admList && !admRecords.length) {
+      admList.textContent = "";
+      const ld = document.createElement("div");
+      ld.className = "adm-empty";
+      ld.textContent = "Loading orders...";
+      admList.appendChild(ld);
+    }
+    if (admNotice) { admNotice.classList.add("hidden"); admNotice.textContent = ""; }
+    if (admRefreshBtn) admRefreshBtn.disabled = true;
+
+    admSiteNotice = "";
+    admExternalNotice = "";
+
+    const [siteRes, adminRes] = await Promise.all([
+      fetchCollectionBounded(db, PRIMARY_ORDERS_COLLECTION),
+      adminDb !== db ? fetchCollectionBounded(adminDb, ADMIN_ORDERS_COLLECTION) : Promise.resolve({ snap: null, error: null })
+    ]);
+
+    if (siteRes.snap) {
+      admSiteRows = siteRes.snap.docs.map(mapSiteOrderDoc);
+    } else if (siteRes.error) {
+      admSiteNotice = "Website DB (orders) could not be loaded (" + (siteRes.error.code || "error") + ").";
+    }
+
+    if (adminRes.snap) {
+      admExternalRows = adminRes.snap.docs.map(mapAdminOrderDoc);
+    } else if (adminRes.error) {
+      if (adminRes.error.code === "permission-denied") {
+        admExternalNotice = "Admin DB (websiteOrders) allows order submission from the site, while reading is restricted to staff accounts in your Golden Hour Admin App. Showing Website DB orders below.";
+      } else {
+        admExternalNotice = "Admin DB (websiteOrders) could not be loaded (" + (adminRes.error.code || "error") + ").";
+      }
+    }
+
+    mergeAndRenderAdminOrders();
+    if (admRefreshBtn) admRefreshBtn.disabled = false;
+  }
+
+  admTabs.forEach(tab => {
+    tab.addEventListener("click", () => {
+      admFilter = tab.dataset.admTab || "all";
+      admTabs.forEach(t => {
+        const on = t === tab;
+        t.classList.toggle("on", on);
+        t.setAttribute("aria-selected", String(on));
+      });
+      renderAdminOrders();
+    });
+  });
+
+  if (admRefreshBtn) {
+    admRefreshBtn.addEventListener("click", () => {
+      loadAdminOrders().catch(() => {});
+    });
+  }
+
+  if (authAdminOrders && adminOrdersModal) {
+    authAdminOrders.addEventListener("click", () => {
+      closeAuthMenu();
+      adminOrdersModal.classList.add("open");
+      if (typeof syncOverlayLock === "function") syncOverlayLock();
+      startAdminOrdersSync();
+    });
+    new MutationObserver(() => {
+      if (!adminOrdersModal.classList.contains("open")) stopAdminOrdersSync();
+    }).observe(adminOrdersModal, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  onAuthStateChanged(auth, async user => {
     authReady = true;
     currentUser = user;
     window.__ghAuthUser = user || null;
@@ -5186,9 +5671,27 @@ try {
       if (typeof window.__ghAutoFillUserName === "function") window.__ghAutoFillUserName(user.displayName);
       if (typeof window.__ghAutoFillUserPhone === "function" && user.phoneNumber) window.__ghAutoFillUserPhone(user.phoneNumber);
       syncUserProfile(user).catch(() => {});
-      startRealtimeSync(user);
+      isCurrentAdmin = await checkIsAdminUser(user);
+      const isCurrentStaff = !isCurrentAdmin && await checkIsStaffUser(user);
+      if (authAdminOrders) authAdminOrders.classList.toggle("hidden", !isCurrentAdmin);
+      if (authStaffOrders) authStaffOrders.classList.toggle("hidden", !(isCurrentAdmin || isCurrentStaff));
+      if (isCurrentAdmin && adminOrdersModal && adminOrdersModal.classList.contains("open")) {
+        startAdminOrdersSync();
+      } else {
+        stopAdminOrdersSync();
+      }
     } else {
-      stopRealtimeSync();
+      stopAdminOrdersSync();
+      isCurrentAdmin = false;
+      admSiteRows = [];
+      admExternalRows = [];
+      admRecords = [];
+      if (authAdminOrders) authAdminOrders.classList.add("hidden");
+      if (authStaffOrders) authStaffOrders.classList.add("hidden");
+      if (adminOrdersModal) {
+        adminOrdersModal.classList.remove("open");
+        if (typeof syncOverlayLock === "function") syncOverlayLock();
+      }
       try { sessionStorage.removeItem(SYNC_KEY); } catch (_) {}
       renderSignedOut();
     }

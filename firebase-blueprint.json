@@ -61,6 +61,53 @@
       },
       "required": ["uid", "role"]
     },
+    "StaffMember": {
+      "title": "Staff Member",
+      "description": "Restaurant staff account granted restricted active-order access by the main admin.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Lowercased Gmail address matching the document ID.",
+          "minLength": 5,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Staff member display name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["staff"],
+          "description": "Fixed restricted role label."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether staff access is currently enabled."
+        },
+        "addedBy": {
+          "type": "string",
+          "description": "Admin UID who added this staff member.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when staff access was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when staff access was last updated."
+        }
+      },
+      "required": ["email", "displayName", "role", "active", "addedBy", "createdAt", "updatedAt"]
+    },
     "Order": {
       "title": "Customer Order",
       "description": "Food order placed from the Golden Hour's Café website and mirrored to the Golden Hour Admin App database.",
@@ -206,6 +253,71 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "OrderContact": {
+      "title": "Order Private Contact",
+      "description": "Private customer PII document stored under /orders/{orderId}/private/contact for Pass Desk compatibility and PII isolation.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "Parent order code matching the parent document ID.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Authenticated customer or creator UID matching the parent order.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Customer full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Primary customer phone number.",
+          "minLength": 10,
+          "maxLength": 20
+        },
+        "altPhone": {
+          "type": "string",
+          "description": "Optional alternate phone number.",
+          "maxLength": 20
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Optional customer email address.",
+          "maxLength": 254
+        },
+        "address": {
+          "type": "string",
+          "description": "Optional delivery address.",
+          "maxLength": 300
+        },
+        "landmark": {
+          "type": "string",
+          "description": "Optional nearby landmark or floor.",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when contact record was created (immutable)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when contact record was last updated."
+        }
+      },
+      "required": ["orderId", "userId", "customerName", "phone", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -217,9 +329,17 @@
       "schema": { "$ref": "#/entities/AdminMember" },
       "description": "Read-only admin role marker managed exclusively via Console / trusted backend."
     },
+    "/staff/{staffEmail}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Restricted staff allowlist managed by the main admin. Staff may only read their own record."
+    },
     "/orders/{orderId}": {
       "schema": { "$ref": "#/entities/Order" },
-      "description": "Customer orders readable by the owning verified customer or verified admin; synced to Golden Hour Admin App database ai-studio-66431bac-ed98-43fd-ba3a-5a3237ed73d9."
+      "description": "Customer orders readable by owner, admin (all), or active staff (active statuses only). Staff may only set status to confirmed/delivered and update kitchen notes."
+    },
+    "/orders/{orderId}/private/contact": {
+      "schema": { "$ref": "#/entities/OrderContact" },
+      "description": "Private customer contact PII sub-document paired with each order for Pass Desk compatibility. Accessible only by the order owner, verified admin, or active staff for active orders."
     }
   }
 }

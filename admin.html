@@ -1,0 +1,2496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Order Manager — Golden Hour's Café</title>
+<meta name="description" content="Browser-based order management web app with Gmail login, real-time sync, and Admin/Staff roles for Golden Hour's Café.">
+<meta name="theme-color" content="#0c0a08">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0a08;
+  --surface:#14110d;
+  --surface-2:#1b1712;
+  --surface-hover:#221c15;
+  --border:rgba(248,236,198,0.11);
+  --border-strong:rgba(216,178,76,0.34);
+  --ink:#f5efe1;
+  --ink-2:#c7bc9f;
+  --ink-muted:#94886d;
+  --accent:#d8b24c;
+  --accent-hi:#edd07a;
+  --accent-ink:#110d05;
+  --accent-soft:rgba(216,178,76,0.12);
+  --ok:#34c77b;
+  --ok-soft:rgba(52,199,123,0.14);
+  --warn:#e5a535;
+  --warn-soft:rgba(229,165,53,0.14);
+  --info:#60a5fa;
+  --info-soft:rgba(96,165,250,0.14);
+  --bad:#ef5a5a;
+  --bad-soft:rgba(239,90,90,0.14);
+  --shadow:0 24px 64px rgba(0,0,0,0.58);
+  --f-display:"Cinzel",Georgia,serif;
+  --f-ui:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,monospace;
+  --sidebar-w:248px;
+  --topbar-h:60px;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+html.light{
+  --bg:#f8f6f1;
+  --surface:#ffffff;
+  --surface-2:#f1ede4;
+  --surface-hover:#ece6d9;
+  --border:rgba(30,24,14,0.10);
+  --border-strong:rgba(154,114,18,0.38);
+  --ink:#1a150e;
+  --ink-2:#4f4534;
+  --ink-muted:#736650;
+  --accent:#9a7212;
+  --accent-hi:#b88a1c;
+  --accent-ink:#ffffff;
+  --accent-soft:rgba(154,114,18,0.10);
+  --ok:#15803d;
+  --ok-soft:rgba(21,128,61,0.10);
+  --warn:#b45309;
+  --warn-soft:rgba(180,83,9,0.10);
+  --info:#1d4ed8;
+  --info-soft:rgba(29,78,216,0.10);
+  --bad:#b91c1c;
+  --bad-soft:rgba(185,28,28,0.10);
+  --shadow:0 20px 48px rgba(24,18,10,0.14);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;height:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:var(--f-ui);
+  font-size:14px;
+  line-height:1.5;
+  letter-spacing:0.01em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+html.light body{letter-spacing:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.tnum{font-variant-numeric:tabular-nums}
+.hidden{display:none !important}
+.nowrap{white-space:nowrap;flex-shrink:0}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Auth Gate */
+.gate{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+  background:radial-gradient(circle at 50% 0%,var(--accent-soft),transparent 52%),var(--bg);
+}
+.gate-card{
+  width:100%;
+  max-width:440px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:32px 28px;
+}
+.gate-brand{
+  font-family:var(--f-display);
+  font-size:20px;
+  font-weight:700;
+  color:var(--accent);
+  letter-spacing:0.06em;
+  margin:0 0 6px;
+}
+.gate-title{
+  font-size:24px;
+  font-weight:600;
+  margin:0 0 10px;
+  text-wrap:balance;
+}
+.gate-desc{
+  font-size:14px;
+  color:var(--ink-2);
+  margin:0 0 24px;
+  line-height:1.6;
+}
+.gate-actions{display:flex;flex-direction:column;gap:10px}
+.gate-foot{
+  margin-top:20px;
+  padding-top:16px;
+  border-top:1px solid var(--border);
+  font-size:12px;
+  color:var(--ink-muted);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:42px;
+  padding:8px 16px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+  white-space:nowrap;
+  flex-shrink:0;
+  transition:background-color 160ms var(--ease),border-color 160ms var(--ease),color 160ms var(--ease),opacity 160ms var(--ease);
+}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+.btn-primary{
+  background:var(--accent);
+  color:var(--accent-ink);
+  border:1px solid var(--accent);
+}
+.btn-primary:hover:not(:disabled){background:var(--accent-hi);border-color:var(--accent-hi)}
+.btn-ok{
+  background:var(--ok-soft);
+  color:var(--ok);
+  border:1px solid transparent;
+}
+.btn-ok:hover:not(:disabled){border-color:var(--ok)}
+.btn-ghost{
+  background:transparent;
+  color:var(--ink);
+  border:1px solid var(--border);
+}
+.btn-ghost:hover:not(:disabled){background:var(--surface-hover);border-color:var(--border-strong)}
+.btn-danger{
+  background:var(--bad-soft);
+  color:var(--bad);
+  border:1px solid transparent;
+}
+.btn-danger:hover:not(:disabled){border-color:var(--bad)}
+.btn-sm{min-height:36px;padding:6px 12px;font-size:12px}
+.btn-icon{min-height:40px;min-width:40px;padding:8px;border:1px solid var(--border);border-radius:8px;color:var(--ink-2);display:inline-flex;align-items:center;justify-content:center}
+.btn-icon:hover{background:var(--surface-hover);color:var(--ink)}
+
+/* Shell */
+.shell{display:flex;min-height:100vh}
+.sidebar{
+  width:var(--sidebar-w);
+  flex-shrink:0;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  position:sticky;
+  top:0;
+  height:100vh;
+  z-index:30;
+}
+.sb-brand{
+  height:var(--topbar-h);
+  padding:0 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+}
+.sb-wordmark{
+  font-family:var(--f-display);
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:0.06em;
+  color:var(--accent);
+  white-space:nowrap;
+}
+.sb-nav{
+  padding:16px 12px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  flex:1;
+  overflow-y:auto;
+}
+.nav-item{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:44px;
+  padding:9px 12px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:500;
+  color:var(--ink-2);
+  text-align:left;
+  white-space:nowrap;
+  transition:background-color 150ms var(--ease),color 150ms var(--ease);
+}
+.nav-item:hover{background:var(--surface-hover);color:var(--ink)}
+.nav-item.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.nav-label{display:inline-flex;align-items:center;gap:10px;min-width:0}
+.nav-count{font-family:var(--f-mono);font-size:12px;color:var(--ink-muted);font-variant-numeric:tabular-nums}
+.nav-item.active .nav-count{color:var(--accent)}
+
+.sb-section{
+  padding:12px;
+  border-top:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.sb-toggle{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  min-height:40px;
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:13px;
+  color:var(--ink-2);
+  width:100%;
+  text-align:left;
+}
+.sb-toggle:hover{background:var(--surface-hover);color:var(--ink)}
+.switch{
+  width:34px;height:20px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border);
+  position:relative;flex-shrink:0;transition:background-color 160ms var(--ease),border-color 160ms var(--ease);
+}
+.switch::after{
+  content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;
+  background:var(--ink-muted);transition:transform 160ms var(--ease),background-color 160ms var(--ease);
+}
+.switch.on{background:var(--accent-soft);border-color:var(--accent)}
+.switch.on::after{transform:translateX(14px);background:var(--accent)}
+
+.sb-user{
+  padding:12px 14px;
+  border-top:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.user-row{display:flex;align-items:center;gap:10px;min-width:0}
+.avatar{
+  width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent);
+  display:grid;place-items:center;font-size:13px;font-weight:700;flex-shrink:0;overflow:hidden;
+  border:1px solid var(--border);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+.user-meta{min-width:0;flex:1}
+.user-name{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-role{font-size:11px;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Main */
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{
+  height:var(--topbar-h);
+  padding:0 24px;
+  border-bottom:1px solid var(--border);
+  background:var(--bg);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  position:sticky;
+  top:0;
+  z-index:20;
+}
+.tb-left{display:flex;align-items:center;gap:12px;min-width:0}
+.tb-menu{display:none}
+.breadcrumb{
+  display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.breadcrumb strong{color:var(--ink);font-weight:600}
+.tb-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}
+
+.content{padding:24px;max-width:1360px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+
+/* Offline & Notice banners */
+.offline-bar{
+  padding:10px 16px;
+  border-radius:8px;
+  border:1px solid var(--warn);
+  background:var(--warn-soft);
+  color:var(--warn);
+  font-size:13px;
+  font-weight:500;
+}
+.notice{
+  padding:12px 16px;
+  border-radius:8px;
+  border:1px solid var(--border-strong);
+  background:var(--accent-soft);
+  color:var(--ink);
+  font-size:13px;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+
+/* KPI Strip */
+.kpis{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+}
+.kpi{padding:16px 20px;border-right:1px solid var(--border)}
+.kpi:last-child{border-right:0}
+.kpi-label{font-size:12px;color:var(--ink-muted);margin-bottom:4px}
+.kpi-value{font-family:var(--f-mono);font-size:22px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.2}
+.kpi-sub{font-size:12px;color:var(--ink-muted);margin-top:4px}
+
+/* Toolbar */
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.tb-group{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+.search-wrap{position:relative;flex:1;min-width:220px;max-width:340px}
+.search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink-muted);pointer-events:none}
+.input,.select,.textarea{
+  width:100%;
+  min-height:42px;
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid var(--border);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:13px;
+  transition:border-color 150ms var(--ease);
+}
+.input:hover,.select:hover,.textarea:hover{border-color:var(--border-strong)}
+.input:focus,.select:focus,.textarea:focus{border-color:var(--accent);outline:none}
+.search-input{padding-left:36px}
+.select-compact{width:auto;min-width:140px}
+.textarea{min-height:84px;resize:vertical}
+
+/* Segmented Filter Tabs */
+.seg-tabs{
+  display:flex;
+  align-items:center;
+  gap:2px;
+  padding:3px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:8px;
+  overflow-x:auto;
+  max-width:100%;
+}
+.seg-tab{
+  padding:6px 12px;
+  min-height:34px;
+  border-radius:6px;
+  font-size:12px;
+  font-weight:500;
+  color:var(--ink-2);
+  white-space:nowrap;
+  flex-shrink:0;
+  transition:background-color 150ms var(--ease),color 150ms var(--ease);
+}
+.seg-tab:hover{color:var(--ink)}
+.seg-tab.active{background:var(--accent);color:var(--accent-ink);font-weight:600}
+
+/* Data Table */
+.table-wrap{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+}
+.table-scroll{overflow-x:auto}
+table.orders{
+  width:100%;
+  border-collapse:collapse;
+  min-width:740px;
+}
+table.orders th{
+  text-align:left;
+  font-size:12px;
+  font-weight:600;
+  color:var(--ink-muted);
+  padding:11px 16px;
+  border-bottom:1px solid var(--border);
+  background:var(--surface-2);
+  white-space:nowrap;
+}
+table.orders th.num,table.orders td.num{text-align:right}
+table.orders td{
+  padding:12px 16px;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+  vertical-align:middle;
+}
+table.orders tbody tr:last-child td{border-bottom:0}
+table.orders tbody tr.row-click{cursor:pointer;transition:background-color 120ms var(--ease)}
+table.orders tbody tr.row-click:hover{background:var(--surface-hover)}
+.cell-primary{font-weight:600;color:var(--ink)}
+.cell-sub{font-size:12px;color:var(--ink-muted);margin-top:2px}
+.cell-items{max-width:260px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+
+/* Status text */
+.status-txt{font-size:12px;font-weight:600;text-transform:capitalize;white-space:nowrap}
+.st-pending{color:var(--warn)}
+.st-confirmed{color:var(--info)}
+.st-preparing{color:var(--accent)}
+.st-ready{color:var(--ok)}
+.st-delivered{color:var(--ink-2)}
+.st-cancelled{color:var(--bad)}
+
+/* Skeleton & Empty */
+.skel-row{
+  display:grid;
+  grid-template-columns:120px 1.2fr 1.6fr 90px 90px 110px 90px;
+  gap:16px;
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+  align-items:center;
+}
+.skel-row:last-child{border-bottom:0}
+.skel-bar{height:12px;border-radius:4px;background:var(--surface-2);opacity:0.75}
+.empty{
+  padding:48px 24px;
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+.empty h3{margin:0;font-size:16px;font-weight:600}
+.empty p{margin:0;font-size:13px;color:var(--ink-muted);max-width:400px}
+
+/* Kitchen Queue Board */
+.queue-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px;
+  align-items:start;
+}
+.queue-col{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+.queue-head{
+  padding:12px 16px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:13px;
+  font-weight:600;
+}
+.queue-body{display:flex;flex-direction:column}
+.q-item{
+  padding:14px 16px;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.q-item:last-child{border-bottom:0}
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.q-items{font-size:12px;color:var(--ink-2);line-height:1.5}
+.q-note{font-size:12px;color:var(--accent);line-height:1.4}
+.q-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding-top:4px}
+.q-btns{display:flex;gap:6px;flex-wrap:wrap}
+.q-empty{padding:24px 16px;font-size:12px;color:var(--ink-muted);text-align:center}
+
+/* Summary & Staff Panels */
+.summary-grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:20px;
+}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:20px;
+}
+.panel h2{margin:0 0 6px;font-size:15px;font-weight:600}
+.panel-desc{margin:0 0 16px;font-size:13px;color:var(--ink-muted)}
+.bar-list{display:flex;flex-direction:column;gap:12px}
+.bar-row{display:flex;flex-direction:column;gap:5px}
+.bar-meta{display:flex;justify-content:space-between;font-size:13px}
+.bar-track{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:3px}
+.kv-table{width:100%;border-collapse:collapse}
+.kv-table td,.kv-table th{padding:10px 8px;border-bottom:1px solid var(--border);font-size:13px;vertical-align:middle}
+.kv-table tr:last-child td{border-bottom:0}
+.kv-table th{text-align:left;color:var(--ink-muted);font-weight:500}
+.kv-table td.num,.kv-table th.num{text-align:right;font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.staff-form{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end;margin-bottom:20px}
+
+/* Drawer & Modal */
+.backdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,0.62);z-index:50;
+  opacity:0;pointer-events:none;transition:opacity 180ms var(--ease);
+}
+.backdrop.open{opacity:1;pointer-events:auto}
+.drawer{
+  position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);
+  background:var(--surface);border-left:1px solid var(--border);
+  box-shadow:var(--shadow);z-index:60;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform 200ms var(--ease);
+}
+.drawer.open{transform:translateX(0)}
+.dr-head{
+  padding:18px 20px;border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.dr-title{margin:0;font-family:var(--f-mono);font-size:17px;font-weight:600}
+.dr-meta{font-size:12px;color:var(--ink-muted);margin-top:4px}
+.dr-body{padding:20px;overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:20px}
+.dr-sec{display:flex;flex-direction:column;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--border)}
+.dr-sec:last-child{border-bottom:0;padding-bottom:0}
+.dr-sec-title{font-size:12px;font-weight:600;color:var(--ink-muted)}
+.dr-row{display:flex;justify-content:space-between;gap:12px;font-size:13px}
+.dr-row-muted{color:var(--ink-2)}
+.dr-actions{display:flex;flex-wrap:wrap;gap:8px}
+.dr-foot{padding:16px 20px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:10px}
+
+.modal{
+  position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
+  padding:20px;background:rgba(0,0,0,0.68);opacity:0;pointer-events:none;transition:opacity 180ms var(--ease);
+}
+.modal.open{opacity:1;pointer-events:auto}
+.modal-card{
+  width:min(600px,100%);max-height:90vh;overflow-y:auto;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;
+}
+.modal-card.sm{width:min(420px,100%)}
+.m-head{
+  padding:18px 22px;border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.m-head h2{margin:0;font-size:17px;font-weight:600}
+.m-body{padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.m-foot{
+  padding:14px 22px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:flex-end;gap:10px;
+}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1 / -1}
+.field label{font-size:12px;font-weight:500;color:var(--ink-2)}
+.line-items{display:flex;flex-direction:column;gap:8px}
+.line-item-row{display:grid;grid-template-columns:1fr 72px 92px 40px;gap:8px;align-items:center}
+.tot-strip{
+  display:flex;justify-content:space-between;align-items:center;
+  padding-top:12px;border-top:1px solid var(--border);font-size:14px;font-weight:600;
+}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:20px;right:20px;z-index:90;
+  background:var(--surface-2);color:var(--ink);border:1px solid var(--border-strong);
+  padding:10px 16px;border-radius:8px;font-size:13px;font-weight:500;
+  box-shadow:var(--shadow);opacity:0;transform:translateY(8px);pointer-events:none;
+  transition:opacity 180ms var(--ease),transform 180ms var(--ease);
+}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* Print Receipt */
+.print-receipt{display:none}
+@media print{
+  body{background:#fff !important;color:#000 !important}
+  .shell,.gate,.backdrop,.drawer,.modal,.toast{display:none !important}
+  .print-receipt{display:block !important;font-family:"JetBrains Mono",monospace;padding:12mm;max-width:80mm;margin:0 auto;color:#000}
+  .print-receipt h1{font-size:16px;margin:0 0 4px;text-align:center}
+  .print-receipt p{margin:3px 0;font-size:11px}
+  .print-receipt hr{border:0;border-top:1px dashed #333;margin:8px 0}
+  .print-receipt table{width:100%;border-collapse:collapse;font-size:11px}
+  .print-receipt td{padding:3px 0;vertical-align:top}
+  .print-receipt td.r{text-align:right}
+}
+
+/* Responsive */
+.sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.56);z-index:25}
+@media (max-width:1100px){
+  .queue-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .summary-grid{grid-template-columns:1fr}
+}
+@media (max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;bottom:0;transform:translateX(-100%);transition:transform 200ms var(--ease)}
+  .sidebar.open{transform:translateX(0)}
+  .sb-overlay.open{display:block}
+  .tb-menu{display:inline-flex}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi:nth-child(2){border-right:0}
+  .kpi:nth-child(1),.kpi:nth-child(2){border-bottom:1px solid var(--border)}
+  .staff-form{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .topbar{padding:0 14px}
+  .content{padding:16px 14px}
+  .queue-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .line-item-row{grid-template-columns:1fr 62px 78px 40px}
+  .kpis{grid-template-columns:1fr}
+  .kpi{border-right:0 !important;border-bottom:1px solid var(--border)}
+  .kpi:last-child{border-bottom:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+
+<!-- Auth Gate -->
+<main class="gate" id="authGate">
+  <div class="gate-card">
+    <p class="gate-brand">Golden Hour's Café</p>
+    <h1 class="gate-title" id="gateTitle">Order Manager</h1>
+    <p class="gate-desc" id="gateDesc">Sign in with your Gmail account directly in any browser—no app download required. The main admin gets full control, and staff members can manage active orders, mark them Confirmed or Delivered, and add kitchen notes.</p>
+    <div class="gate-actions">
+      <button type="button" class="btn btn-primary" id="gateSignInBtn">Sign in with Google</button>
+      <button type="button" class="btn btn-ghost hidden" id="gateSignOutBtn">Sign out</button>
+      <a href="./index.html" class="btn btn-ghost">Back to Website</a>
+    </div>
+    <div class="gate-foot">
+      <span>Runs in any web browser</span>
+      <button type="button" class="btn-sm" style="color:var(--ink-muted)" id="gateThemeBtn">Light mode</button>
+    </div>
+  </div>
+</main>
+
+<!-- Main Workspace Shell -->
+<div class="shell hidden" id="appShell">
+  <div class="sb-overlay" id="sbOverlay"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="Order Manager Navigation">
+    <div class="sb-brand">
+      <a href="./admin.html" class="sb-wordmark">Golden Hour's</a>
+      <button type="button" class="btn-icon tb-menu" id="sbCloseBtn" aria-label="Close navigation">&times;</button>
+    </div>
+
+    <nav class="sb-nav">
+      <button type="button" class="nav-item active" data-view="orders">
+        <span class="nav-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span id="navOrdersLabel">Orders</span>
+        </span>
+        <span class="nav-count" id="navCountOrders">0</span>
+      </button>
+      <button type="button" class="nav-item" data-view="queue">
+        <span class="nav-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="6" height="16" rx="1"/><rect x="10" y="4" width="6" height="11" rx="1"/><rect x="17" y="4" width="4" height="7" rx="1"/></svg>
+          Kitchen Queue
+        </span>
+        <span class="nav-count" id="navCountQueue">0</span>
+      </button>
+      <button type="button" class="nav-item admin-only" data-view="summary">
+        <span class="nav-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+          Summary
+        </span>
+      </button>
+      <button type="button" class="nav-item admin-only" data-view="staff">
+        <span class="nav-label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Staff
+        </span>
+        <span class="nav-count" id="navCountStaff">0</span>
+      </button>
+    </nav>
+
+    <div class="sb-section">
+      <button type="button" class="sb-toggle" id="liveToggleBtn" aria-pressed="true">
+        <span>Real-time sync</span>
+        <span class="switch on" id="liveSwitch" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="sb-toggle" id="themeToggleBtn">
+        <span id="themeLabel">Light mode</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      </button>
+      <a href="./index.html" class="sb-toggle">
+        <span>Open website</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+
+    <div class="sb-user">
+      <div class="user-row">
+        <div class="avatar" id="userAvatar">A</div>
+        <div class="user-meta">
+          <div class="user-name" id="userName">Admin</div>
+          <div class="user-role" id="userRole">Main Admin</div>
+        </div>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="signOutBtn" style="width:100%">Sign out</button>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div class="tb-left">
+        <button type="button" class="btn-icon tb-menu" id="sbOpenBtn" aria-label="Open navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="breadcrumb">
+          <span>Order Manager</span>
+          <span aria-hidden="true">/</span>
+          <strong id="viewBreadcrumb">Orders</strong>
+        </div>
+      </div>
+      <div class="tb-actions">
+        <button type="button" class="btn btn-ghost" id="refreshBtn">Refresh</button>
+        <button type="button" class="btn btn-primary admin-only" id="newOrderBtn">New Order</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="offline-bar hidden" id="offlineBanner" role="status">
+        You are offline. Showing cached app shell — live order updates resume automatically when reconnected.
+      </div>
+
+      <div class="notice hidden" id="noticeBanner" role="status">
+        <span id="noticeText"></span>
+        <button type="button" class="btn-sm" id="noticeDismiss" aria-label="Dismiss notice" style="color:var(--ink-muted)">Dismiss</button>
+      </div>
+
+      <!-- KPI Strip -->
+      <section class="kpis" id="kpiStrip" aria-label="Order totals">
+        <div class="kpi">
+          <div class="kpi-label" id="kpiTotalLabel">Loaded orders</div>
+          <div class="kpi-value" id="kpiTotal">0</div>
+          <div class="kpi-sub" id="kpiTotalSub">Synced in real time</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Active queue</div>
+          <div class="kpi-value" id="kpiActive">0</div>
+          <div class="kpi-sub">Pending, confirmed, preparing, ready</div>
+        </div>
+        <div class="kpi admin-only">
+          <div class="kpi-label">Open order value</div>
+          <div class="kpi-value" id="kpiOpenVal">₹0</div>
+          <div class="kpi-sub">Active orders awaiting completion</div>
+        </div>
+        <div class="kpi admin-only">
+          <div class="kpi-label">Completed value</div>
+          <div class="kpi-value" id="kpiDoneVal">₹0</div>
+          <div class="kpi-sub">Delivered orders in current list</div>
+        </div>
+      </section>
+
+      <!-- VIEW: ORDERS -->
+      <section id="viewOrders" aria-label="Orders list">
+        <div class="toolbar">
+          <div class="tb-group" style="flex:1">
+            <div class="search-wrap">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+              <label for="searchInput" class="sr-only">Search orders</label>
+              <input type="search" id="searchInput" class="input search-input" placeholder="Search ID, name, phone, or item">
+            </div>
+            <label for="sourceFilter" class="sr-only">Filter by source</label>
+            <select id="sourceFilter" class="select select-compact admin-only">
+              <option value="all">All sources</option>
+              <option value="site">Website DB</option>
+              <option value="admin">Admin DB</option>
+            </select>
+          </div>
+          <div class="tb-group admin-only">
+            <button type="button" class="btn btn-ghost" id="exportCsvBtn">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="seg-tabs" role="tablist" aria-label="Filter by status" id="statusTabs" style="margin-top:12px">
+          <button type="button" class="seg-tab active" data-status="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="seg-tab" data-status="pending" role="tab" aria-selected="false">Pending</button>
+          <button type="button" class="seg-tab" data-status="confirmed" role="tab" aria-selected="false">Confirmed</button>
+          <button type="button" class="seg-tab" data-status="preparing" role="tab" aria-selected="false">Preparing</button>
+          <button type="button" class="seg-tab" data-status="ready" role="tab" aria-selected="false">Ready</button>
+          <button type="button" class="seg-tab admin-only" data-status="delivered" role="tab" aria-selected="false">Delivered</button>
+          <button type="button" class="seg-tab admin-only" data-status="cancelled" role="tab" aria-selected="false">Cancelled</button>
+        </div>
+
+        <div class="table-wrap" style="margin-top:14px">
+          <div id="ordersSkeleton">
+            <div class="skel-row"><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div></div>
+            <div class="skel-row"><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div></div>
+            <div class="skel-row"><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div></div>
+            <div class="skel-row"><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div><div class="skel-bar"></div></div>
+          </div>
+          <div class="table-scroll hidden" id="ordersTableWrap">
+            <table class="orders">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Items</th>
+                  <th>Source</th>
+                  <th>Status</th>
+                  <th>Placed</th>
+                  <th class="num">Total</th>
+                </tr>
+              </thead>
+              <tbody id="ordersTbody"></tbody>
+            </table>
+          </div>
+          <div class="empty hidden" id="ordersEmpty">
+            <h3>No orders match</h3>
+            <p id="ordersEmptyText">New orders placed on the website sync here automatically in real time.</p>
+            <button type="button" class="btn btn-primary admin-only" id="emptyNewOrderBtn">New Order</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: KITCHEN QUEUE -->
+      <section id="viewQueue" class="hidden" aria-label="Kitchen queue">
+        <div class="queue-grid" id="queueGrid"></div>
+      </section>
+
+      <!-- VIEW: SUMMARY (Admin only) -->
+      <section id="viewSummary" class="hidden" aria-label="Order summary">
+        <div class="summary-grid" id="summaryGrid"></div>
+      </section>
+
+      <!-- VIEW: STAFF MANAGEMENT (Admin only) -->
+      <section id="viewStaff" class="hidden" aria-label="Staff access management">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px">
+            <div>
+              <h2>Staff access</h2>
+              <p class="panel-desc" style="margin-bottom:0">Add a staff member's Gmail address and share the portal link. Staff sign in directly in any browser to view active orders, mark orders Confirmed or Delivered, and add kitchen notes—with no permission to modify items, prices, or delete orders.</p>
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" id="copyPortalLinkBtn">Copy portal link</button>
+          </div>
+          <form class="staff-form" id="staffForm">
+            <div class="field">
+              <label for="stEmail">Staff Gmail address</label>
+              <input type="email" id="stEmail" class="input" required maxlength="254" placeholder="kitchen@gmail.com">
+            </div>
+            <div class="field">
+              <label for="stName">Display name</label>
+              <input type="text" id="stName" class="input" required maxlength="120" placeholder="Chef / Staff name">
+            </div>
+            <button type="submit" class="btn btn-primary" id="stAddBtn">Add staff</button>
+          </form>
+          <p id="stError" class="hidden" style="margin:0 0 12px;color:var(--bad);font-size:13px"></p>
+
+          <div class="table-scroll">
+            <table class="kv-table" style="min-width:520px">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Gmail</th>
+                  <th>Access</th>
+                  <th class="num">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="staffTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Order Detail Drawer -->
+<div class="backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="drTitle">
+  <div class="dr-head">
+    <div>
+      <h2 class="dr-title" id="drTitle">Order</h2>
+      <div class="dr-meta" id="drMeta"></div>
+    </div>
+    <button type="button" class="btn-icon" id="drCloseBtn" aria-label="Close order details">&times;</button>
+  </div>
+  <div class="dr-body" id="drBody"></div>
+  <div class="dr-foot" id="drFoot"></div>
+</aside>
+
+<!-- New Order Modal (Admin only) -->
+<div class="modal" id="newOrderModal" role="dialog" aria-modal="true" aria-labelledby="newOrderTitle">
+  <div class="modal-card">
+    <div class="m-head">
+      <h2 id="newOrderTitle">Log Manual Order</h2>
+      <button type="button" class="btn-icon" id="newOrderCloseBtn" aria-label="Close new order form">&times;</button>
+    </div>
+    <form id="newOrderForm">
+      <div class="m-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="moName">Customer name</label>
+            <input type="text" id="moName" class="input" required maxlength="80" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label for="moPhone">Phone number</label>
+            <input type="tel" id="moPhone" class="input" required minlength="10" maxlength="20" placeholder="10-digit mobile">
+          </div>
+          <div class="field">
+            <label for="moType">Order type</label>
+            <select id="moType" class="select">
+              <option value="pickup">Pickup / Counter</option>
+              <option value="delivery">Delivery</option>
+              <option value="dinein">Dine-in</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="moPay">Payment method</label>
+            <select id="moPay" class="select">
+              <option value="Cash on Delivery">Cash / Counter</option>
+              <option value="UPI">UPI</option>
+              <option value="Card">Card</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="moAddress">Delivery address (optional)</label>
+            <input type="text" id="moAddress" class="input" maxlength="240" placeholder="Street, landmark, area">
+          </div>
+          <div class="field full">
+            <label for="moNote">Kitchen note (optional)</label>
+            <input type="text" id="moNote" class="input" maxlength="240" placeholder="Spice preference, allergies, table number">
+          </div>
+        </div>
+
+        <div class="field">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <label>Items</label>
+            <button type="button" class="btn btn-ghost btn-sm" id="addLineBtn">Add item</button>
+          </div>
+          <div class="line-items" id="lineItemsWrap"></div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="moGst">GST (₹)</label>
+            <input type="number" id="moGst" class="input tnum" min="0" step="1" value="0">
+          </div>
+          <div class="field">
+            <label for="moFee">Packing / delivery fee (₹)</label>
+            <input type="number" id="moFee" class="input tnum" min="0" step="1" value="0">
+          </div>
+        </div>
+
+        <div class="tot-strip">
+          <span>Order total</span>
+          <span class="mono" id="moTotalPreview">₹0</span>
+        </div>
+        <p id="moError" class="hidden" style="margin:0;color:var(--bad);font-size:13px"></p>
+      </div>
+      <div class="m-foot">
+        <button type="button" class="btn btn-ghost" id="newOrderCancelBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="moSubmitBtn">Create Order</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete Confirmation Modal (Admin only) -->
+<div class="modal" id="deleteModal" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+  <div class="modal-card sm">
+    <div class="m-head">
+      <h2 id="delTitle">Delete order</h2>
+      <button type="button" class="btn-icon" id="delCloseBtn" aria-label="Cancel delete">&times;</button>
+    </div>
+    <div class="m-body">
+      <p style="margin:0;color:var(--ink-2);font-size:14px" id="delMsg">This permanently removes the order record.</p>
+    </div>
+    <div class="m-foot">
+      <button type="button" class="btn btn-ghost" id="delCancelBtn">Cancel</button>
+      <button type="button" class="btn btn-danger" id="delConfirmBtn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Printable Receipt Area -->
+<div class="print-receipt" id="printReceipt" aria-hidden="true"></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  onAuthStateChanged,
+  signInWithPopup,
+  signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  getDoc,
+  getDocs,
+  getDocFromServer,
+  query,
+  where,
+  orderBy,
+  limit,
+  onSnapshot,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  writeBatch,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const ADMIN_EMAIL = "dhaanshovat.ishaan@gmail.com";
+const ADMIN_DB_ID = "ai-studio-66431bac-ed98-43fd-ba3a-5a3237ed73d9";
+const PRIMARY_ORDERS_COL = "orders";
+const ADMIN_ORDERS_COL = "websiteOrders";
+const STAFF_COL = "staff";
+const ACTIVE_STATUSES = ["pending", "confirmed", "preparing", "ready"];
+const STATUS_LIST = ["pending", "confirmed", "preparing", "ready", "delivered", "cancelled"];
+const QUERY_LIMIT = 100;
+const NEXT_ADMIN_STATUS = {
+  pending: { status: "confirmed", label: "Confirm" },
+  confirmed: { status: "preparing", label: "Start preparing" },
+  preparing: { status: "ready", label: "Mark ready" },
+  ready: { status: "delivered", label: "Mark delivered" }
+};
+const THEME_KEY = "gh_admin_theme_v1";
+
+const el = id => document.getElementById(id);
+const toastEl = el("toast");
+let toastTimer = null;
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
+}
+
+/* Online / Offline indicator */
+function syncOnlineState() {
+  el("offlineBanner").classList.toggle("hidden", navigator.onLine);
+}
+window.addEventListener("online", syncOnlineState);
+window.addEventListener("offline", syncOnlineState);
+syncOnlineState();
+
+/* Copy browser portal link for sharing with staff */
+el("copyPortalLinkBtn").addEventListener("click", async () => {
+  const url = `${window.location.origin}${window.location.pathname}`;
+  try {
+    await navigator.clipboard.writeText(url);
+    showToast("Order Manager link copied.");
+  } catch (_) {
+    showToast(url);
+  }
+});
+
+/* Theme */
+function applyTheme(mode) {
+  const light = mode === "light";
+  document.documentElement.classList.toggle("light", light);
+  el("themeLabel").textContent = light ? "Dark mode" : "Light mode";
+  el("gateThemeBtn").textContent = light ? "Dark mode" : "Light mode";
+  try { localStorage.setItem(THEME_KEY, mode); } catch (_) {}
+}
+applyTheme((() => { try { return localStorage.getItem(THEME_KEY) || "dark"; } catch (_) { return "dark"; } })());
+el("themeToggleBtn").addEventListener("click", () => applyTheme(document.documentElement.classList.contains("light") ? "dark" : "light"));
+el("gateThemeBtn").addEventListener("click", () => applyTheme(document.documentElement.classList.contains("light") ? "dark" : "light"));
+
+/* Sidebar mobile drawer */
+const sidebar = el("sidebar");
+const sbOverlay = el("sbOverlay");
+function setSidebarOpen(open) {
+  sidebar.classList.toggle("open", open);
+  sbOverlay.classList.toggle("open", open);
+}
+el("sbOpenBtn").addEventListener("click", () => setSidebarOpen(true));
+el("sbCloseBtn").addEventListener("click", () => setSidebarOpen(false));
+sbOverlay.addEventListener("click", () => setSidebarOpen(false));
+
+/* Helpers */
+function fmtInr(n) {
+  return "₹" + Math.round(Number(n) || 0).toLocaleString("en-IN");
+}
+function toMs(ts) {
+  if (!ts) return 0;
+  if (typeof ts.toMillis === "function") return ts.toMillis();
+  if (typeof ts.seconds === "number") return ts.seconds * 1000;
+  const d = new Date(ts).getTime();
+  return Number.isFinite(d) ? d : 0;
+}
+function fmtTime(ms) {
+  if (!ms) return "Just now";
+  try {
+    return new Date(ms).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" });
+  } catch (_) { return ""; }
+}
+function safeTel(raw) {
+  const cleaned = String(raw || "").replace(/[^0-9+\- ]/g, "").trim();
+  return cleaned.length >= 6 ? `tel:${cleaned.replace(/\s+/g, "")}` : "";
+}
+function safeWa(rawPhone, oid) {
+  const digits = String(rawPhone || "").replace(/\D/g, "");
+  if (digits.length < 10) return "";
+  const intl = digits.length === 10 ? `91${digits}` : digits;
+  return `https://wa.me/${intl}?text=${encodeURIComponent(`Hello! Update regarding your Golden Hour's Café order ${oid}.`)}`;
+}
+function csvSafe(val) {
+  const s = String(val ?? "");
+  const safe = /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
+function clamp(v, max) {
+  return String(v || "").trim().slice(0, max);
+}
+function makeNode(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+/* State */
+let userRole = "none"; // "admin" | "staff" | "none"
+let activeView = "orders";
+let statusFilter = "all";
+let sourceFilter = "all";
+let searchQuery = "";
+let liveMode = true; // Auto real-time sync on startup
+let unsubSite = null;
+let unsubAdmin = null;
+let unsubStaff = null;
+let siteRows = [];
+let adminRows = [];
+let staffRows = [];
+let siteNotice = "";
+let adminNotice = "";
+let selectedKey = null;
+let pendingDeleteOrder = null;
+let currentUser = null;
+let db = null;
+let adminDb = null;
+let auth = null;
+let googleProvider = null;
+
+const isAdmin = () => userRole === "admin";
+const isStaff = () => userRole === "staff";
+
+function applyRoleUI() {
+  const adminFlag = isAdmin();
+  document.querySelectorAll(".admin-only").forEach(node => {
+    node.classList.toggle("hidden", !adminFlag);
+  });
+  el("navOrdersLabel").textContent = adminFlag ? "Orders" : "Active Orders";
+  el("kpiTotalLabel").textContent = adminFlag ? "Loaded orders" : "Active orders";
+  el("kpiStrip").style.gridTemplateColumns = adminFlag ? "" : "repeat(2,minmax(0,1fr))";
+  el("userRole").textContent = adminFlag ? "Main Admin · Full control" : "Staff · Active orders only";
+
+  if (!adminFlag && (activeView === "summary" || activeView === "staff")) {
+    switchView("orders");
+  }
+  if (!adminFlag) {
+    sourceFilter = "site";
+    if (statusFilter === "delivered" || statusFilter === "cancelled") {
+      statusFilter = "all";
+      document.querySelectorAll("#statusTabs .seg-tab").forEach(t => {
+        const on = t.dataset.status === "all";
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-selected", String(on));
+      });
+    }
+  } else {
+    sourceFilter = el("sourceFilter").value || "all";
+  }
+}
+
+function allOrders() {
+  const combined = isAdmin() ? [...siteRows, ...adminRows] : [...siteRows];
+  return combined.sort((a, b) => b.createdMs - a.createdMs);
+}
+function filteredOrders() {
+  const q = searchQuery.trim().toLowerCase();
+  return allOrders().filter(o => {
+    if (isAdmin() && sourceFilter !== "all" && o.sourceDb !== sourceFilter) return false;
+    if (isStaff() && !ACTIVE_STATUSES.includes(o.status)) return false;
+    if (statusFilter !== "all" && o.status !== statusFilter) return false;
+    if (!q) return true;
+    return (
+      o.id.toLowerCase().includes(q) ||
+      o.customerName.toLowerCase().includes(q) ||
+      o.phone.toLowerCase().includes(q) ||
+      o.itemsSummary.toLowerCase().includes(q)
+    );
+  });
+}
+
+function normalizeSiteDoc(d) {
+  const x = d.data() || {};
+  const items = Array.isArray(x.items) ? x.items.map(it => ({
+    name: String(it?.name || "Item"),
+    qty: Math.max(1, Math.round(Number(it?.qty) || 1)),
+    price: Number(it?.price) || 0,
+    modifiers: String(it?.modifiers || "")
+  })) : [];
+  return {
+    key: `site:${d.id}`,
+    docId: d.id,
+    sourceDb: "site",
+    id: String(x.orderId || d.id),
+    customerName: String(x.customerName || "Guest"),
+    phone: String(x.phone || ""),
+    altPhone: String(x.altPhone || ""),
+    email: "",
+    address: [x.address, x.landmark].filter(Boolean).join(", "),
+    channel: String(x.orderType || "delivery"),
+    items,
+    itemsSummary: String(x.itemsSummary || items.map(i => `${i.qty}x ${i.name}`).join(", ") || "Order"),
+    subtotal: Number(x.subtotal) || 0,
+    gst: Number(x.gst) || 0,
+    fee: Number(x.fee) || 0,
+    total: Number(x.total) || 0,
+    paymentMethod: String(x.paymentMethod || "Cash on Delivery"),
+    paymentLabel: String(x.paymentLabel || x.paymentMethod || "Cash on Delivery"),
+    utr: String(x.utr || ""),
+    note: String(x.note || ""),
+    status: STATUS_LIST.includes(String(x.status || "").toLowerCase()) ? String(x.status).toLowerCase() : "pending",
+    createdMs: toMs(x.createdAt)
+  };
+}
+
+function normalizeAdminDoc(d) {
+  const x = d.data() || {};
+  const items = Array.isArray(x.items) ? x.items.map(it => ({
+    name: String(it?.name || "Item"),
+    qty: Math.max(1, Math.round(Number(it?.quantity ?? it?.qty) || 1)),
+    price: (Number(it?.unitPriceCents) || 0) / 100,
+    modifiers: String(it?.modifiers || "")
+  })) : [];
+  const total = (Number(x.subtotalCents) || 0) / 100;
+  return {
+    key: `admin:${d.id}`,
+    docId: d.id,
+    sourceDb: "admin",
+    id: String(x.orderRef || d.id),
+    customerName: String(x.customerName || "Guest"),
+    phone: String(x.phone || ""),
+    altPhone: "",
+    email: String(x.email || ""),
+    address: String(x.deliveryAddress || ""),
+    channel: String(x.channel || "website"),
+    items,
+    itemsSummary: String(x.itemsSummary || items.map(i => `${i.qty}x ${i.name}`).join(", ") || "Website Order"),
+    subtotal: total,
+    gst: 0,
+    fee: 0,
+    total,
+    paymentMethod: String(x.paymentStatus || "unpaid"),
+    paymentLabel: String(x.paymentStatus || "unpaid"),
+    utr: "",
+    note: String(x.notes || ""),
+    status: STATUS_LIST.includes(String(x.status || "").toLowerCase()) ? String(x.status).toLowerCase() : "pending",
+    createdMs: toMs(x.createdAt)
+  };
+}
+
+function updateNoticeBanner() {
+  const parts = [siteNotice, adminNotice].filter(Boolean);
+  const banner = el("noticeBanner");
+  if (parts.length) {
+    el("noticeText").textContent = parts.join(" ");
+    banner.classList.remove("hidden");
+  } else {
+    banner.classList.add("hidden");
+    el("noticeText").textContent = "";
+  }
+}
+el("noticeDismiss").addEventListener("click", () => {
+  siteNotice = "";
+  adminNotice = "";
+  updateNoticeBanner();
+});
+
+/* Rendering */
+function renderAll() {
+  const all = allOrders();
+  const active = all.filter(o => ACTIVE_STATUSES.includes(o.status));
+  const done = all.filter(o => o.status === "delivered");
+  const openVal = active.reduce((s, o) => s + o.total, 0);
+  const doneVal = done.reduce((s, o) => s + o.total, 0);
+
+  el("kpiTotal").textContent = String(all.length);
+  el("kpiTotalSub").textContent = isAdmin()
+    ? `${siteRows.length} Website DB · ${adminRows.length} Admin DB`
+    : (liveMode ? "Live updates active" : "Manual refresh mode");
+  el("kpiActive").textContent = String(active.length);
+  el("kpiOpenVal").textContent = fmtInr(openVal);
+  el("kpiDoneVal").textContent = fmtInr(doneVal);
+  el("navCountOrders").textContent = String(all.length);
+  el("navCountQueue").textContent = String(active.length);
+  el("navCountStaff").textContent = String(staffRows.length);
+
+  renderOrdersTable();
+  renderQueueBoard();
+  if (isAdmin()) {
+    renderSummaryView();
+    renderStaffTable();
+  }
+
+  if (selectedKey) {
+    const found = all.find(o => o.key === selectedKey);
+    if (found) renderDrawer(found);
+    else closeDrawer();
+  }
+}
+
+function renderOrdersTable() {
+  el("ordersSkeleton").classList.add("hidden");
+  const rows = filteredOrders();
+  const tbody = el("ordersTbody");
+  tbody.textContent = "";
+
+  if (!rows.length) {
+    el("ordersTableWrap").classList.add("hidden");
+    el("ordersEmpty").classList.remove("hidden");
+    el("ordersEmptyText").textContent = allOrders().length
+      ? "Try clearing your search or choosing a different status filter."
+      : (isAdmin()
+        ? "New orders placed on the website sync here automatically, or you can log a manual order."
+        : "No active orders right now. New orders appear here automatically.");
+    return;
+  }
+
+  el("ordersEmpty").classList.add("hidden");
+  el("ordersTableWrap").classList.remove("hidden");
+
+  rows.forEach(o => {
+    const tr = document.createElement("tr");
+    tr.className = "row-click";
+    tr.tabIndex = 0;
+    tr.addEventListener("click", () => openDrawer(o.key));
+    tr.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDrawer(o.key); } });
+
+    const tdId = makeNode("td", "mono", o.id);
+    const tdCust = document.createElement("td");
+    tdCust.append(makeNode("div", "cell-primary", o.customerName));
+    if (o.phone) tdCust.append(makeNode("div", "cell-sub mono", o.phone));
+
+    const tdItems = makeNode("td", "cell-items", o.itemsSummary.replace(/\n/g, ", "));
+    tdItems.title = o.itemsSummary;
+
+    const tdSrc = makeNode("td", "", o.sourceDb === "admin" ? "Admin DB" : "Website DB");
+    tdSrc.style.color = "var(--ink-2)";
+
+    const tdSt = document.createElement("td");
+    tdSt.append(makeNode("span", `status-txt st-${o.status}`, o.status));
+
+    const tdTime = makeNode("td", "cell-sub nowrap", fmtTime(o.createdMs));
+    const tdTot = makeNode("td", "num mono", fmtInr(o.total));
+
+    tr.append(tdId, tdCust, tdItems, tdSrc, tdSt, tdTime, tdTot);
+    tbody.appendChild(tr);
+  });
+}
+
+function renderQueueBoard() {
+  const grid = el("queueGrid");
+  grid.textContent = "";
+  const all = allOrders();
+  const cols = [
+    { key: "pending", title: "Pending" },
+    { key: "confirmed", title: "Confirmed" },
+    { key: "preparing", title: "Preparing" },
+    { key: "ready", title: "Ready" }
+  ];
+
+  cols.forEach(col => {
+    const items = all.filter(o => o.status === col.key);
+    const wrap = makeNode("div", "queue-col");
+    const head = makeNode("div", "queue-head");
+    head.append(makeNode("span", `st-${col.key}`, col.title), makeNode("span", "mono", String(items.length)));
+    wrap.appendChild(head);
+
+    const body = makeNode("div", "queue-body");
+    if (!items.length) {
+      body.appendChild(makeNode("div", "q-empty", "No orders"));
+    } else {
+      items.forEach(o => {
+        const card = makeNode("div", "q-item");
+        const top = makeNode("div", "q-top");
+        const idBtn = makeNode("button", "mono", o.id);
+        idBtn.type = "button";
+        idBtn.style.fontWeight = "600";
+        idBtn.style.fontSize = "12px";
+        idBtn.addEventListener("click", () => openDrawer(o.key));
+        top.append(idBtn, makeNode("span", "mono", fmtInr(o.total)));
+
+        const meta = makeNode("div", "cell-sub", `${o.customerName} · ${o.channel} · ${fmtTime(o.createdMs)}`);
+        const summary = makeNode("div", "q-items", o.itemsSummary.replace(/\n/g, ", ").slice(0, 140));
+        card.append(top, meta, summary);
+        if (o.note) card.appendChild(makeNode("div", "q-note", `Note: ${o.note}`));
+
+        const foot = makeNode("div", "q-foot");
+        const btns = makeNode("div", "q-btns");
+        if (o.sourceDb === "site" && isAdmin()) {
+          const next = NEXT_ADMIN_STATUS[o.status];
+          if (next) {
+            const btn = makeNode("button", "btn btn-primary btn-sm", next.label);
+            btn.type = "button";
+            btn.addEventListener("click", async () => {
+              btn.disabled = true;
+              await updateOrderFields(o, { status: next.status });
+              btn.disabled = false;
+            });
+            btns.appendChild(btn);
+          }
+        } else if (o.sourceDb === "site" && isStaff()) {
+          // Staff can ONLY set status to confirmed or delivered
+          if (o.status !== "confirmed") {
+            const cBtn = makeNode("button", "btn btn-ghost btn-sm", "Confirm");
+            cBtn.type = "button";
+            cBtn.addEventListener("click", async () => {
+              cBtn.disabled = true;
+              await updateOrderFields(o, { status: "confirmed" });
+              cBtn.disabled = false;
+            });
+            btns.appendChild(cBtn);
+          }
+          const dBtn = makeNode("button", "btn btn-ok btn-sm", "Delivered");
+          dBtn.type = "button";
+          dBtn.addEventListener("click", async () => {
+            dBtn.disabled = true;
+            await updateOrderFields(o, { status: "delivered" });
+            dBtn.disabled = false;
+          });
+          btns.appendChild(dBtn);
+        } else {
+          const viewBtn = makeNode("button", "btn btn-ghost btn-sm", "Details");
+          viewBtn.type = "button";
+          viewBtn.addEventListener("click", () => openDrawer(o.key));
+          btns.appendChild(viewBtn);
+        }
+        foot.append(btns);
+        card.appendChild(foot);
+        body.appendChild(card);
+      });
+    }
+    wrap.appendChild(body);
+    grid.appendChild(wrap);
+  });
+}
+
+function renderSummaryView() {
+  const grid = el("summaryGrid");
+  grid.textContent = "";
+  const all = allOrders();
+  const totalCount = all.length || 1;
+
+  const pStatus = makeNode("div", "panel");
+  pStatus.appendChild(makeNode("h2", "", "Status breakdown"));
+  const barList = makeNode("div", "bar-list");
+  STATUS_LIST.forEach(st => {
+    const count = all.filter(o => o.status === st).length;
+    const pct = Math.round((count / totalCount) * 100);
+    const row = makeNode("div", "bar-row");
+    const meta = makeNode("div", "bar-meta");
+    meta.append(makeNode("span", `status-txt st-${st}`, st), makeNode("span", "mono", `${count} (${all.length ? pct : 0}%)`));
+    const track = makeNode("div", "bar-track");
+    const fill = makeNode("div", "bar-fill");
+    fill.style.width = `${all.length ? pct : 0}%`;
+    track.appendChild(fill);
+    row.append(meta, track);
+    barList.appendChild(row);
+  });
+  pStatus.appendChild(barList);
+
+  const pMix = makeNode("div", "panel");
+  pMix.appendChild(makeNode("h2", "", "Order type & payment mix"));
+  const mixTable = makeNode("table", "kv-table");
+  const channels = {};
+  const payments = {};
+  all.forEach(o => {
+    channels[o.channel || "website"] = (channels[o.channel || "website"] || 0) + 1;
+    payments[o.paymentMethod || "Unspecified"] = (payments[o.paymentMethod || "Unspecified"] || 0) + 1;
+  });
+  const tbody = document.createElement("tbody");
+  Object.entries(channels).forEach(([k, v]) => {
+    const tr = document.createElement("tr");
+    tr.append(makeNode("td", "", `Type: ${k}`), makeNode("td", "num", String(v)));
+    tbody.appendChild(tr);
+  });
+  Object.entries(payments).forEach(([k, v]) => {
+    const tr = document.createElement("tr");
+    tr.append(makeNode("td", "", `Payment: ${k}`), makeNode("td", "num", String(v)));
+    tbody.appendChild(tr);
+  });
+  if (!tbody.children.length) {
+    const tr = document.createElement("tr");
+    tr.appendChild(makeNode("td", "cell-sub", "No orders loaded yet."));
+    tbody.appendChild(tr);
+  }
+  mixTable.appendChild(tbody);
+  pMix.appendChild(mixTable);
+
+  const pItems = makeNode("div", "panel");
+  pItems.style.gridColumn = "1 / -1";
+  pItems.appendChild(makeNode("h2", "", "Top ordered items"));
+  const itemTotals = new Map();
+  all.forEach(o => {
+    o.items.forEach(it => {
+      const name = it.name || "Item";
+      const prev = itemTotals.get(name) || { qty: 0, rev: 0 };
+      prev.qty += it.qty;
+      prev.rev += it.qty * it.price;
+      itemTotals.set(name, prev);
+    });
+  });
+  const top = [...itemTotals.entries()].sort((a, b) => b[1].qty - a[1].qty).slice(0, 10);
+  const itTable = makeNode("table", "kv-table");
+  const thead = document.createElement("thead");
+  const hr = document.createElement("tr");
+  hr.append(makeNode("th", "", "Item"), makeNode("th", "num", "Quantity"), makeNode("th", "num", "Revenue"));
+  thead.appendChild(hr);
+  itTable.appendChild(thead);
+  const itBody = document.createElement("tbody");
+  if (!top.length) {
+    const tr = document.createElement("tr");
+    const td = makeNode("td", "cell-sub", "Item totals appear once orders are loaded.");
+    td.colSpan = 3;
+    tr.appendChild(td);
+    itBody.appendChild(tr);
+  } else {
+    top.forEach(([name, stats]) => {
+      const tr = document.createElement("tr");
+      tr.append(makeNode("td", "", name), makeNode("td", "num", String(stats.qty)), makeNode("td", "num", fmtInr(stats.rev)));
+      itBody.appendChild(tr);
+    });
+  }
+  itTable.appendChild(itBody);
+  pItems.appendChild(itTable);
+
+  grid.append(pStatus, pMix, pItems);
+}
+
+/* Staff Management (Admin only) */
+function renderStaffTable() {
+  const tbody = el("staffTbody");
+  tbody.textContent = "";
+  if (!staffRows.length) {
+    const tr = document.createElement("tr");
+    const td = makeNode("td", "cell-sub", "No staff members added yet. Add a Gmail address above to grant restricted access.");
+    td.colSpan = 4;
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+    return;
+  }
+  staffRows.forEach(st => {
+    const tr = document.createElement("tr");
+    tr.append(
+      makeNode("td", "cell-primary", st.displayName),
+      makeNode("td", "mono", st.email),
+      makeNode("td", st.active ? "status-txt st-ready" : "status-txt st-cancelled", st.active ? "Active" : "Paused")
+    );
+    const tdAct = document.createElement("td");
+    tdAct.className = "num";
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "display:inline-flex;gap:6px;justify-content:flex-end";
+
+    const toggleBtn = makeNode("button", "btn btn-ghost btn-sm", st.active ? "Pause" : "Enable");
+    toggleBtn.type = "button";
+    toggleBtn.addEventListener("click", async () => {
+      toggleBtn.disabled = true;
+      try {
+        await updateDoc(doc(db, STAFF_COL, st.email), {
+          active: !st.active,
+          updatedAt: serverTimestamp()
+        });
+        showToast(`${st.displayName} ${!st.active ? "enabled" : "paused"}.`);
+      } catch (err) {
+        console.error("[OrderManager] Staff toggle failed:", err);
+        showToast("Could not update staff access.");
+      } finally {
+        toggleBtn.disabled = false;
+      }
+    });
+
+    const rmBtn = makeNode("button", "btn btn-danger btn-sm", "Remove");
+    rmBtn.type = "button";
+    rmBtn.addEventListener("click", async () => {
+      rmBtn.disabled = true;
+      try {
+        await deleteDoc(doc(db, STAFF_COL, st.email));
+        showToast(`Removed ${st.email}.`);
+      } catch (err) {
+        console.error("[OrderManager] Staff delete failed:", err);
+        showToast("Could not remove staff member.");
+      } finally {
+        rmBtn.disabled = false;
+      }
+    });
+
+    wrap.append(toggleBtn, rmBtn);
+    tdAct.appendChild(wrap);
+    tr.appendChild(tdAct);
+    tbody.appendChild(tr);
+  });
+}
+
+el("staffForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!isAdmin() || !currentUser) return;
+  const errEl = el("stError");
+  errEl.classList.add("hidden");
+  const email = clamp(el("stEmail").value, 254).toLowerCase();
+  const displayName = clamp(el("stName").value, 120);
+  if (!/^[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}$/.test(email)) {
+    errEl.textContent = "Enter a valid Gmail / email address.";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  if (!displayName) {
+    errEl.textContent = "Enter a display name for the staff member.";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const btn = el("stAddBtn");
+  btn.disabled = true;
+  try {
+    await setDoc(doc(db, STAFF_COL, email), {
+      email,
+      displayName,
+      role: "staff",
+      active: true,
+      addedBy: currentUser.uid,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    });
+    el("staffForm").reset();
+    showToast(`${displayName} added as staff.`);
+  } catch (err) {
+    console.error("[OrderManager] Add staff failed:", err);
+    errEl.textContent = "Could not add staff member. Check if the email already exists.";
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* Order Detail Drawer */
+function openDrawer(key) {
+  const o = allOrders().find(x => x.key === key);
+  if (!o) return;
+  selectedKey = key;
+  renderDrawer(o);
+  el("drawerBackdrop").classList.add("open");
+  el("orderDrawer").classList.add("open");
+
+  if (o.sourceDb === "site" && (!o.phone || !o.email || !o.address)) {
+    getDoc(doc(db, PRIMARY_ORDERS_COL, o.docId, "private", "contact")).then(cSnap => {
+      if (!cSnap.exists() || selectedKey !== key) return;
+      const c = cSnap.data() || {};
+      const merged = {
+        ...o,
+        phone: o.phone || String(c.phone || ""),
+        altPhone: o.altPhone || String(c.altPhone || ""),
+        email: o.email || String(c.email || ""),
+        address: o.address || [c.address, c.landmark].filter(Boolean).join(", ")
+      };
+      renderDrawer(merged);
+    }).catch(() => {});
+  }
+}
+function closeDrawer() {
+  selectedKey = null;
+  el("drawerBackdrop").classList.remove("open");
+  el("orderDrawer").classList.remove("open");
+}
+el("drCloseBtn").addEventListener("click", closeDrawer);
+el("drawerBackdrop").addEventListener("click", closeDrawer);
+
+function renderDrawer(o) {
+  el("drTitle").textContent = o.id;
+  el("drMeta").textContent = `${o.sourceDb === "admin" ? "Admin DB" : "Website DB"} · ${o.channel} · ${fmtTime(o.createdMs)}`;
+
+  const body = el("drBody");
+  body.textContent = "";
+
+  const sCust = makeNode("div", "dr-sec");
+  sCust.appendChild(makeNode("div", "dr-sec-title", "Customer"));
+  const rName = makeNode("div", "dr-row");
+  rName.append(makeNode("span", "cell-primary", o.customerName), makeNode("span", `status-txt st-${o.status}`, o.status));
+  sCust.appendChild(rName);
+  if (o.phone) sCust.appendChild(makeNode("div", "dr-row-muted mono", o.phone));
+  if (o.altPhone) sCust.appendChild(makeNode("div", "dr-row-muted mono", `Alt: ${o.altPhone}`));
+  if (o.email) sCust.appendChild(makeNode("div", "dr-row-muted", o.email));
+  if (o.address) sCust.appendChild(makeNode("div", "dr-row-muted", o.address));
+
+  const contactBtns = makeNode("div", "dr-actions");
+  const tel = safeTel(o.phone);
+  if (tel) {
+    const a = makeNode("a", "btn btn-ghost btn-sm", "Call");
+    a.href = tel;
+    contactBtns.appendChild(a);
+  }
+  const wa = safeWa(o.phone, o.id);
+  if (wa) {
+    const a = makeNode("a", "btn btn-ghost btn-sm", "WhatsApp");
+    a.href = wa;
+    a.target = "_blank";
+    a.rel = "noopener";
+    contactBtns.appendChild(a);
+  }
+  if (o.address) {
+    const cp = makeNode("button", "btn btn-ghost btn-sm", "Copy address");
+    cp.type = "button";
+    cp.addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(o.address); showToast("Address copied."); }
+      catch (_) { showToast("Could not copy address."); }
+    });
+    contactBtns.appendChild(cp);
+  }
+  if (contactBtns.children.length) sCust.appendChild(contactBtns);
+  body.appendChild(sCust);
+
+  const sItems = makeNode("div", "dr-sec");
+  sItems.appendChild(makeNode("div", "dr-sec-title", "Order items"));
+  if (o.items.length) {
+    o.items.forEach(it => {
+      const r = makeNode("div", "dr-row");
+      const left = makeNode("div", "");
+      left.appendChild(makeNode("span", "", `${it.qty} × ${it.name}`));
+      if (it.modifiers) left.appendChild(makeNode("div", "cell-sub", it.modifiers));
+      r.append(left, makeNode("span", "mono", fmtInr(it.qty * it.price)));
+      sItems.appendChild(r);
+    });
+  } else {
+    sItems.appendChild(makeNode("div", "dr-row-muted", o.itemsSummary));
+  }
+  if (o.gst > 0) {
+    const r = makeNode("div", "dr-row dr-row-muted");
+    r.append(makeNode("span", "", "GST"), makeNode("span", "mono", fmtInr(o.gst)));
+    sItems.appendChild(r);
+  }
+  if (o.fee > 0) {
+    const r = makeNode("div", "dr-row dr-row-muted");
+    r.append(makeNode("span", "", "Packing & delivery"), makeNode("span", "mono", fmtInr(o.fee)));
+    sItems.appendChild(r);
+  }
+  const rTot = makeNode("div", "dr-row");
+  rTot.style.fontWeight = "600";
+  rTot.style.paddingTop = "8px";
+  rTot.style.borderTop = "1px solid var(--border)";
+  rTot.append(makeNode("span", "", "Total"), makeNode("span", "mono", fmtInr(o.total)));
+  sItems.appendChild(rTot);
+  sItems.appendChild(makeNode("div", "cell-sub", `Payment: ${o.paymentLabel}${o.utr ? ` · UTR ${o.utr}` : ""}`));
+  body.appendChild(sItems);
+
+  // Role-gated status & kitchen notes section
+  const sManage = makeNode("div", "dr-sec");
+  sManage.appendChild(makeNode("div", "dr-sec-title", isStaff() ? "Staff actions & kitchen note" : "Status & kitchen note"));
+
+  if (o.sourceDb === "site" && isAdmin()) {
+    const sel = document.createElement("select");
+    sel.className = "select";
+    sel.setAttribute("aria-label", "Order status");
+    STATUS_LIST.forEach(st => {
+      const opt = document.createElement("option");
+      opt.value = st;
+      opt.textContent = st.charAt(0).toUpperCase() + st.slice(1);
+      if (st === o.status) opt.selected = true;
+      sel.appendChild(opt);
+    });
+    const noteArea = document.createElement("textarea");
+    noteArea.className = "textarea";
+    noteArea.maxLength = 300;
+    noteArea.placeholder = "Add internal kitchen or delivery note";
+    noteArea.value = o.note;
+
+    const saveBtn = makeNode("button", "btn btn-primary", "Save changes");
+    saveBtn.type = "button";
+    saveBtn.addEventListener("click", async () => {
+      saveBtn.disabled = true;
+      const patch = {};
+      if (sel.value !== o.status) patch.status = sel.value;
+      if (noteArea.value.trim() !== o.note.trim()) patch.note = clamp(noteArea.value, 300);
+      if (!Object.keys(patch).length) {
+        showToast("No changes to save.");
+        saveBtn.disabled = false;
+        return;
+      }
+      await updateOrderFields(o, patch);
+      saveBtn.disabled = false;
+    });
+    sManage.append(sel, noteArea, saveBtn);
+  } else if (o.sourceDb === "site" && isStaff()) {
+    const noteArea = document.createElement("textarea");
+    noteArea.className = "textarea";
+    noteArea.maxLength = 300;
+    noteArea.placeholder = "Add kitchen note (items and prices cannot be changed)";
+    noteArea.value = o.note;
+
+    const saveNoteBtn = makeNode("button", "btn btn-ghost", "Save kitchen note");
+    saveNoteBtn.type = "button";
+    saveNoteBtn.addEventListener("click", async () => {
+      const nextNote = clamp(noteArea.value, 300);
+      if (nextNote === o.note.trim()) { showToast("No note changes to save."); return; }
+      saveNoteBtn.disabled = true;
+      await updateOrderFields(o, { note: nextNote });
+      saveNoteBtn.disabled = false;
+    });
+
+    const actRow = makeNode("div", "dr-actions");
+    if (o.status !== "confirmed") {
+      const cBtn = makeNode("button", "btn btn-primary", "Mark confirmed");
+      cBtn.type = "button";
+      cBtn.addEventListener("click", async () => {
+        cBtn.disabled = true;
+        await updateOrderFields(o, { status: "confirmed", note: clamp(noteArea.value, 300) });
+        cBtn.disabled = false;
+      });
+      actRow.appendChild(cBtn);
+    }
+    const dBtn = makeNode("button", "btn btn-ok", "Mark delivered");
+    dBtn.type = "button";
+    dBtn.addEventListener("click", async () => {
+      dBtn.disabled = true;
+      await updateOrderFields(o, { status: "delivered", note: clamp(noteArea.value, 300) });
+      dBtn.disabled = false;
+    });
+    actRow.appendChild(dBtn);
+    sManage.append(noteArea, saveNoteBtn, actRow);
+    sManage.appendChild(makeNode("div", "cell-sub", "Staff can only set status to Confirmed or Delivered and add kitchen notes."));
+  } else {
+    if (o.note) sManage.appendChild(makeNode("div", "dr-row-muted", o.note));
+    sManage.appendChild(makeNode("div", "cell-sub", "Read-only record from the separate Admin DB (websiteOrders)."));
+  }
+  body.appendChild(sManage);
+
+  const foot = el("drFoot");
+  foot.textContent = "";
+  const printBtn = makeNode("button", "btn btn-ghost", "Print receipt");
+  printBtn.type = "button";
+  printBtn.addEventListener("click", () => printOrderReceipt(o));
+  foot.appendChild(printBtn);
+
+  if (o.sourceDb === "site" && isAdmin()) {
+    const delBtn = makeNode("button", "btn btn-danger", "Delete");
+    delBtn.type = "button";
+    delBtn.addEventListener("click", () => openDeleteModal(o));
+    foot.appendChild(delBtn);
+  }
+}
+
+function printOrderReceipt(o) {
+  const area = el("printReceipt");
+  area.textContent = "";
+  area.appendChild(makeNode("h1", "", "Golden Hour's Café"));
+  area.appendChild(makeNode("p", "", `Order: ${o.id}`));
+  area.appendChild(makeNode("p", "", `Date: ${fmtTime(o.createdMs)}`));
+  area.appendChild(makeNode("p", "", `Type: ${o.channel} · Status: ${o.status}`));
+  area.appendChild(makeNode("p", "", `Customer: ${o.customerName}`));
+  if (o.phone) area.appendChild(makeNode("p", "", `Phone: ${o.phone}`));
+  if (o.address) area.appendChild(makeNode("p", "", `Address: ${o.address}`));
+  area.appendChild(document.createElement("hr"));
+  const tbl = document.createElement("table");
+  const tb = document.createElement("tbody");
+  if (o.items.length) {
+    o.items.forEach(it => {
+      const tr = document.createElement("tr");
+      tr.append(makeNode("td", "", `${it.qty}x ${it.name}`), makeNode("td", "r", fmtInr(it.qty * it.price)));
+      tb.appendChild(tr);
+    });
+  } else {
+    const tr = document.createElement("tr");
+    tr.appendChild(makeNode("td", "", o.itemsSummary));
+    tb.appendChild(tr);
+  }
+  if (o.gst > 0) {
+    const tr = document.createElement("tr");
+    tr.append(makeNode("td", "", "GST"), makeNode("td", "r", fmtInr(o.gst)));
+    tb.appendChild(tr);
+  }
+  if (o.fee > 0) {
+    const tr = document.createElement("tr");
+    tr.append(makeNode("td", "", "Packing & delivery"), makeNode("td", "r", fmtInr(o.fee)));
+    tb.appendChild(tr);
+  }
+  const trTot = document.createElement("tr");
+  const lTot = makeNode("td", "", "TOTAL");
+  const rTot = makeNode("td", "r", fmtInr(o.total));
+  lTot.style.fontWeight = "700";
+  rTot.style.fontWeight = "700";
+  trTot.append(lTot, rTot);
+  tb.appendChild(trTot);
+  tbl.appendChild(tb);
+  area.appendChild(tbl);
+  area.appendChild(document.createElement("hr"));
+  area.appendChild(makeNode("p", "", `Payment: ${o.paymentLabel}`));
+  if (o.note) area.appendChild(makeNode("p", "", `Note: ${o.note}`));
+  window.print();
+}
+
+/* Firestore updates */
+async function updateOrderFields(order, patch) {
+  if (order.sourceDb !== "site" || (!isAdmin() && !isStaff())) return;
+  if (isStaff() && patch.status && patch.status !== order.status && !["confirmed", "delivered"].includes(patch.status)) {
+    showToast("Staff can only mark orders Confirmed or Delivered.");
+    return;
+  }
+  try {
+    await updateDoc(doc(db, PRIMARY_ORDERS_COL, order.docId), {
+      ...patch,
+      updatedAt: serverTimestamp()
+    });
+    if (!liveMode) {
+      const idx = siteRows.findIndex(r => r.docId === order.docId);
+      if (idx >= 0) siteRows[idx] = { ...siteRows[idx], ...patch };
+      if (isStaff() && patch.status === "delivered") {
+        siteRows = siteRows.filter(r => r.docId !== order.docId);
+        closeDrawer();
+      }
+      renderAll();
+    }
+    showToast(`Order ${order.id} updated.`);
+  } catch (err) {
+    console.error("[OrderManager] Update failed:", err);
+    showToast("Permission denied or network issue while updating order.");
+  }
+}
+
+/* Delete confirmation modal (Admin only) */
+function openDeleteModal(order) {
+  if (!isAdmin()) return;
+  pendingDeleteOrder = order;
+  el("delMsg").textContent = `Permanently delete order ${order.id} for ${order.customerName}? This cannot be undone.`;
+  el("deleteModal").classList.add("open");
+}
+function closeDeleteModal() {
+  pendingDeleteOrder = null;
+  el("deleteModal").classList.remove("open");
+}
+el("delCloseBtn").addEventListener("click", closeDeleteModal);
+el("delCancelBtn").addEventListener("click", closeDeleteModal);
+el("delConfirmBtn").addEventListener("click", async () => {
+  if (!isAdmin() || !pendingDeleteOrder) return;
+  const target = pendingDeleteOrder;
+  const btn = el("delConfirmBtn");
+  btn.disabled = true;
+  try {
+    const batch = writeBatch(db);
+    batch.delete(doc(db, PRIMARY_ORDERS_COL, target.docId, "private", "contact"));
+    batch.delete(doc(db, PRIMARY_ORDERS_COL, target.docId));
+    await batch.commit();
+    closeDeleteModal();
+    closeDrawer();
+    if (!liveMode) {
+      siteRows = siteRows.filter(r => r.docId !== target.docId);
+      renderAll();
+    }
+    showToast(`Deleted order ${target.id}.`);
+  } catch (err) {
+    console.error("[OrderManager] Delete failed:", err);
+    showToast("Could not delete order.");
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* Manual Order Form (Admin only) */
+const lineItemsWrap = el("lineItemsWrap");
+function calcManualTotal() {
+  let sub = 0;
+  lineItemsWrap.querySelectorAll(".line-item-row").forEach(row => {
+    const qty = Math.max(0, Number(row.querySelector('[data-f="qty"]').value) || 0);
+    const price = Math.max(0, Number(row.querySelector('[data-f="price"]').value) || 0);
+    sub += qty * price;
+  });
+  const gst = Math.max(0, Number(el("moGst").value) || 0);
+  const fee = Math.max(0, Number(el("moFee").value) || 0);
+  el("moTotalPreview").textContent = fmtInr(sub + gst + fee);
+  return { sub, gst, fee, total: sub + gst + fee };
+}
+function addLineRow(name = "", qty = 1, price = "") {
+  const row = makeNode("div", "line-item-row");
+  const nIn = document.createElement("input");
+  nIn.type = "text"; nIn.className = "input"; nIn.placeholder = "Item name"; nIn.maxLength = 80; nIn.required = true; nIn.dataset.f = "name"; nIn.value = name;
+  const qIn = document.createElement("input");
+  qIn.type = "number"; qIn.className = "input tnum"; qIn.min = "1"; qIn.max = "99"; qIn.required = true; qIn.dataset.f = "qty"; qIn.value = String(qty);
+  const pIn = document.createElement("input");
+  pIn.type = "number"; pIn.className = "input tnum"; pIn.min = "0"; pIn.max = "100000"; pIn.step = "1"; pIn.placeholder = "₹ price"; pIn.required = true; pIn.dataset.f = "price"; pIn.value = price;
+  const rmBtn = makeNode("button", "btn-icon", "×");
+  rmBtn.type = "button";
+  rmBtn.setAttribute("aria-label", "Remove item");
+  rmBtn.addEventListener("click", () => {
+    if (lineItemsWrap.children.length > 1) { row.remove(); calcManualTotal(); }
+  });
+  [qIn, pIn].forEach(inp => inp.addEventListener("input", calcManualTotal));
+  row.append(nIn, qIn, pIn, rmBtn);
+  lineItemsWrap.appendChild(row);
+  calcManualTotal();
+}
+function openNewOrderModal() {
+  if (!isAdmin()) return;
+  el("moError").classList.add("hidden");
+  el("newOrderForm").reset();
+  lineItemsWrap.textContent = "";
+  addLineRow();
+  el("newOrderModal").classList.add("open");
+}
+function closeNewOrderModal() {
+  el("newOrderModal").classList.remove("open");
+}
+el("newOrderBtn").addEventListener("click", openNewOrderModal);
+el("emptyNewOrderBtn").addEventListener("click", openNewOrderModal);
+el("newOrderCloseBtn").addEventListener("click", closeNewOrderModal);
+el("newOrderCancelBtn").addEventListener("click", closeNewOrderModal);
+el("addLineBtn").addEventListener("click", () => { if (lineItemsWrap.children.length < 30) addLineRow(); });
+el("moGst").addEventListener("input", calcManualTotal);
+el("moFee").addEventListener("input", calcManualTotal);
+
+el("newOrderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!isAdmin() || !currentUser) return;
+  const errEl = el("moError");
+  errEl.classList.add("hidden");
+
+  const customerName = clamp(el("moName").value, 120);
+  const phone = clamp(el("moPhone").value, 20);
+  const orderType = el("moType").value;
+  const paymentMethod = el("moPay").value;
+  const address = clamp(el("moAddress").value, 240);
+  const note = clamp(el("moNote").value, 240);
+
+  if (!customerName || phone.length < 10) {
+    errEl.textContent = "Enter customer name and at least a 10-digit phone number.";
+    errEl.classList.remove("hidden");
+    return;
+  }
+  const items = [];
+  lineItemsWrap.querySelectorAll(".line-item-row").forEach(row => {
+    const name = clamp(row.querySelector('[data-f="name"]').value, 80);
+    const qty = Math.min(99, Math.max(1, Math.round(Number(row.querySelector('[data-f="qty"]').value) || 1)));
+    const price = Math.min(100000, Math.max(0, Number(row.querySelector('[data-f="price"]').value) || 0));
+    if (name) items.push({ name, qty, price });
+  });
+  const totals = calcManualTotal();
+  if (!items.length || totals.total <= 0) {
+    errEl.textContent = "Add at least one item with a price greater than zero.";
+    errEl.classList.remove("hidden");
+    return;
+  }
+
+  const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+  const orderId = `MAN-${Date.now().toString(36).toUpperCase()}-${rand}`.replace(/[^A-Z0-9_-]/g, "").slice(0, 32);
+  const itemsSummary = clamp(items.map(i => `${i.qty}x ${i.name}`).join(", "), 1500);
+  const sitePayload = {
+    orderId,
+    userId: currentUser.uid,
+    customerName,
+    phone,
+    orderType: ["delivery", "pickup", "dinein"].includes(orderType) ? orderType : "pickup",
+    items,
+    itemsSummary,
+    subtotal: totals.sub,
+    gst: totals.gst,
+    fee: totals.fee,
+    total: totals.total,
+    paymentMethod: clamp(paymentMethod, 40),
+    paymentLabel: clamp(`${paymentMethod} (Logged in Order Manager)`, 180),
+    status: "pending",
+    source: "golden-hours-order-manager",
+    createdAt: serverTimestamp(),
+    updatedAt: serverTimestamp()
+  };
+  if (address) sitePayload.address = address;
+  if (note) sitePayload.note = note;
+
+  const btn = el("moSubmitBtn");
+  btn.disabled = true;
+  btn.textContent = "Saving...";
+  try {
+    const contactPayload = {
+      orderId,
+      userId: currentUser.uid,
+      customerName,
+      phone,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    if (address) contactPayload.address = address;
+    const batch = writeBatch(db);
+    batch.set(doc(db, PRIMARY_ORDERS_COL, orderId), sitePayload);
+    batch.set(doc(db, PRIMARY_ORDERS_COL, orderId, "private", "contact"), contactPayload);
+    await batch.commit();
+    if (adminDb && adminDb !== db) {
+      const channel = ["pickup", "delivery"].includes(orderType) ? orderType : "website";
+      const adminItems = items.map(i => ({
+        name: clamp(i.name, 80),
+        quantity: i.qty,
+        unitPriceCents: Math.min(500000, Math.round(i.price * 100)),
+        station: "curry",
+        modifiers: ""
+      }));
+      const itemCount = Math.min(100, adminItems.reduce((s, i) => s + i.quantity, 0));
+      const subtotalCents = Math.min(10000000, adminItems.reduce((s, i) => s + i.quantity * i.unitPriceCents, 0));
+      setDoc(doc(adminDb, ADMIN_ORDERS_COL, orderId), {
+        orderRef: orderId,
+        source: "website",
+        channel,
+        status: "pending",
+        paymentStatus: "unpaid",
+        customerName: clamp(customerName, 80),
+        phone: clamp(phone, 32),
+        email: "",
+        deliveryAddress: clamp(address, 240),
+        notes: clamp(note || `Pay: ${paymentMethod}`, 300),
+        itemsSummary: clamp(itemsSummary, 300),
+        itemCount,
+        subtotalCents,
+        items: adminItems,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      }).catch(() => {});
+    }
+    closeNewOrderModal();
+    if (!liveMode) await fetchOrdersOnce();
+    showToast(`Order ${orderId} created.`);
+  } catch (err) {
+    console.error("[OrderManager] Create failed:", err);
+    errEl.textContent = "Could not create order. Please verify the details and try again.";
+    errEl.classList.remove("hidden");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Create Order";
+  }
+});
+
+/* CSV Export (Admin only) */
+el("exportCsvBtn").addEventListener("click", () => {
+  if (!isAdmin()) return;
+  const rows = filteredOrders();
+  if (!rows.length) { showToast("No orders to export."); return; }
+  const headers = ["Order ID", "Source", "Status", "Customer", "Phone", "Type", "Items", "Payment", "Total INR", "Placed", "Address", "Note"];
+  const lines = [headers.map(csvSafe).join(",")];
+  rows.forEach(o => {
+    lines.push([
+      o.id, o.sourceDb === "admin" ? "Admin DB" : "Website DB", o.status, o.customerName, o.phone,
+      o.channel, o.itemsSummary.replace(/\n/g, " | "), o.paymentLabel, Math.round(o.total),
+      fmtTime(o.createdMs), o.address, o.note
+    ].map(csvSafe).join(","));
+  });
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `golden-hours-orders-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast(`Exported ${rows.length} orders.`);
+});
+
+/* Navigation & Filters */
+function switchView(view) {
+  if (!isAdmin() && (view === "summary" || view === "staff")) view = "orders";
+  activeView = view;
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("active", b.dataset.view === view));
+  el("viewOrders").classList.toggle("hidden", view !== "orders");
+  el("viewQueue").classList.toggle("hidden", view !== "queue");
+  el("viewSummary").classList.toggle("hidden", view !== "summary");
+  el("viewStaff").classList.toggle("hidden", view !== "staff");
+  const titles = { orders: isAdmin() ? "Orders" : "Active Orders", queue: "Kitchen Queue", summary: "Summary", staff: "Staff" };
+  el("viewBreadcrumb").textContent = titles[view] || "Orders";
+  setSidebarOpen(false);
+}
+document.querySelectorAll("[data-view]").forEach(btn => {
+  btn.addEventListener("click", () => switchView(btn.dataset.view));
+});
+document.querySelectorAll("#statusTabs .seg-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    statusFilter = tab.dataset.status || "all";
+    document.querySelectorAll("#statusTabs .seg-tab").forEach(t => {
+      const on = t === tab;
+      t.classList.toggle("active", on);
+      t.setAttribute("aria-selected", String(on));
+    });
+    renderOrdersTable();
+  });
+});
+el("sourceFilter").addEventListener("change", e => { sourceFilter = e.target.value; renderOrdersTable(); });
+el("searchInput").addEventListener("input", e => { searchQuery = e.target.value; renderOrdersTable(); });
+el("refreshBtn").addEventListener("click", () => fetchOrdersOnce());
+
+/* Data Sync (Automatic real-time onSnapshot on startup) */
+function stopListeners() {
+  if (unsubSite) { unsubSite(); unsubSite = null; }
+  if (unsubAdmin) { unsubAdmin(); unsubAdmin = null; }
+  if (unsubStaff) { unsubStaff(); unsubStaff = null; }
+}
+
+function buildSiteQuery() {
+  if (isStaff()) {
+    // Matches Firestore Security Rule resource.data.status in ACTIVE_STATUSES with no composite index needed
+    return query(collection(db, PRIMARY_ORDERS_COL), where("status", "in", ACTIVE_STATUSES), limit(QUERY_LIMIT));
+  }
+  return query(collection(db, PRIMARY_ORDERS_COL), orderBy("createdAt", "desc"), limit(QUERY_LIMIT));
+}
+
+async function fetchOrdersOnce() {
+  if (!isAdmin() && !isStaff()) return;
+  const refreshBtn = el("refreshBtn");
+  refreshBtn.disabled = true;
+  siteNotice = "";
+  adminNotice = "";
+  try {
+    const snap = await getDocs(buildSiteQuery());
+    siteRows = snap.docs.map(normalizeSiteDoc);
+  } catch (err) {
+    if (isAdmin() && err && (err.code === "failed-precondition" || String(err.message || "").includes("index"))) {
+      try {
+        const snap2 = await getDocs(query(collection(db, PRIMARY_ORDERS_COL), limit(QUERY_LIMIT)));
+        siteRows = snap2.docs.map(normalizeSiteDoc);
+      } catch (err2) {
+        siteNotice = `Website DB orders could not be loaded (${err2.code || "error"}).`;
+      }
+    } else {
+      siteNotice = `Website DB orders could not be loaded (${err.code || "error"}).`;
+    }
+  }
+
+  if (isAdmin() && adminDb !== db) {
+    try {
+      const aSnap = await getDocs(query(collection(adminDb, ADMIN_ORDERS_COL), orderBy("createdAt", "desc"), limit(QUERY_LIMIT)));
+      adminRows = aSnap.docs.map(normalizeAdminDoc);
+    } catch (err) {
+      if (err && err.code === "permission-denied") {
+        adminNotice = "Admin DB (websiteOrders) allows submissions from the website; reading those records requires staff access in that database.";
+      } else {
+        adminNotice = `Admin DB orders could not be loaded (${err.code || "error"}).`;
+      }
+    }
+  }
+  if (isAdmin()) {
+    try {
+      const sSnap = await getDocs(query(collection(db, STAFF_COL), limit(50)));
+      staffRows = sSnap.docs.map(d => ({ email: d.id, ...(d.data() || {}) }));
+    } catch (_) {}
+  }
+
+  updateNoticeBanner();
+  renderAll();
+  refreshBtn.disabled = false;
+}
+
+function startLiveListeners() {
+  stopListeners();
+  if (!isAdmin() && !isStaff()) return;
+
+  unsubSite = onSnapshot(buildSiteQuery(), snap => {
+    siteNotice = "";
+    siteRows = snap.docs.map(normalizeSiteDoc);
+    updateNoticeBanner();
+    renderAll();
+  }, err => {
+    siteNotice = `Real-time sync paused for Website DB (${err.code || "error"}).`;
+    updateNoticeBanner();
+    el("ordersSkeleton").classList.add("hidden");
+  });
+
+  if (isAdmin() && adminDb !== db) {
+    const qAdmin = query(collection(adminDb, ADMIN_ORDERS_COL), orderBy("createdAt", "desc"), limit(QUERY_LIMIT));
+    unsubAdmin = onSnapshot(qAdmin, snap => {
+      adminNotice = "";
+      adminRows = snap.docs.map(normalizeAdminDoc);
+      updateNoticeBanner();
+      renderAll();
+    }, err => {
+      adminNotice = err.code === "permission-denied"
+        ? "Admin DB (websiteOrders) reading is restricted to staff accounts in that database."
+        : `Real-time sync paused for Admin DB (${err.code || "error"}).`;
+      updateNoticeBanner();
+    });
+  }
+
+  if (isAdmin()) {
+    unsubStaff = onSnapshot(query(collection(db, STAFF_COL), limit(50)), snap => {
+      staffRows = snap.docs.map(d => ({ email: d.id, ...(d.data() || {}) }));
+      renderAll();
+    }, () => {});
+  }
+}
+
+el("liveToggleBtn").addEventListener("click", () => {
+  liveMode = !liveMode;
+  el("liveToggleBtn").setAttribute("aria-pressed", String(liveMode));
+  el("liveSwitch").classList.toggle("on", liveMode);
+  if (liveMode) {
+    startLiveListeners();
+    showToast("Real-time sync enabled.");
+  } else {
+    stopListeners();
+    showToast("Real-time sync paused.");
+  }
+  renderAll();
+});
+
+/* Keyboard shortcut: Escape closes overlays */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (el("deleteModal").classList.contains("open")) closeDeleteModal();
+  else if (el("newOrderModal").classList.contains("open")) closeNewOrderModal();
+  else if (el("orderDrawer").classList.contains("open")) closeDrawer();
+  else setSidebarOpen(false);
+});
+
+/* Role Resolution (database-backed, verified email required) */
+async function resolveUserRole(user) {
+  if (!user || !user.emailVerified || !user.email) return "none";
+  const emailLower = String(user.email).toLowerCase();
+  if (emailLower === ADMIN_EMAIL) return "admin";
+  try {
+    const adminSnap = await getDoc(doc(db, "admins", user.uid));
+    if (adminSnap.exists()) return "admin";
+  } catch (_) {}
+  try {
+    const staffSnap = await getDoc(doc(db, STAFF_COL, emailLower));
+    if (staffSnap.exists() && staffSnap.data()?.active === true) return "staff";
+  } catch (_) {}
+  return "none";
+}
+
+function renderGate(title, desc, showSignIn, showSignOut) {
+  el("appShell").classList.add("hidden");
+  el("authGate").classList.remove("hidden");
+  el("gateTitle").textContent = title;
+  el("gateDesc").textContent = desc;
+  el("gateSignInBtn").classList.toggle("hidden", !showSignIn);
+  el("gateSignOutBtn").classList.toggle("hidden", !showSignOut);
+}
+
+function renderUser(user) {
+  const name = user.displayName || user.email || "User";
+  el("userName").textContent = name;
+  const av = el("userAvatar");
+  av.textContent = "";
+  if (user.photoURL && /^https:\/\//i.test(user.photoURL)) {
+    const img = document.createElement("img");
+    img.src = user.photoURL;
+    img.alt = name;
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => { av.textContent = name.charAt(0).toUpperCase(); };
+    av.appendChild(img);
+  } else {
+    av.textContent = name.charAt(0).toUpperCase();
+  }
+}
+
+/* Automated Firebase Initialization & Real-Time Boot */
+try {
+  const DEFAULT_FIREBASE_CONFIG = {
+    apiKey: "AIzaSyBI0FRcSwZmJIp8_-zGTRRd-JgsKxmZSLg",
+    authDomain: "resounding-chimera-j4flp.firebaseapp.com",
+    projectId: "resounding-chimera-j4flp",
+    storageBucket: "resounding-chimera-j4flp.firebasestorage.app",
+    messagingSenderId: "487878084466",
+    appId: "1:487878084466:web:0d9637ac37cd664fcfbfeb",
+    firestoreDatabaseId: "ai-studio-goldenhoursfamil-b1fd8814-8789-4264-bf39-8fb7e77d6907"
+  };
+  let remoteConfig = {};
+  try {
+    const res = await fetch("./firebase-applet-config.json", { cache: "no-store" });
+    if (res.ok) remoteConfig = await res.json();
+  } catch (_) {}
+  const config = {
+    ...DEFAULT_FIREBASE_CONFIG,
+    ...remoteConfig,
+    appId: DEFAULT_FIREBASE_CONFIG.appId,
+    firestoreDatabaseId: remoteConfig.firestoreDatabaseId || DEFAULT_FIREBASE_CONFIG.firestoreDatabaseId
+  };
+  const app = initializeApp(config);
+  db = getFirestore(app, config.firestoreDatabaseId);
+  adminDb = ADMIN_DB_ID && ADMIN_DB_ID !== config.firestoreDatabaseId ? getFirestore(app, ADMIN_DB_ID) : db;
+  auth = getAuth(app);
+  googleProvider = new GoogleAuthProvider();
+  googleProvider.setCustomParameters({ prompt: "select_account" });
+
+  getDocFromServer(doc(db, "test", "connection")).catch(() => {});
+
+  const handleSignIn = () => {
+    signInWithPopup(auth, googleProvider).catch(err => {
+      const code = err && err.code ? err.code : "";
+      if (code === "auth/popup-closed-by-user" || code === "auth/cancelled-popup-request") return;
+      showToast(code === "auth/unauthorized-domain"
+        ? "This domain is not authorized in Firebase Auth settings yet."
+        : "Sign-in failed. Please try again.");
+    });
+  };
+  el("gateSignInBtn").addEventListener("click", handleSignIn);
+  el("gateSignOutBtn").addEventListener("click", () => signOut(auth).catch(() => {}));
+  el("signOutBtn").addEventListener("click", () => signOut(auth).catch(() => {}));
+
+  onAuthStateChanged(auth, async user => {
+    stopListeners();
+    currentUser = user;
+    siteRows = [];
+    adminRows = [];
+    staffRows = [];
+    siteNotice = "";
+    adminNotice = "";
+    updateNoticeBanner();
+    closeDrawer();
+    closeNewOrderModal();
+    closeDeleteModal();
+
+    if (!user) {
+      userRole = "none";
+      renderGate(
+        "Order Manager",
+        "Sign in with your Gmail account. The main admin gets full control, and authorized staff members get access to active orders, status updates (confirmed or delivered), and kitchen notes.",
+        true,
+        false
+      );
+      return;
+    }
+
+    userRole = await resolveUserRole(user);
+    if (userRole === "none") {
+      renderGate(
+        "Access restricted",
+        `Signed in as ${user.email || "this account"}. Ask the main admin (${ADMIN_EMAIL}) to add your Gmail address in the Staff tab to grant access.`,
+        false,
+        true
+      );
+      return;
+    }
+
+    renderUser(user);
+    applyRoleUI();
+    el("authGate").classList.add("hidden");
+    el("appShell").classList.remove("hidden");
+    if (liveMode) startLiveListeners();
+    else await fetchOrdersOnce();
+  });
+} catch (err) {
+  console.error("[OrderManager] Init failed:", err);
+  renderGate(
+    "Connection unavailable",
+    "Could not initialize the database connection right now. Please refresh or check your network connection.",
+    false,
+    false
+  );
+}
+</script>
+</body>
+</html>
